@@ -9,3 +9,5 @@ docs/
 ignore/
 
 /.quarto/
+
+**/*.quarto_ipynb
