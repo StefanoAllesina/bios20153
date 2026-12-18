@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.40">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Topic 4 – Fundamentals of Ecology and Evolutionary Biology</title>
+<title>5&nbsp; Predator-prey dynamics – Fundamentals of Ecology and Evolutionary Biology</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -31,15 +37,16 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./03-pathogens.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-60dacc932ab7c3b26ca801406fb2925b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ba98d47f7678a947918b5ac87cdd7c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -68,10 +75,39 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar floating nav-fixed fullcontent">
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -173,7 +209,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Topic 4</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Predator-prey dynamics</span></h1>
 </div>
 
 
@@ -190,245 +226,715 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<!-- PLACEHOLDER CONVENTIONS: every placeholder callout has class .placeholder and a title
+     starting with 'PLACEHOLDER'. Figure stubs are R chunks with eval: false / include: false,
+     so they render nothing until you implement the plotting function and delete those two lines.
+     grep -n PLACEHOLDER *.qmd lists everything left to write. -->
 <section id="sec-topic4-overview" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-topic4-overview"><span class="header-section-number">5.1</span> Overview</h2>
-<!-- Chapter content goes here -->
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Chapter overview (Topic 4)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> <code>Topic 4_EandE_includingMath.pptx</code>, slides 1–2.</p>
+<ul>
+<li>Framing (slide 1): predators often have very large impacts on their prey; these impacts may take decades to become apparent; over the long term, predator–prey interactions can lead to population cycles; host–pathogen interactions can similarly cycle. Callback to Topic 1 (slide 13): “to ecologists, host–pathogen interactions and predator–prey interactions are almost equivalent”.</li>
+<li>What to know (slide 2):
+<ul>
+<li>Part 1, predator–prey interactions and the Lotka–Volterra model: a. predator–prey interactions can cause cycling; b. the relationship between predator–prey phase planes and time series; c.&nbsp;the lynx–hare data and the Lotka–Volterra model.</li>
+<li>Part 2, the Rosenzweig–MacArthur model: a. its realistic complications; c.&nbsp;phase planes and time series for the model (the slide skips “b”).</li>
+<li>Part 3, experimental tests and alternative models: a. snowshoe hares, lynxes and grizzly bears; b. red grouse and worms; c.&nbsp;insects and pathogens; d.&nbsp;measles and the school year.</li>
+</ul></li>
+<li><strong>Sync note:</strong> Part 3c and 3d have no slides in this deck, which ends at slide 43 (grouse results). Check with your co-instructor whether they were covered in a later lecture.</li>
+</ul>
+<p><strong>Notation crosswalk:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Lotka–Volterra (slides 5–10)</th>
+<th>Rosenzweig–MacArthur (slides 23–27)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prey</td>
+<td><span class="math inline">\(V\)</span> (“victim”)</td>
+<td><span class="math inline">\(N\)</span> (slide 27 also writes <span class="math inline">\(V\)</span> in the predation term)</td>
+</tr>
+<tr class="even">
+<td>Predator</td>
+<td><span class="math inline">\(P\)</span></td>
+<td><span class="math inline">\(P\)</span></td>
+</tr>
+<tr class="odd">
+<td>Prey growth</td>
+<td><span class="math inline">\(rV\)</span> (exponential)</td>
+<td><span class="math inline">\(rN(1 - N/K)\)</span> (logistic)</td>
+</tr>
+<tr class="even">
+<td>Predation</td>
+<td><span class="math inline">\(\alpha V P\)</span> (Type I)</td>
+<td><span class="math inline">\(\dfrac{aNP}{1 + ahN}\)</span> (Type II; <span class="math inline">\(a\)</span> capture efficiency, <span class="math inline">\(h\)</span> handling time)</td>
+</tr>
+<tr class="odd">
+<td>Predator births</td>
+<td><span class="math inline">\(\beta V P\)</span></td>
+<td><span class="math inline">\(e\,\dfrac{aNP}{1 + ahN}\)</span> (<span class="math inline">\(e\)</span> conversion efficiency)</td>
+</tr>
+<tr class="even">
+<td>Predator death</td>
+<td><span class="math inline">\(\gamma P\)</span></td>
+<td><span class="math inline">\(mP\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Note: <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\gamma\)</span> mean transmission and recovery in Topic 3 but conversion and predator death here.</p>
+</div>
+</div>
+</section>
+<section id="sec-lv-history" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-lv-history"><span class="header-section-number">5.2</span> Lotka, Volterra, and d’Ancona</h2>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — History: from wartime fish catches to a model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 3–4.</p>
+<ul>
+<li>The idea that predator–prey interactions can cause cycles was first suggested by the American actuary A. J. Lotka and the mathematician Vito Volterra (as worded on slide 3); further support came from the Canada lynx and snowshoe hare.</li>
+<li>Volterra and d’Ancona, “math meets biology” (slide 4): d’Ancona, a fisheries biologist, noticed that larger predatory fish such as sharks went way up during World War I. Fisheries shut down during the war, so their targets — mostly smaller fish such as anchovies and herrings — likely increased too. He asked his father-in-law, Volterra, whether increases in small fish could be connected to increases in the large predatory fish.</li>
+<li>Classic sources: [CITE: Lotka (1925), <em>Elements of Physical Biology</em>; Volterra (1926), “Fluctuations in the abundance of a species considered mathematically”, <em>Nature</em>.]</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-lv-model" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-lv-model"><span class="header-section-number">5.3</span> The Lotka–Volterra model</h2>
+<section id="sec-lv-structure" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="sec-lv-structure"><span class="header-section-number">5.3.1</span> Model structure</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — The Lotka–Volterra model, side by side with SIR (chalkboard)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slide 5 (chalkboard).</p>
+<p>The board writes the host–pathogen and predator–prey models side by side:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{Host–pathogen} &amp;&amp; \text{Predator–prey}\\
+&amp;\frac{dS}{dt} = -\beta S I &amp;&amp; \frac{dV}{dt} = rV - \alpha V P\\
+&amp;\frac{dI}{dt} = \beta S I - \gamma I &amp;&amp; \frac{dP}{dt} = \beta V P - \gamma P
+\end{aligned}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(V\)</span> for victim (prey), <span class="math inline">\(P\)</span> for predator.</li>
+<li><span class="math inline">\(rV\)</span>: prey growth (exponential in the absence of predators). <span class="math inline">\(\alpha VP\)</span>: predation.</li>
+<li><span class="math inline">\(\beta VP\)</span>: predation events lead to births of new predators. <span class="math inline">\(\gamma P\)</span>: predator death.</li>
+<li><span class="math inline">\(\beta &lt; \alpha\)</span> because it takes multiple predation events to create a new predator.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-lv-isoclines" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="sec-lv-isoclines"><span class="header-section-number">5.3.2</span> Isoclines and the phase plane</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Zero-growth isoclines and cycles (chalkboard)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 6–8 (chalkboard).</p>
+<p>“For this model there is a new thing that we can do: calculate isoclines.” Isoclines are the boundaries between where populations increase and where they decrease.</p>
+<p><em>Prey isocline (chalkboard 6).</em></p>
+<p><span class="math display">\[
+\frac{dV}{dt} = rV - \alpha VP &gt; 0 \;\Longrightarrow\; V(r - \alpha P) &gt; 0 \;\Longrightarrow\; P &lt; \frac{r}{\alpha} \quad (V &gt; 0)
+\]</span></p>
+<p>Prey increase when predators are rare. On the line <span class="math inline">\(P = r/\alpha\)</span>, <span class="math inline">\(dV/dt = 0\)</span> everywhere: the prey isocline.</p>
+<p><em>Predator isocline (chalkboard 7).</em></p>
+<p><span class="math display">\[
+\frac{dP}{dt} = \beta VP - \gamma P &gt; 0 \;\Longrightarrow\; P(\beta V - \gamma) &gt; 0 \;\Longrightarrow\; V &gt; \frac{\gamma}{\beta} \quad (P &gt; 0)
+\]</span></p>
+<p>If prey density is high, predators increase. On the line <span class="math inline">\(V = \gamma/\beta\)</span>, <span class="math inline">\(dP/dt = 0\)</span>: the predator isocline.</p>
+<p><em>Phase plane (chalkboard 8).</em> The isoclines cross at the equilibrium point <span class="math inline">\((\hat V, \hat P) = (\gamma/\beta,\; r/\alpha)\)</span> and divide the plane into four quadrants; arrows in each show the populations circling the equilibrium (counter-clockwise with prey on the horizontal axis). In the time series, predator peaks lag prey peaks.</p>
+</div>
+</div>
+</section>
+<section id="sec-lv-neutral" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="sec-lv-neutral"><span class="header-section-number">5.3.3</span> Neutral stability</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Neutrally stable cycles
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 9–11.</p>
+<ul>
+<li>The equilibrium and the cycles are “neutrally stable” (chalkboard 9): each starting point gives its own closed orbit, so the amplitude depends on the initial conditions (slide 11: four sets of initial conditions, four nested orbits and four time series).</li>
+<li>Implication (chalkboard 10): in nature we might expect amplitudes to differ between locations and to change whenever something perturbs the system. “This is not what we see.”</li>
+</ul>
+<p><strong>Optional flair (not on slides):</strong> neutral stability comes from a conserved quantity. Along any trajectory,</p>
+<p><span class="math display">\[
+H(V, P) = \beta V - \gamma \log V + \alpha P - r \log P
+\]</span></p>
+<p>is constant (<span class="math inline">\(dH/dt = 0\)</span>), so trajectories are closed curves. Any small change to the model, such as density dependence in the prey, destroys this property — a good bridge to Rosenzweig–MacArthur.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-lynx-hare" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-lynx-hare"><span class="header-section-number">5.4</span> Lynx and hares: the data</h2>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Fur trapping records and the lynx–hare cycle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 12–19.</p>
+<ul>
+<li>Fur trapping (slide 12): the backbone of Canada’s economy from about 1600 to the mid-1800s (the slide adds “big business: $160,000,000 in 1986”). The Hudson’s Bay Company held a monopoly for most of this period and was the de facto government in large parts of Canada. Its officials recorded the number of each type of fur bought from trappers; pelt counts have been compared with animal numbers in many places, confirming they are a useful statistic.</li>
+<li>Species with pelt records (slides 13–14): muskrat, mink, wolf, Canada lynx, wolverine, (red?) fox, snowshoe hare, fisher.</li>
+<li>Canada lynx, <em>Lynx canadensis</em> (slide 15): 48–56 cm at the shoulder, 5–17 kg; long dense fur, popular for coats. Seton (1920, <em>The Arctic Prairies</em>) on the lynx’s dependence on hares (“lives on rabbits, thinks rabbits…”).</li>
+<li>Snowshoes (slide 16, <em>Canadian Encyclopedia</em>) and the snowshoe hare, <em>Lepus americanus</em> (slide 17): coat changes from brown in summer to white in winter; the winter pelt was popular for coats.</li>
+<li>Lynx and hare on one graph (slide 18): peaks in lynx usually follow peaks in hares, and the amplitude stays roughly the same over time.</li>
+<li>Model vs.&nbsp;data (slide 19): consistent with Lotka–Volterra — lynx peaks follow hare peaks; not consistent — the roughly constant amplitude. “The neutral stability of the model is generally concerning and weird and horrible.”</li>
+<li>Data: base R’s <code>datasets::lynx</code> (annual Canadian lynx trappings, 1821–1934); paired hare series in the classic Hudson’s Bay compilations [CITE: e.g., MacLulich (1937); Elton &amp; Nicholson (1942) — check].</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-rm" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-rm"><span class="header-section-number">5.5</span> Adding realism: the Rosenzweig–MacArthur model</h2>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Two realistic complications
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slide 20.</p>
+<p>How can we produce a model with stable cycles? By adding two realistic complications:</p>
+<ol type="1">
+<li>Density-dependent prey growth, <span class="math inline">\(rN(1 - N/K)\)</span>.</li>
+<li>A “functional response” for the predator, allowing for the time it takes a predator to find its prey and to “handle” it (kill and eat it).</li>
+</ol>
+</div>
+</div>
+<section id="sec-functional-response" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="sec-functional-response"><span class="header-section-number">5.5.1</span> Functional responses</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Type I and Type II functional responses
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 21–22.</p>
+<ul>
+<li><em>Type I</em> (slide 21): if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases we therefore assume transmission rises linearly with the fraction or density of uninfected hosts; the Lotka–Volterra term <span class="math inline">\(\alpha VP\)</span> makes the same assumption. This is a “Type I functional response”.</li>
+<li><em>Type II</em> (slide 22): from the video of a lynx chasing a hare, lynxes clearly cannot search out, catch and eat hares instantaneously. A more realistic predator model accounts for search time <span class="math inline">\(t_s\)</span> and handling time <span class="math inline">\(t_h\)</span>, which gives a “Type II functional response”.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-type2" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="sec-type2"><span class="header-section-number">5.5.2</span> Deriving the Type II functional response</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Deriving the Type II functional response (chalkboard)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 23–24 (chalkboard).</p>
+<p>Feeding time <span class="math inline">\(t\)</span> = search time <span class="math inline">\(t_s\)</span> + handling time <span class="math inline">\(t_h\)</span>. Let <span class="math inline">\(n\)</span> be the number of prey captured in time <span class="math inline">\(t\)</span> and <span class="math inline">\(h\)</span> the handling time per prey, so <span class="math inline">\(t_h = hn\)</span>. The number captured is victim density <span class="math inline">\(\times\)</span> capture efficiency <span class="math inline">\(\times\)</span> search time:</p>
+<p><span class="math display">\[
+n = V a t_s \;\Longrightarrow\; t_s = \frac{n}{aV}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+t = \frac{n}{aV} + hn = \frac{n + aVhn}{aV} = n\left(\frac{1 + aVh}{aV}\right),
+\]</span></p>
+<p>so the number of prey eaten per unit time is</p>
+<p><span class="math display">\[
+\frac{n}{t} = \frac{aV}{1 + ahV}.
+\]</span></p>
+<ul>
+<li>The board notes this is just the Michaelis–Menten curve of enzyme kinetics.</li>
+<li>As <span class="math inline">\(V \to \infty\)</span>, <span class="math inline">\(n/t \to 1/h\)</span>: the maximum feeding rate.</li>
+<li>The half-saturation constant (the prey density giving half the maximum rate) is <span class="math inline">\(1/(ah)\)</span>.</li>
+<li>(Holling’s “disc equation”, Holling 1959 — not named on the slides.)</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-rm-model" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="sec-rm-model"><span class="header-section-number">5.5.3</span> The model</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — The Rosenzweig–MacArthur model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slide 27.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{dN}{dt} &amp;= \underbrace{rN\left(1 - \frac{N}{K}\right)}_{\text{density-dependent growth}} - \underbrace{\frac{aNP}{1 + ahN}}_{\text{predation: Type II}}\\[4pt]
+\frac{dP}{dt} &amp;= \underbrace{e}_{\text{conversion efficiency}}\;\frac{aNP}{1 + ahN} - \underbrace{mP}_{\text{predator death}}
+\end{aligned}
+\]</span></p>
+<p><strong>Sync notes:</strong> slide 27 writes the prey as <span class="math inline">\(N\)</span> in the growth term and <span class="math inline">\(V\)</span> in the predation terms (they are the same variable; the chalkboard uses <span class="math inline">\(N\)</span> throughout), and labels <span class="math inline">\(-mP\)</span> “Prey death” — it is predator death.</p>
+</div>
+</div>
+</section>
+<section id="sec-rm-isoclines" class="level3" data-number="5.5.4">
+<h3 data-number="5.5.4" class="anchored" data-anchor-id="sec-rm-isoclines"><span class="header-section-number">5.5.4</span> Isoclines</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Rosenzweig–MacArthur isoclines (chalkboard)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 25–26 (chalkboard).</p>
+<p><em>Prey isocline (chalkboard 25).</em> <span class="math inline">\(\frac{dN}{dt} = 0\)</span> gives <span class="math inline">\(N = 0\)</span> or</p>
+<p><span class="math display">\[
+r\left(1 - \frac{N}{K}\right) - \frac{aP}{1 + ahN} = 0
+\;\Longrightarrow\; \frac{aKP}{1 + ahN} = r(K - N)
+\;\Longrightarrow\; P = \frac{r(K - N)(1 + ahN)}{aK} = \frac{r}{aK}\Big[K + (aKh - 1)N - ahN^2\Big],
+\]</span></p>
+<p>a hump-shaped parabola in the phase plane (<span class="math inline">\(P = r/a\)</span> at <span class="math inline">\(N = 0\)</span>, <span class="math inline">\(P = 0\)</span> at <span class="math inline">\(N = K\)</span>).</p>
+<p><em>Predator isocline (chalkboard 26).</em> <span class="math inline">\(\frac{dP}{dt} = 0\)</span> gives <span class="math inline">\(P = 0\)</span> or</p>
+<p><span class="math display">\[
+\frac{eaN}{1 + ahN} - m = 0 \;\Longrightarrow\; eaN = m(1 + ahN) \;\Longrightarrow\; eaN - mahN = m \;\Longrightarrow\; N = \frac{m}{a(e - hm)},
+\]</span></p>
+<p>a vertical line. <span class="math inline">\(N &gt; 0\)</span> requires <span class="math inline">\(e &gt; hm\)</span>: the board’s note is that conversion efficiency cannot be too low relative to handling time and death rate, or the predator cannot persist.</p>
+<p><strong>Optional flair (not on slides):</strong> stability depends on where the vertical predator isocline meets the hump. The hump peaks at <span class="math inline">\(N = \frac{1}{2}\left(K - \frac{1}{ah}\right)\)</span>. If the predator isocline lies to the right of the peak, the equilibrium is stable (damped oscillations); to the left, it is unstable and surrounded by a stable limit cycle. The predator isocline doesn’t depend on <span class="math inline">\(K\)</span>, so enriching the prey (raising <span class="math inline">\(K\)</span>) shifts the hump’s peak right and can destabilize the system — Rosenzweig’s (1971) “paradox of enrichment”. This explains the <span class="math inline">\(K = 1\)</span> vs.&nbsp;<span class="math inline">\(K = 2\)</span> contrast on slides 29–30.</p>
+</div>
+</div>
+</section>
+<section id="sec-rm-output" class="level3" data-number="5.5.5">
+<h3 data-number="5.5.5" class="anchored" data-anchor-id="sec-rm-output"><span class="header-section-number">5.5.5</span> Vocabulary and model output</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Trajectories, attractors, and what the model produces
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 28–30.</p>
+<ul>
+<li>Vocabulary (slide 28): a <em>trajectory</em> is the output of the model for a given set of parameters and initial values; an <em>attractor</em> is the set of points a trajectory approaches in the long term, including both stable equilibrium points and stable cycles. Cycles can also be unstable, meaning the amplitude increases without bound; these are hard to show on a graph “because usually the code gives an error message”.</li>
+<li>Model output (slide 29): with carrying capacity <span class="math inline">\(K = 1\)</span>, damped oscillations to a stable point equilibrium; with <span class="math inline">\(K = 2\)</span>, sustained oscillations — an unstable equilibrium, but a stable cycle.</li>
+<li>Slide 30: eliminating the transients shows that all trajectories eventually reach the attractor (the same is true for the stable point, but those graphs are “really boring to look at”).</li>
+<li>In the slide figures the prey equilibrium sits at about 0.11 in both cases, consistent with the predator isocline not depending on <span class="math inline">\(K\)</span>.</li>
+</ul>
+<p><strong>Interactive idea:</strong> a slider for <span class="math inline">\(K\)</span> with linked phase plane and time series, showing the switch from damped oscillations to a limit cycle.</p>
+</div>
+</div>
+</section>
+<section id="sec-rm-data" class="level3" data-number="5.5.6">
+<h3 data-number="5.5.6" class="anchored" data-anchor-id="sec-rm-data"><span class="header-section-number">5.5.6</span> Model versus data</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Rosenzweig–MacArthur vs.&nbsp;the lynx–hare data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slide 31.</p>
+<p>A figure comparing model output with the lynx–hare series. A stable limit cycle gives roughly constant amplitude regardless of starting conditions — exactly the feature Lotka–Volterra could not produce.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-experiments" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-experiments"><span class="header-section-number">5.6</span> Experimental tests</h2>
+<section id="sec-kluane" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="sec-kluane"><span class="header-section-number">5.6.1</span> Snowshoe hares: food, predators, or both?</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — The snowshoe hare experiment
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 32–37.</p>
+<ul>
+<li>Question (slide 32): is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? Treatments: (1) added Purina bunny chow; (2) lynxes and grizzly bears kept out with electric fences; (3) bunny chow plus fences; plus controls with neither. All plots 1 km², each at least 1 km from any other. Habitat: black spruce (<em>Picea mariana</em>) forest (slide 33).</li>
+<li>Results 1 (slide 34): hare populations crashed by 1992 in the controls and the predator-exclusion treatment (though mostly higher with predator exclusion); by 1993 in the food-addition treatment; and were still relatively high in 1993 in the combined treatment.</li>
+<li>Results 2 (slide 35): measured as the ratio of hare density in treatment plots to controls, predator exclusion increased densities about 2-fold, food addition about 3-fold, and the combination about 11-fold. [CITE: the figure caption matches Krebs et al.&nbsp;(1995), <em>Science</em>, “Impact of food and predation on the snowshoe hare cycle” — check.]</li>
+<li>Conclusions (slide 36): both predators and food limitation affect the hare cycle. Hares declined even in treatment plots, either because of hawk and owl predation or because hares dispersed out of the plots.</li>
+<li>There were multiple predator species in the experiment (slide 37: grizzly bear, Canada lynx).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-grouse" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="sec-grouse"><span class="header-section-number">5.6.2</span> Red grouse and parasitic worms</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Red grouse and <em>Trichostrongylus tenuis</em>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> Topic 4, slides 38–43.</p>
+<ul>
+<li>Red grouse (slide writes <em>Lagopus scotica</em>; often <em>Lagopus lagopus scotica</em>) and the parasitic helminth <em>Trichostrongylus tenuis</em> (slide 38).</li>
+<li>Literary asides (slide 39): grouse shooting in <em>Pride and Prejudice</em>; the grouse “game books” in Tom Stoppard’s <em>Arcadia</em>.</li>
+<li>Study area in northern Britain (slide 40). Managers of big private estates recorded the number of grouse shot each year; the data show noisy but strong cycles (slide 41).</li>
+<li>Experiment (slide 42): two populations treated with anthelmintic (worm-killer) at each of two population peaks; two treated at only one peak; two untreated controls; 15–50% of grouse treated.</li>
+<li>Results (slide 43): treatments prevented population crashes; populations with one treatment avoided only one crash, those with two treatments avoided two. [CITE: likely Hudson, Dobson &amp; Newborn (1998), <em>Science</em>, “Prevention of population cycles by parasite removal” — check.]</li>
+<li>Interpretation: a host–parasite interaction can drive population cycles, just like predator–prey — closing the loop on the Topic 1 slide 13 claim.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-insect-pathogen-cycles" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="sec-insect-pathogen-cycles"><span class="header-section-number">5.6.3</span> Insects and pathogens</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Insects and pathogens (no slides in this deck)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> listed on Topic 4 slide 2 (Part 3c), but there are no corresponding slides in the deck. Confirm content with your co-instructor.</p>
+<ul>
+<li>Natural link: the spongy moth–baculovirus system from Topic 3. Host–pathogen models with one epidemic per year can generate outbreak cycles, much as predator–prey models do.</li>
+<li>Candidate sources [check]: Anderson &amp; May (1980), <em>Science</em>, “Infectious diseases and population cycles of forest insects”; Dwyer, Dushoff &amp; Yee (2004), <em>Nature</em>, “The combined effects of pathogens and predators on insect outbreaks”.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-measles-school" class="level3" data-number="5.6.4">
+<h3 data-number="5.6.4" class="anchored" data-anchor-id="sec-measles-school"><span class="header-section-number">5.6.4</span> Measles and the school year</h3>
+<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Measles and the school year (no slides in this deck)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Slides:</strong> listed on Topic 4 slide 2 (Part 3d), but there are no corresponding slides in the deck. Confirm content with your co-instructor.</p>
+<ul>
+<li>Likely content: transmission rises during school terms (seasonal forcing), producing regular — often biennial — measles epidemics in pre-vaccination data such as England and Wales or New York City. It ties back to the discrete logistic (seasonality plus density dependence produce cycles) and to the SIR threshold (births replenish susceptibles until <span class="math inline">\(S\)</span> again exceeds <span class="math inline">\(S_T\)</span>).</li>
+<li>Candidate sources [check]: Fine &amp; Clarkson (1982), <em>International Journal of Epidemiology</em>; Earn et al.&nbsp;(2000), <em>Science</em>, “A simple model for complex dynamical transitions in epidemics”.</li>
+</ul>
+</div>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -436,185 +942,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./03-pathogens.html" class="pagination-link" aria-label="Pathogens">
