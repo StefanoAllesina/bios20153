@@ -9,458 +9,363 @@ source("R/utils.R")
 source("R/figures.R")
 ```
 
-<!-- PLACEHOLDER CONVENTIONS: every placeholder callout has class .placeholder and a title
-     starting with 'PLACEHOLDER'. Figure stubs are R chunks with eval: false / include: false,
-     so they render nothing until you implement the plotting function and delete those two lines.
-     grep -n PLACEHOLDER *.qmd lists everything left to write. -->
-
 ## Overview {#sec-topic3-overview}
 
+<!-- Chapter content goes here -->
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Chapter overview (Topic 3)
+## Compartmental models
 
-**Slides:** `Topic3_EandE_includingMath.pptx` (69 slides; slide 31 is hidden).
+Simple models for the spread of infectious diseases are often based on the idea of **compartments**. Individuals in a population are classified into different compartments based on their disease status, and the model describes how individuals move between compartments over time.
 
-- Framing (slide 1): in ecology, infectious diseases are interactions between species — hosts (humans, animals or plants) and microbes. The ecology of infectious disease is about populations of hosts interacting with populations of infectious microbes.
-- Course roadmap entries (Topic 1 deck, slide 4): A. consequences of vaccination; B. effects of diseases on animal populations.
-- There is no "What to know" slide in this deck. Based on the content, a candidate list: the SIR model and what each term means; the threshold $S_T = \gamma/\beta$ and why an epidemic needs $S(0) > S_T$; time series vs. phase planes; $R_0$ and the critical vaccination fraction $p_c = 1 - 1/R_0$; why smallpox could be eradicated; frequency- vs. density-dependent transmission and the critical community size; the burnout approximation. Check with your co-instructor whether an official list exists.
+Common compartments include: Susceptible (available for infection, $S$), Infected (and Infectious!, $I$), and Recovered (or Removed, $R$). The dynamics of the disease can be described using differential equations that govern the rates of change between these compartments.
 
-**Notation crosswalk:**
+In most cases, one considers the total population fixed (the dynamics of the disease are rapid compared to the dynamics of the population), so that $S + I + R = N$ is constant, and $N=1$ without loss of generality (i.e., compartments represent the proportion of the population in each state). The simplest model is the **SIR model**, which assumes that individuals move from being susceptible to infected, and then to recovered. This model was proposed by Kermack and McKendrick in 1927, and is still widely used today, despite being exactly a century old! 
 
-| Symbol | Meaning on the slides |
-|---|---|
-| $S, I, R$ | Fractions susceptible, infected, recovered-and-immune (frequency-dependent: $S + I + R = 1$); densities under density-dependent transmission ($S + I + R = N$) |
-| $\beta$ | Transmission rate |
-| $\gamma$ | Recovery rate |
-| $S_T = \gamma/\beta$ | Threshold fraction susceptible |
-| $N_T = \gamma/\beta$ | Threshold density (critical community size) |
-| $R_0 = \beta/\gamma$ | Secondary infections per initial infection in a fully susceptible population — deliberately parallel to Topic 1's $R_0$ (slide 29) |
-| $p_c$ | Critical vaccination fraction |
-| $i$ | Fraction ever infected over the whole epidemic (burnout approximation) |
+Many variations on this basic framework exist, including models that account for births and deaths, vaccination, waning immunity, and more. The SIR model is a foundational tool in epidemiology and provides insights into the dynamics of infectious diseases.
 
-Note for Topic 4: $\beta$ and $\gamma$ are reused there with different meanings.
-:::
+## Susceptible-Infected-Recovered (SIR) model
 
-## Measles is back: why vaccination is an ecological problem {#sec-measles-motivation}
+The population is divided into three compartments: Susceptible ($S$), Infected ($I$), and Recovered ($R$). Susceptible individuals can become infected upon contact with infected individuals, and infected individuals can recover from the disease, thereby gaining long-lasting immunity. The model is best understood using boxes and arrows to represent the flow of individuals between compartments:
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Motivation: the measles resurgence
+```{r}
+#| label: fig-sir-diagram
+#| echo: false
+#| fig-height: 2.5
+#| fig-cap: "Flow diagram of the SIR model. Susceptible individuals ($S$) become infected at rate $\\beta S I$ upon contact with infectious individuals ($I$), who recover at rate $\\gamma I$."
+plot_sir_diagram()
+```
 
-**Slides:** Topic 3, slides 2–9.
-
-- *New York Times*, 23 January 2026 (slide 2) and measles case counts in the USA (slides 3–4) [update with current CDC numbers when you finalize].
-- Maternal antibodies (slide 5): do not fade until about one year after birth and can interfere with vaccine efficacy, so standard practice is to delay vaccination until they fade; as infection rates rise, this becomes problematic for very young children.
-- *New York Times*, 29 January 2026 (slide 6): parents asking pediatricians for an MMR dose before age 1. As reported, Dr. Sean O'Leary (chair of the AAP Committee on Infectious Diseases) saw no indication that early vaccination is unsafe, but would generally not recommend it unless measles is spreading locally or the child is travelling, because the vaccine is less effective under age 1 and the two-dose series is still needed afterwards.
-- Benefits of routine childhood vaccination (slide 7): [CITE: Zhou et al. (2024), "Health and economic benefits of routine childhood immunizations in the era of the Vaccines for Children Program — United States, 1994–2023", *MMWR* 73(31): 682–685.]
-- Slide 8 quotes a Paul Krugman Substack piece on the wellness and supplement industry and the FDA disclaimer on supplement claims. Optional and political; decide together whether to include.
-- Slide 9, the bridge: understanding the importance of mass vaccination requires understanding disease spread within populations — inherently an ecological problem. We need a model.
-:::
-
-## The SIR model {#sec-sir}
-
-### Model structure {#sec-sir-structure}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — The SIR model
-
-**Slides:** Topic 3, slides 10 and 16.
-
-Three equations, for the *fractions* of hosts that are susceptible ($S$), infected ($I$), and recovered-and-immune ($R$):
+The dynamics of the SIR model can be described by the following set of ordinary differential equations (ODEs):
 
 $$
 \begin{aligned}
-\frac{dS}{dt} &= -\beta S I && \beta = \text{transmission rate}\\
-\frac{dI}{dt} &= \beta S I - \gamma I && \gamma = \text{recovery rate}\\
+\frac{dS}{dt} &= -\beta S I\\
+\frac{dI}{dt} &= \beta S I - \gamma I\\
 \frac{dR}{dt} &= \gamma I
 \end{aligned}
 $$
 
-Before the chalkboard math (slide 16):
+The dynamics of this model are governed by two key parameters: the transmission rate $\beta$ and the recovery rate $\gamma$. $\beta$ can be thought of as the rate at which susceptible individuals become infected upon contact with infectious individuals, while $\gamma$ is the rate at which infected individuals recover and move to the recovered compartment (for example, the reciprocal of the average infectious period). The trajectories of the compartments cannot be solved analytically in general, but can be simulated numerically. However, we can make sense of the dynamics by considering that a) the number of susceptible individuals can only decrease over time, and b) the number of infected individuals can increase or decrease depending on the relative sizes of the susceptible and infected compartments. In particular:
 
-1. $S + I + R = 1$, so $R = 1 - S - I$; this means we can often ignore $R$.
-2. Negative population densities or fractions are meaningless in biology, so we assume $S \ge 0$, $I \ge 0$, $R \ge 0$. This affects how we analyse the equations (e.g., dividing by $I$).
-:::
+$$
+\frac{1}{I} \frac{dI}{dt} = \beta S - \gamma
+$$
+
+and thus the number of infected individuals will increase when $\beta S/\gamma > 1$. Suppose that the population is initially entirely susceptible, so that $S \approx 1$. Then the condition for the number of infected individuals to increase is $\beta/\gamma > 1$, which leads to the concept of the **basic reproduction number** $\mathcal{R}_0 = \beta / \gamma$, which determines whether an infection will spread in a population. If $\mathcal{R}_0 > 1$, the infection can invade and cause an epidemic; if $\mathcal{R}_0 < 1$, the infection will die out. This quantity can be interpreted as the average number of secondary infections produced by a single infected individual in a completely susceptible population. The basic reproduction number is a fundamental concept in epidemiology and is used to assess the potential for disease outbreaks and to inform public health interventions.
+
+With these qualitiative insights, we can now explore the dynamics of the SIR model in more detail, including the effects of varying parameters and initial conditions on the spread of infectious diseases. 
+
+### Dynamics of the SIR model {#sec-topic3-sir-dynamics}
+
+The figure below shows the dynamics of the model for $\beta = 2$ and $\gamma = 1$, so that $\mathcal{R}_0 = 2$. The left panel shows the proportion of the population in each compartment through time, starting from a small number of infected individuals ($I_0 = 0.01$). The right panel shows the same trajectory in the **phase plane**, with the susceptible proportion on the horizontal axis and the infected proportion on the vertical axis: time is not shown explicitly, but the trajectory is traced from the filled dot, and the grey arrows show the direction in which the system moves from any given state. The orange dashed line marks $S = \gamma/\beta$, the value of $S$ at which $dI/dt = 0$.
+
+In the interactive version, move the slider to change the initial fraction of susceptible individuals $S_0$; the remaining individuals ($1 - S_0 - I_0$) start in the recovered class, and are therefore immune. Try starting with a fully susceptible population ($S_0$ close to 1), and then progressively reduce $S_0$. In the PDF version, three representative values of $S_0$ are shown. As you do so, pay attention to three things: whether an epidemic occurs at all, how high the peak of $I$ is, and how many susceptible individuals remain at the end.
 
 ```{r}
-#| label: fig-sir-flow
-#| fig-cap: "Compartment diagram of the SIR model (placeholder)."
-#| echo: false
-#| eval: false
+#| label: sir-dynamics-grid
 #| include: false
-# PLACEHOLDER figure stub: implement plot_sir_flow() in R/figures.R, then delete the eval/include lines.
-# Spec: boxes S -> I -> R with arrows labelled beta*S*I and gamma*I.
-# Could be ggplot, DiagrammeR, or a static image.
-plot_sir_flow()
+sir_grid <- .sir_dynamics_grid()
+ojs_define(sir_traj = sir_grid$traj, sir_vfield = sir_grid$vfield)
 ```
 
-### Per-capita thinking {#sec-sir-percapita}
+::: {.content-visible when-format="html"}
+```{ojs}
+viewof sir_i = Inputs.range([1, 99], {step: 1, value: 99,
+  label: "Initial susceptible S₀"})
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Per-capita change across the course's models
+{
+  const S0    = sir_i / 100;
+  const Rinit = (1 - S0 - 0.01).toFixed(2);
+  const rows  = transpose(sir_traj).filter(d => d.i === sir_i);
+  const vf    = transpose(sir_vfield);
 
-**Slides:** Topic 3, slide 11 ("Per-capita change is always worth thinking about").
+  const tlong = rows.flatMap(d => [
+    {t: d.t, comp: "S", val: d.S},
+    {t: d.t, comp: "I", val: d.I},
+    {t: d.t, comp: "R", val: d.R}
+  ]);
 
-| Model | Per-capita change | Interpretation |
+  const pal = {domain: ["S","I","R"], range: ["#2980b9","#e74c3c","#27ae60"]};
+
+  const lp = Plot.plot({
+    width: 360, height: 290,
+    x: {label: "Time (t)"},
+    y: {label: "Proportion", domain: [0, 1]},
+    color: {...pal, legend: true},
+    marks: [
+      Plot.line(tlong, {x: "t", y: "val", stroke: "comp", strokeWidth: 2})
+    ]
+  });
+
+  const rp = Plot.plot({
+    width: 360, height: 290,
+    x: {label: "Susceptible (S)", domain: [0, 1]},
+    y: {label: "Infected (I)",    domain: [0, 0.3]},
+    marks: [
+      Plot.arrow(vf, {x1:"S", y1:"I", x2:"S2", y2:"I2",
+        stroke:"#ccc", strokeWidth:0.8, headLength:4}),
+      Plot.ruleX([0.5], {stroke:"#e67e22", strokeDasharray:"5,3", strokeWidth:1.2}),
+      Plot.line(rows, {x:"S", y:"I", stroke:"#444", strokeWidth:2}),
+      Plot.dot([{S: S0, I: 0.01}], {x:"S", y:"I", r:5, fill:"#444"})
+    ]
+  });
+
+  return html`<div>
+    <p style="font-size:0.87em;margin:0 0 5px">
+      <strong>S₀ = ${S0.toFixed(2)}</strong>, I₀ = 0.01,
+      initial recovered = ${Rinit};&ensp;β = 2, γ = 1
+    </p>
+    <div style="display:flex;gap:8px;align-items:flex-start">${lp}${rp}</div>
+    <p style="font-size:0.82em;color:#666;margin:4px 0 0">
+      Orange dashed line: herd immunity threshold S = γ/β = 0.5.
+      Filled dot marks the initial state; trajectory moves leftward as S decreases.
+    </p>
+  </div>`;
+}
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+```{r}
+#| label: fig-sir-dynamics-static
+#| echo: false
+#| fig-height: 3.5
+#| fig-cap: "SIR model dynamics for three initial susceptible fractions ($S_0 = 0.25, 0.65, 0.95$), with $I_0 = 0.01$, $\\beta = 2$, $\\gamma = 1$ ($\\mathcal{R}_0 = 2$). When $S_0 < \\gamma/\\beta = 0.5$ the infection dies out immediately; when $S_0 > 0.5$ an epidemic develops. Interactive version: https://your-course-site#sec-topic3-sir-dynamics."
+plot_sir_dynamics_static()
+```
+:::
+
+What do we learn from the figure?
+
+First, **an epidemic occurs only if $S_0 > \gamma/\beta$**. To the right of the dashed line in the phase plane, $dI/dt > 0$ and the arrows point upward; to the left, $dI/dt < 0$ and the arrows point downward. A trajectory starting to the left of the line (with $S_0 < \gamma/\beta = 1/\mathcal{R}_0$) can only move further left, and the infection declines from the outset. This is the idea behind **herd immunity**: if a sufficiently large fraction of the population is immune at the start, an introduced infection cannot spread, even though most individuals could in principle be infected.
+
+Second, **the epidemic peaks exactly when $S$ crosses $\gamma/\beta$**. When $S_0 > \gamma/\beta$, the infection initially grows exponentially, because each infected individual replaces itself with more than one new infection. As the epidemic proceeds, susceptible individuals are depleted, and $S$ decreases until it reaches $\gamma/\beta$: at this point each infected individual only replaces itself, and $I$ reaches its maximum. Note that the epidemic starts to decline while most of the population is still susceptible (for $S_0 \approx 1$ and $\mathcal{R}_0 = 2$, half of the population is susceptible at the peak, and the proportion of infected individuals is about 16%). The epidemic subsides not because everyone has been infected, but because infected individuals are now too rarely in contact with susceptible ones to sustain transmission.
+
+Third, **the epidemic overshoots**. After the peak, $I$ declines but is still positive, so that new infections continue to occur and $S$ keeps decreasing, ending well below $\gamma/\beta$. In the phase plane, the trajectory continues to the left of the dashed line until $I$ vanishes on the horizontal axis. We have thus a counterintuitive result: lowering the susceptible proportion just below the threshold would be enough to stop the epidemic, but the epidemic itself reduces it far more. How far is determined by $\mathcal{R}_0$, as we will see in the next section.
+
+Finally, note the effect of the initial condition: reducing $S_0$ by moving individuals to the recovered class (as would be done by vaccination) lowers the peak, makes the epidemic smaller, and delays it, until, for $S_0 < \gamma/\beta$, it disappears entirely. We will return to this point in the section on vaccination.
+
+## Number of people experiencing infection over time
+
+The SIR model cannot be solved analytically, but we can determine what fraction of the population was infected over the entire course of an epidemic — the **final attack rate** — without integrating the differential equations. As $t \to \infty$ the epidemic subsides: $I(\infty) = 0$, so all individuals are either susceptible or recovered, and $S(\infty) + R(\infty) = 1$.
+
+To find $S(\infty)$, we eliminate time from the ODEs by computing
+
+$$
+\frac{dS}{dR} = \frac{dS/dt}{dR/dt} = \frac{-\beta S I}{\gamma I} = -\frac{\beta}{\gamma} S = -\mathcal{R}_0 \, S.
+$$
+
+This separable equation integrates to $S(t) = S_0 \exp(-\mathcal{R}_0 (R(t) - R(0)))$. Starting from a nearly fully susceptible population ($S_0 \approx 1$, $R(0) = 0$), and taking $t \to \infty$ with $R(\infty) = 1 - S(\infty)$, we obtain the **final size relation**:
+
+$$
+S(\infty) = \exp\!\bigl(-\mathcal{R}_0 \,(1 - S(\infty))\bigr).
+$$ {#eq-sir-final-size}
+
+This is a fixed-point equation: the right-hand side depends on $S(\infty)$ itself, so it cannot be solved algebraically. It can, however, be solved numerically for any given $\mathcal{R}_0$. The final attack rate $1 - S(\infty)$ is plotted as a function of $\mathcal{R}_0$ in @fig-sir-final-size.
+
+```{r}
+#| label: fig-sir-final-size
+#| echo: false
+#| fig-height: 3.5
+#| fig-cap: "Final attack rate $1 - S(\\infty)$ as a function of $\\mathcal{R}_0$, obtained by solving @eq-sir-final-size numerically. Below the epidemic threshold $\\mathcal{R}_0 = 1$ (red dashed line) the infection always dies out; above it a non-zero fraction of the population is infected. For $\\mathcal{R}_0 = 2$, approximately 80% of a fully susceptible population is eventually infected before the epidemic ends. Dashed curves: approximation close to the threshold (@eq-final-size-small) and for large $\\mathcal{R}_0$ (@eq-final-size-large)."
+plot_sir_final_size()
+```
+
+A striking feature of @eq-sir-final-size is that the final attack rate is entirely determined by $\mathcal{R}_0$, regardless of the individual values of $\beta$ and $\gamma$. Two diseases with different transmission and recovery rates but the same $\mathcal{R}_0$ will infect the same total fraction of the population — even though their time courses may look very different.
+
+To see how $\mathcal{R}_0$ influences the final attack rate, it helps to solve @eq-sir-final-size approximately in two limits. Let $z = 1 - S(\infty)$ be the final attack rate, so that $1 - z = e^{-\mathcal{R}_0 z}$.
+
+**Large $\mathcal{R}_0$.** When $\mathcal{R}_0$ is large nearly everybody is infected, so $z \approx 1$ and $\log S(\infty) = -\mathcal{R}_0 z \approx -\mathcal{R}_0$. The fraction of the population that escapes infection is
+
+$$
+S(\infty) \approx e^{-\mathcal{R}_0},
+$$ {#eq-final-size-large}
+
+which decays exponentially with $\mathcal{R}_0$: for $\mathcal{R}_0 = 3$ roughly 5% of the population escapes the epidemic, and for $\mathcal{R}_0 = 5$ less than 1% does. This is the regime of measles, for which essentially everybody not immunized is infected.
+
+**Close to the threshold.** When $\mathcal{R}_0 = 1 + \varepsilon$ with $\varepsilon$ small, the attack rate $z$ is also small, and we can expand the exponential to second order, $1 - z \approx 1 - \mathcal{R}_0 z + \mathcal{R}_0^2 z^2/2$. Dividing by $z$ and rearranging gives
+
+$$
+z \approx \frac{2(\mathcal{R}_0 - 1)}{\mathcal{R}_0^2} \approx 2 (\mathcal{R}_0 - 1),
+$$ {#eq-final-size-small}
+
+so just above the threshold the attack rate grows linearly with $\mathcal{R}_0 - 1$, with slope 2: a pathogen with $\mathcal{R}_0 = 1.1$ infects about 17% of the population (@eq-final-size-small gives 17%, the rougher $2(\mathcal{R}_0-1)$ gives 20%).
+
+In short: for $\mathcal{R}_0 \gtrsim 3$ use @eq-final-size-large, and for $\mathcal{R}_0 \lesssim 1.3$ use @eq-final-size-small. In between, solve @eq-sir-final-size numerically. @fig-sir-final-size compares the two approximations with the exact solution.
+
+## Vaccination
+
+Vaccination is the most effective tool we have against infectious diseases, and the SIR model makes it easy to understand why. Suppose that, before the pathogen arrives, a fraction $p$ of the population is vaccinated with a vaccine that confers complete and lasting protection. Vaccinated individuals can neither be infected nor transmit, so they behave exactly like individuals who have recovered: they start in the $R$ compartment. The initial condition is then $S_0 = 1 - p$ (we neglect the small initial fraction of infected individuals), which is precisely what we changed with the slider in the figure of the previous section. Vaccination does not change the parameters $\beta$ and $\gamma$ of the model, only the initial proportion of susceptible individuals.
+
+Recall that the number of infected individuals grows when $\beta S/\gamma > 1$. We call the quantity
+
+$$
+\mathcal{R}_{\text{eff}} = \mathcal{R}_0 \, S
+$$ {#eq-reff}
+
+the **effective reproduction number**: the average number of secondary infections caused by an infected individual when a fraction $S$ of the population is susceptible. In a vaccinated population, a single infected individual introduced in the population has $\mathcal{R}_{\text{eff}} = \mathcal{R}_0 (1 - p)$. The infection can invade only if this exceeds 1, and thus the epidemic is prevented when $\mathcal{R}_0(1 - p) < 1$, i.e., when the vaccination coverage exceeds the **critical vaccination threshold**
+
+$$
+p_c = 1 - \frac{1}{\mathcal{R}_0}.
+$$ {#eq-critical-vaccination}
+
+This is the same condition, $S_0 < \gamma/\beta$, that we found when exploring the dynamics of the model. The threshold depends on the pathogen only through $\mathcal{R}_0$, and increases quickly with it: for $\mathcal{R}_0 = 2$ it is enough to immunize half of the population, but for $\mathcal{R}_0 = 15$ more than 93% of individuals must be immune (@tbl-critical-coverage).
+
+| Disease | $\mathcal{R}_0$ (approximate) | Critical threshold $p_c$ |
 |---|---|---|
-| Exponential decline ($r > 0$) | $\frac{1}{N}\frac{dN}{dt} = -r$ | constant |
-| Logistic | $\frac{1}{N}\frac{dN}{dt} = r\left(1 - \frac{N}{K}\right)$ | declines with density |
-| SIR (susceptibles) | $\frac{1}{S}\frac{dS}{dt} = -\beta I$ | declines with the fraction infected |
+| Smallpox | 3–6 | 67–83% |
+| Polio | 5–7 | 80–86% |
+| Measles | 12–18 | 92–94% |
 
-For the SIR model: the per-capita change in the fraction susceptible declines with the fraction infected; the *rate of loss* of susceptible hosts increases with the fraction infected; and susceptible hosts move into the infected class.
-:::
+: Approximate critical vaccination thresholds from @eq-critical-vaccination. The values of $\mathcal{R}_0$ are rough estimates, and vary among populations. {#tbl-critical-coverage}
 
-### What the model does, and fits to data {#sec-sir-data}
+This is the phenomenon of **herd immunity**: when more than a fraction $p_c$ of the population is immune, the infection cannot spread, and the individuals who cannot be vaccinated (e.g., newborns, immunocompromised individuals) are protected indirectly, because most of the people they come in contact with cannot transmit the disease. Herd immunity is a property of the population, not of individuals: the unvaccinated are safe only as long as the vaccinated majority is large enough, and only if they are surrounded by it.
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Model output and fits to epidemic data
+Coverage below $p_c$ does not prevent the epidemic, but it is still useful, because it makes the epidemic smaller. Since vaccinated individuals start in the recovered class, the final size relation generalizes to
 
-**Slides:** Topic 3, slides 12–14.
+$$
+S(\infty) = S_0 \exp\!\bigl(-\mathcal{R}_0 \,(S_0 - S(\infty))\bigr), \qquad S_0 = 1 - p,
+$$
 
-- Model output (slide 12): $S$ falls in a reversed S-shape, $I$ rises and falls, $R$ rises and levels off; not everyone gets infected. The slide's curves (final $S \approx 0.14$, peak $I \approx 0.2$) are consistent with $\beta/\gamma \approx 2.3$, the same value implied by slide 25's $\gamma/\beta \approx 0.435$ (my check). Use the same parameters for a consistent running example.
-- Flu (slide 13): the SIR model can reproduce data from epidemics. [Figures credited on the slide to sherrytowers.com (2013 lecture on fitting SIR parameters to influenza data) and Zeya Bartlett, Oklahoma State.]
-- Smallpox (slide 14): the recovered-and-immune class $R$ can alternatively be read as "dead or recovered", so the model can be used for smallpox, which often had a high death rate. Four panels of "number dead" vs. time (days) [source not shown — check].
-- Slide 15: because the model has been successful, we can use it to understand disease spread in general and to predict the level of vaccination needed for different diseases.
-:::
+as can be seen by repeating the derivation of the previous section without assuming $S_0 \approx 1$. @fig-vaccination-final-size shows the fraction of the population that is eventually infected as a function of coverage. For $\mathcal{R}_0 = 2$, immunizing a quarter of the population reduces the fraction ever infected from about 80% to 44%; at $p = p_c$ the epidemic disappears. For a pathogen with a large $\mathcal{R}_0$, however, the curve falls slowly at first: for $\mathcal{R}_0 = 15$, vaccinating half of the population still leaves 50% of it infected, and the threshold is reached only at 93% coverage.
 
 ```{r}
-#| label: fig-sir-timeseries
-#| fig-cap: "Fractions susceptible, infected and recovered over the course of an epidemic (placeholder)."
+#| label: fig-vaccination-final-size
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_sir_timeseries() in R/figures.R, then delete the eval/include lines.
-# Spec: deSolve::ode SIR with beta/gamma about 2.3 (e.g., beta = 0.23, gamma = 0.1), S0 = 0.999,
-# I0 = 0.001, t in [0, 150]; black S, red I, blue R as on slide 12. Expect S(inf) ~ 0.14, peak I ~ 0.2.
-plot_sir_timeseries()
+#| fig-height: 3.5
+#| fig-cap: "Fraction of the population eventually infected, $S_0 - S(\\infty)$, as a function of the fraction immunized before the epidemic, for three values of $\\mathcal{R}_0$. Dashed vertical lines mark the critical vaccination threshold $p_c = 1 - 1/\\mathcal{R}_0$ (@eq-critical-vaccination), above which no epidemic occurs."
+plot_vaccination_final_size()
 ```
 
-## Thresholds and the phase plane {#sec-sir-threshold}
+Two complications make eradication harder than @eq-critical-vaccination suggests. First, vaccines are not perfect: if a vaccine protects a fraction $e$ of the individuals who receive it (its *efficacy*), the fraction immune is $e p$, and the threshold on coverage becomes $p_c = (1 - 1/\mathcal{R}_0)/e$. For $\mathcal{R}_0 = 15$ and $e = 0.95$, one needs to vaccinate more than 98% of the population; if $e < 1 - 1/\mathcal{R}_0$, no level of coverage can stop transmission, which is why measles vaccination requires a second dose. Second, the model assumes that individuals mix uniformly, so that only the average coverage matters. In reality, unvaccinated individuals are often clustered in space or in social groups: a country can have a national coverage above $p_c$ and still have communities well below it, in which outbreaks can occur. The examples below illustrate how these ideas play out for three diseases.
 
-### The epidemic threshold {#sec-sir-ST}
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — When does an epidemic grow? (chalkboard)
+::: {.callout-note}
+## The eradication of smallpox
 
-**Slides:** Topic 3, slides 17–18 (chalkboard).
-
-- $\frac{dS}{dt} = -\beta S I \le 0$ for all $S$ and $I$: susceptibles never increase.
-- Equilibrium of the infected class:
-
-$$
-\frac{dI}{dt} = \beta S I - \gamma I = 0 \;\Longrightarrow\; I(\beta S - \gamma) = 0
-\;\Longrightarrow\; I = 0 \;\;\text{(often biologically boring)} \quad\text{or}\quad S_T = \frac{\gamma}{\beta}\;\;\text{(threshold)}
-$$
-
-- When does $I$ increase?
-
-$$
-\frac{dI}{dt} = \beta S I - \gamma I > 0 \;\Longrightarrow\; I(\beta S - \gamma) > 0
-\;\Longrightarrow\; \beta S - \gamma > 0 \;\;(\text{since } I > 0\text{, obviously})
-\;\Longrightarrow\; S > \frac{\gamma}{\beta} = S_T
-$$
-
-  The epidemic grows only while the fraction susceptible exceeds the threshold.
-:::
-
-### Time series versus the phase plane {#sec-sir-phaseplane}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Time series, phase planes, and initial conditions (chalkboard)
-
-**Slides:** Topic 3, slides 19–24 (chalkboard 19–23).
-
-- Two ways to look at the same output (slide 24): the *time series* ($S$ and $I$ vs. $t$) and the *phase plane* or *phase portrait* ($I$ vs. $S$). In the phase plane time is implicit; arrows show its direction, and trajectories run right to left because $S$ only decreases.
-- Chalkboard 19 numbers matching points on both plots (1–5) to show the correspondence.
-- The peak of the phase-plane curve is where $dI/dt = 0$, which is also where the fraction susceptible crosses $S_T = \gamma/\beta$ (chalkboard 20).
-- The phase plane can't relate $S$ and $I$ to time, but it shows that $I(\infty) = 0$ and $S(\infty) \neq 0$: the epidemic burns out before everyone is infected.
-- Different starting points, or initial conditions, give different outcomes (chalkboard 21): if $S(0) > S_T$, the fraction infected increases over time (an epidemic); if $S(0) < S_T$, it decreases (no epidemic).
-- If two epidemics start with the same $S(0)$ but different $I(0)$, the one with the bigger $I(0)$ infects more hosts (chalkboard 22).
-- If $S(0)$ is very high, a severe epidemic occurs even if $I(0)$ is very low (chalkboard 23).
-
-**Optional flair (not on slides):** the phase-plane trajectory has a closed form. Dividing the equations, $\frac{dI}{dS} = -1 + \frac{\gamma}{\beta S}$, so
-
-$$
-I = I(0) + S(0) - S + \frac{\gamma}{\beta}\log\frac{S}{S(0)} ,
-$$
-
-which makes the phase-plane figures easy to draw without an ODE solver and shows the peak at $S = \gamma/\beta$ immediately.
-
-**Interactive idea:** sliders for $S(0)$, $I(0)$, $\beta$ and $\gamma$ driving linked time-series and phase-plane panels.
-:::
+Smallpox is the only human disease that has been eradicated. The last natural case occurred in Somalia in 1977, and in 1980 the World Health Assembly declared the world free of smallpox. The figure below shows the number of cases reported to the World Health Organization each year.
 
 ```{r}
-#| label: fig-sir-phase
-#| fig-cap: "The same epidemic as a time series and in the phase plane; the peak of infection occurs where S crosses gamma/beta (placeholder)."
+#| label: fig-smallpox
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_sir_phase() in R/figures.R, then delete the eval/include lines.
-# Spec: two panels as on slide 24: (a) S and I vs time; (b) I vs S with arrows showing the direction
-# of time and a dashed vertical line at S_T = gamma/beta. Same parameters as fig-sir-timeseries.
-plot_sir_phase()
+#| fig-cap: "Smallpox cases reported worldwide, 1920–1980. Data: WHO, compiled by Our World in Data. Dashed lines mark the start of the intensified eradication programme (1967) and the last natural case (1977). Reported cases are a small fraction of the true number: WHO estimated about 15 million cases in 1967, against roughly 130,000 reported."
+plot_smallpox_cases()
 ```
+
+Why was smallpox such a good target? Humans are the only host of the virus, so there is no animal reservoir from which it can re-invade. Infections are not silent: infected individuals develop a recognizable rash and are infectious mostly after it appears, so cases can be found, isolated, and the contacts of each case vaccinated ("ring vaccination") instead of vaccinating everybody. Survivors are immune for life, and the vaccine is cheap and stable. Finally, the basic reproduction number is moderate (typically estimated between 3 and 6), so that the fraction that must be immune to prevent spread, $1 - 1/\mathcal{R}_0$, is relatively low.
+:::
+
+
+::: {.callout-note}
+## The resurgence of measles in the United States
+
+Measles is one of the most transmissible human pathogens, with $\mathcal{R}_0$ typically estimated between 12 and 18, so that vaccination coverage of roughly 95% is needed to prevent outbreaks. The figure below shows the number of reported cases in the United States since 1938.
 
 ```{r}
-#| label: fig-sir-initial-conditions
-#| fig-cap: "Phase-plane trajectories from different initial conditions (placeholder)."
+#| label: fig-us-measles
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_sir_initial_conditions() in R/figures.R, then delete the eval/include lines.
-# Spec: I vs S for several (S0, I0): S0 above and below S_T; same S0 with different I0 (chalkboard 21-23).
-# Use the closed-form trajectory I = I0 + S0 - S + (gamma/beta) log(S/S0).
-plot_sir_initial_conditions()
+#| fig-cap: "Reported measles cases in the US, 1938–2026 (log scale). Data from the CDC and earlier public health reports, compiled by Our World in Data. Dashed lines mark the licensure of the first measles vaccine (1963) and the declaration that measles was eliminated from the US (2000). The 2026 count (open circle) is incomplete: it covers cases through October 1."
+plot_us_measles()
 ```
 
-## Vaccination {#sec-vaccination}
+Before the vaccine, hundreds of thousands of cases were reported every year. The introduction of the vaccine in 1963 led to a dramatic decline in measles cases.
 
-### Reading the vaccination threshold off the phase plane {#sec-vax-phaseplane}
+Note the spike in the number of cases in the period 1989–1991. The cause of this spike was attributed to low vaccination coverage among low-income, inner-city preschool-aged children who had not received their single recommended dose due to healthcare access barriers, underfunded public health infrastructure, and missed vaccination opportunities. In 1989, the CDC recommended adding a second dose of MMR before school entry. This was introduced because ~2–5% of individuals failed to develop immunity after a single dose (primary vaccine failure). This allowed to reach the minimum number of cases in recorded history, and in 2000 endemic transmission had stopped.
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — The vaccination strategy suggested by the model
+Vaccination coverage among kindergartners has been reported by the CDC since the 2009–10 school year (@fig-us-kindergarten-mmr). National coverage with MMR hovered around the 95% needed to block transmission until 2019–20, and has since fallen steadily, while the fraction of children with an exemption from one or more vaccines has risen to its highest level on record.
 
-**Slides:** Topic 3, slides 25–28.
-
-- Slide 25 surrounds a phase plane with small time-series panels: starting points left of the threshold are "nearly ideal"; one far to the right is "a disaster"; intermediate ones are "a little better, but still bad". With $\gamma/\beta \approx 0.435$ in the example, "one minus this fraction = minimum fraction to vaccinate", about 0.565.
-- Slide 26 repeats with a lower $\gamma/\beta$ (about 0.2, judging from the figure) and asks students: "What minimum fraction do we need to vaccinate in this case?" (Answer: about 0.8.) Keep the question for students.
-- Ideal situation (slide 27): a small increase in $I(0)$ leads to few or no new infections, which happens if $S(0)$ is below the threshold $\gamma/\beta$. So far the only route into $R$ has been infection and recovery.
-- Vaccination (slide 28) moves people directly into $R$: raising $R(0)$ lowers $S(0)$ below the threshold, so small increases in the fraction infected do not produce an epidemic. Vaccinating absolutely everyone would be ideal, but it is expensive, and some people's immune status makes vaccination impossible for them.
-:::
+Since then, imported cases have found pockets of unvaccinated individuals, and the numbers have risen again: 2025 saw 2,289 cases, and by October 2026 the count was the highest since 1991. Why does a small decline in vaccination coverage, which may look harmless, have such a large effect on a disease with a very high $\mathcal{R}_0$?
 
 ```{r}
-#| label: fig-sir-vaccination
-#| fig-cap: "Vaccinating a fraction p of the population moves the starting point below the threshold (placeholder)."
+#| label: fig-us-kindergarten-mmr
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_sir_vaccination() in R/figures.R, then delete the eval/include lines.
-# Spec: phase plane with gamma/beta = 0.435; trajectories starting at S0 = 1 - p for several p
-# (e.g., 0, 0.3, 0.565, 0.7) with small I0; mark S_T and the critical p_c = 0.565 (slide 25).
-plot_sir_vaccination()
+#| fig-cap: "MMR vaccination coverage (left) and exemption rate (right) among US kindergartners, school years 2009–10 to 2025–26. The dashed line marks 95% coverage. Data: CDC SchoolVaxView (state-reported); the 2010–11 school year was not reported. Note that coverage is measured at school entry."
+plot_us_kindergarten_mmr()
 ```
-
-### $R_0$ and the critical vaccination fraction {#sec-R0-pc}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — R0 and the critical vaccination fraction
-
-**Slides:** Topic 3, slides 29–32.
-
-*$\gamma/\beta$ is related to $R_0$ (slide 29).*
-
-- Our original definition (Topic 1): $R_0$ = female offspring per adult female.
-- For a disease: $R_0$ = number of "offspring infections" (secondary cases) per "adult infection" (initial case) in an entirely susceptible host population.
-- New infections per unit time $= \beta \times S(0) = \beta \times 1$.
-- The average time infected is $1/\gamma$ (the slide says "it is possible to show").
-- So $R_0$ = infections per unit time $\times$ average time infected $= \beta/\gamma$, and the threshold is $S_T = \gamma/\beta = 1/R_0$.
-
-*Optional: why the mean infectious period is $1/\gamma$.* With no new infections, $dI/dt = -\gamma I$, so a cohort decays as $I(0)e^{-\gamma\tau}$: infectious periods are exponentially distributed with rate $\gamma$, and their mean is $\int_0^\infty \tau\,\gamma e^{-\gamma\tau}\,d\tau = 1/\gamma$.
-
-*From $R_0$ to the vaccination target (slide 30).* (1) If $S(0) < S_T = \gamma/\beta$, then $dI/dt < 0$. (2) $R_0 = \beta/\gamma$. (3) We want the critical vaccination threshold $p_c$, the smallest vaccination rate that ensures $dI/dt = 0$. (4) Let $S(0) = 1 - p_c$, the fraction unvaccinated. (5) We want $1 - p_c = \gamma/\beta = 1/R_0$. (6) So
-
-$$
-p_c = 1 - \frac{1}{R_0}.
-$$
-
-**Sync note:** slide 30, step 2, reads "$R_0 = \gamma/\beta$"; it should be $\beta/\gamma$ (as on slide 29, and as step 5 requires).
-
-*$R_0$ and $p_c$ for some diseases (slide 32).*
-
-| Disease | Host | $R_0$ | Critical fraction $p_c$ |
-|---|---|---|---|
-| Rabies | Dogs | 2.44 | 0.59 |
-| Foot-and-mouth | Livestock | 4.5 | 0.78 |
-| Smallpox | Humans | 6 | 0.83 |
-| Polio | Humans | 7 | 0.86 |
-| Rubella | Humans | 7 | 0.86 |
-| Chickenpox | Humans | 12 | 0.92 |
-| Whooping cough | Humans | 18 | 0.94 |
-| Measles | Humans | 20 | 0.95 |
-
-(The $p_c$ column checks out against $1 - 1/R_0$.) [CITE: the slide gives no source for the $R_0$ values; dog rabies 2.44 is probably Coleman & Dye (1996), and most others are classic Anderson & May (1991) values — check.]
-
-Conclusions (slide 32): we need to vaccinate at least 95% to prevent measles epidemics; smallpox is not very infectious, and vaccination was used to drive it extinct; rabies and polio are current targets of elimination.
-
-**Interactive idea:** a vaccination-coverage slider on an SIR simulation, showing the epidemic vanish once $p$ exceeds $1 - 1/R_0$.
 :::
+
+::: {.callout-note}
+## Why is the eradication of polio within reach?
+
+Polio is the second disease, after smallpox, that humanity is close to eradicating. When the World Health Assembly resolved to eradicate it in 1988, polio paralyzed hundreds of thousands of children each year in more than 125 countries. Today wild poliovirus type 1 is endemic only in Afghanistan and Pakistan, and the other two wild types have been declared eradicated (type 2 in 2015, type 3 in 2019).
 
 ```{r}
-#| label: fig-pc-vs-R0
-#| fig-cap: "Critical vaccination fraction as a function of R0, with diseases from the table (placeholder)."
+#| label: fig-wild-polio
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_pc_vs_R0() in R/figures.R, then delete the eval/include lines.
-# Spec: curve p_c = 1 - 1/R0 for R0 in [1, 25]; points labelled with the eight diseases from slide 32.
-plot_pc_vs_R0()
+#| fig-cap: "Paralytic polio cases reported worldwide, 1980–2024 (log scale). Data: WHO via Our World in Data for 1980–2023 (cases from wild poliovirus only from 2001), and GPEI for 2024. The dashed line marks the 1988 resolution to eradicate polio. Reported cases are only a fraction of the true number: in 1988 about 350,000 cases were estimated."
+plot_wild_polio_cases()
 ```
 
-## Smallpox: an eradication success story {#sec-smallpox}
+The reasons for optimism are the same that made smallpox a good target. Poliovirus infects only humans and does not persist for long in the environment, so there is no reservoir. Immunity after infection or vaccination is long-lasting, and effective, inexpensive vaccines exist. The basic reproduction number is moderate (typically estimated between 5 and 7), so that coverage of roughly 80–85% is enough to stop transmission, compared with more than 90% for measles.
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Smallpox history and eradication
-
-**Slides:** Topic 3, slides 33–49.
-
-- Smallpox, "*Variola major*" (slide 35): death rate from natural infection 10–30%; infection usually by inhalation; "variolation" was deliberate infection with a needle or a blowpipe, with a death rate of about 1%.
-- More than 200 years of smallpox deaths in London, as deaths per 1000 deaths from all causes (slide 36); smallpox deaths in the Hida district of Honshu, Japan, with a separate axis for children (slide 37).
-- "Eliminating smallpox required many cultures" (slide 38), timeline as on the slide:
-  - 2nd millennium BCE: apparent smallpox in Egyptian mummies
-  - 1350 BCE: spreads from Egypt to the Hittite Empire
-  - 48 CE: enters China from the southwest
-  - 340 CE: Chinese physician Ko Hung distinguishes measles from smallpox
-  - 910 CE: Persian physician Abu Bakr al-Razi publishes separate descriptions of smallpox and measles
-  - 1023 CE: variolation first used in China; probable first use in India
-  - 1796: Edward Jenner shows that inoculation with cowpox confers immunity
-  - 1967: the UN begins a program to drive smallpox extinct
-  - 1977: last case in the wild, in Somalia (Ali Maow Maalin, slide 44)
-
-  [Several early dates, e.g., variolation in 1023 CE, are traditional and debated — check before publishing.]
-- "Vaccination used to be for everyone" (slide 39, including the lecturer's own vaccination scar); the bifurcated needle (slide 40); photos (slides 41–48).
-- What have we learned (slide 49): a small $R_0$ means a strong chance of successfully eliminating a disease. Smallpox was not that infectious, so eradication was entirely feasible; polio and rabies also have small $R_0$ and are current targets for elimination.
+Polio is harder than smallpox in one respect: fewer than 1 in 100 infections causes paralysis, so for each reported case hundreds of infections go unnoticed. This is why surveillance of paralysis must be complemented by testing of wastewater, and why a single case signals widespread transmission. Another difficulty is that the oral vaccine contains a weakened virus that, in under-immunized populations, can circulate for long enough to regain its ability to cause paralysis. These vaccine-derived cases are why the number of paralytic cases was not zero in recent years even though wild poliovirus has retreated to two countries.
 :::
 
-## Frequency- versus density-dependent transmission {#sec-transmission}
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Frequency- vs. density-dependent transmission and the critical community size
 
-**Slides:** Topic 3, slides 50–52.
 
-- Most human diseases follow *frequency-dependent* transmission: the per-capita change in the fraction susceptible declines with the *fraction* infected, $\frac{1}{S}\frac{dS}{dt} = -\beta I$ with $S, I$ fractions.
-- Most animal diseases follow *density-dependent* transmission: the per-capita change in the *density* of susceptibles declines with the *density* of infected hosts. The equation looks the same, but $S$ and $I$ are now densities.
-- Under density-dependent transmission $S + I + R = N$ rather than 1, and the threshold becomes a threshold population *density*:
+## Other compartmental models
 
-$$
-N_T = \frac{\gamma}{\beta}
-$$
+A common variation on the SIR model is the inclusiong of demography. Newborns enter the population as susceptible individuals, and all individuals experience a natural death rate. This leads to the **SIR model with demography**, which can be described by the following set of ODEs:
 
-  If $S(0) > N_T$ there will be an epidemic; otherwise not.
-- Without disease, all hosts are usually susceptible, so the condition is often written $N(0) > N_T$. $N_T$ is often called the **critical community size**.
+```{r}
+#| label: fig-sir-demography-diagram
+#| echo: false
+#| fig-height: 2.5
+#| fig-cap: "SIR model with demography. Newborns enter the susceptible class at constant rate $\\Lambda$; all compartments experience natural mortality at per-capita rate $\\mu$."
+plot_sir_demography_diagram()
+```
 
-**Clarification you may want to add:** because the slides write identical equations for both cases, students may ask what actually differs. In frequency-dependent transmission each host's contact rate does not depend on density ($dS/dt = -\beta S I / N$ in numbers, i.e., $-\beta S I$ in fractions); in density-dependent transmission contacts scale with density ($dS/dt = -\beta S I$ in densities).
-:::
-
-### Critical community size in bison {#sec-bison}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Brucellosis in bison
-
-**Slides:** Topic 3, slide 53.
-
-- Bison carry the bacterial disease brucellosis (*Brucella abortus*), which causes spontaneous abortion of calves.
-- Hundreds of millions of dollars have been spent ridding Montana cattle of brucellosis, but the state's bison still carry it, so Montana ranchers view bison with great suspicion.
-- Figure: a least-squares fit of a modified SIR model to prevalence (infected + immune; infected only) against bison population size (thousands). Prevalence drops to zero below the critical community size (a few hundred animals, judging from the figure). [CITE: source not on slide; likely Dobson & Meagher (1996), *Ecology* — check.]
-:::
-
-### Baculoviruses in forest insects {#sec-baculovirus}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Baculoviruses and the spongy moth
-
-**Slides:** Topic 3, slides 54–56.
-
-- Some forest insects defoliate trees, slowing tree growth and killing trees; defoliation would be much worse without baculovirus pathogens.
-- Baculoviruses are fatal: infected larvae disintegrate, releasing virus particles onto foliage, and larvae become infected by accidentally eating those particles while feeding. Example: spongy moth, *Lymantria dispar* (formerly "gypsy moth"), with photos of a healthy and a virus-killed larva (slides 54–55).
-- Management (slide 56): only larvae can become infected; there is one larval generation per year, so one epidemic per year; larvae periodically reach high densities, when defoliation is severe but the virus also spreads rapidly and kills most insects. From the model, when $N(0) \gg N_T$ the disease infects (and kills) most of the insects.
-- The management question: local governments and the US Forest Service want to know whether a given population's density is high enough for the virus to end the outbreak. That motivates the burnout approximation.
-:::
-
-## How many get infected? The burnout approximation {#sec-burnout}
-
-### Derivation {#sec-burnout-derivation}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Deriving the burnout approximation (chalkboard)
-
-**Slides:** Topic 3, slides 57–63 (chalkboard), density-dependent transmission.
-
-*Calculus facts (chalkboard 57).* $\int \frac{1}{x}\,dx = \log x$ and $\int dx = x$. In Topic 1 these gave $\int_0^t \frac{1}{N}\frac{dN}{dt}\,dt = \log\frac{N(t)}{N(0)}$. For the disease model we use
-
-$$
-\int_0^\infty \frac{1}{S}\frac{dS}{dt}\,dt = \log\frac{S(\infty)}{S(0)}, \qquad
-\int_0^\infty \frac{dS}{dt}\,dt = S(\infty) - S(0), \qquad
-\int_0^\infty \frac{dI}{dt}\,dt = I(\infty) - I(0).
-$$
-
-*Step 1.* $\frac{dS}{dt} = -\beta S I \;\Rightarrow\; \frac{1}{\beta S}\frac{dS}{dt} = -I$.
-
-*Step 2.* Add the two equations: $\frac{dS}{dt} + \frac{dI}{dt} = -\gamma I \;\Rightarrow\; \frac{1}{\gamma}\left(\frac{dS}{dt} + \frac{dI}{dt}\right) = -I$.
-
-*Step 3.* Equate the two expressions for $-I$:
-
-$$
-\frac{1}{\beta S}\frac{dS}{dt} = \frac{1}{\gamma}\left(\frac{dS}{dt} + \frac{dI}{dt}\right)
-\;\Longrightarrow\;
-\frac{1}{S}\frac{dS}{dt} = \frac{\beta}{\gamma}\left(\frac{dS}{dt} + \frac{dI}{dt}\right) = \frac{1}{N_T}\left(\frac{dS}{dt} + \frac{dI}{dt}\right)
-$$
-
-Reading from the board (slide 59): per-capita change in uninfected insects $= \frac{1}{\text{threshold density}} \times$ (total change in live insects). If the disease is very infectious, $R_0$ is big and $N_T$ is small, so the disease transmits rapidly.
-
-*Integrate from 0 to $\infty$* (chalkboard 60–61), using $I(\infty) = 0$ (at burnout there are no infected hosts):
 
 $$
 \begin{aligned}
-\log\frac{S(\infty)}{S(0)} &= \frac{1}{N_T}\Big[S(\infty) - S(0) + I(\infty) - I(0)\Big]
-= -\frac{1}{N_T}\Big[S(0) - S(\infty) + I(0)\Big]\\
-\frac{S(\infty)}{S(0)} &= \exp\left\{-\frac{1}{N_T}\Big[S(0) - S(\infty) + I(0)\Big]\right\}
+\frac{dS}{dt} &= \Lambda - \beta S I - \mu S\\
+\frac{dI}{dt} &= \beta S I - \gamma I - \mu I\\
+\frac{dR}{dt} &= \gamma I - \mu R
 \end{aligned}
 $$
 
-*Define the fraction infected (chalkboard 62–63).* $i = 1 - \frac{S(\infty)}{S(0)}$, the fraction infected over the course of the entire epidemic. Then $\frac{S(\infty)}{S(0)} = 1 - i$ and $S(0) - S(\infty) = S(0)\,i$, so
+In this model if $\Lambda = \mu$, the total population size remains constant, and the dynamics of the disease are similar to those of the basic SIR model. However, if $\Lambda > \mu$, the population grows over time, while if $\Lambda < \mu$, the population declines.
 
-$$
-1 - i = \exp\left\{-\frac{1}{N_T}\Big[S(0)\,i + I(0)\Big]\right\}.
-$$
-
-The board adds: don't let the $\infty$ freak you out — letting $t \to \infty$ gives an approximation that is often very accurate even if $t$ is not that large.
-:::
-
-### Solving it graphically {#sec-burnout-graphical}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Solving the burnout equation graphically
-
-**Slides:** Topic 3, slides 64–69 (chalkboard 64–66).
-
-- The equation can't be solved for $i$ algebraically, so find where two curves intersect (chalkboard 64): $g(i) = 1 - i$ ("you already know": $g(0) = 1$, $g(1) = 0$, slope $-1$) and $f(i) = \exp\left\{-\frac{1}{N_T}[S(0)\,i + I(0)]\right\}$.
-- Building intuition for $f$ (chalkboard 64–65): $e^{-x}$ starts at 1 and decays to 0; $e^{-(ax+b)}$ starts at $e^{-b} < 1$; so $f(0) = e^{-I(0)/N_T} < 1$ and $f(i)$ decays toward 0.
-- Putting it together (chalkboard 66): the intersection is the fraction ever infected; a smaller $N_T$ (a more infectious disease) makes $f$ steeper and $i$ larger.
-- Slide 67: with $S(0) = 15$, $I(0) = 1.5$, $N_T \approx 5.82$, $i \approx 0.93$.
-- Slide 68 ($S(0) \approx 2.6\,N_T$): increasing $S(0)$ or $I(0)$ increases the overall fraction infected. $S(0) = 15$ vs. $7.5$: $i \approx 0.92$ vs. $0.62$; the larger vs. smaller $I(0)$: $0.92$ vs. $0.91$.
-- Slide 69 ($S(0) \approx 1.03\,N_T$): $I(0)$ matters more near the threshold. $S(0) = 6$ vs. $3$ with $I(0) = 1$: $i \approx 0.49$ vs. $0.27$; $I(0) = 1$ vs. $0.5$ with $S(0) = 6$: $i \approx 0.49$ vs. $0.38$.
-
-**Sync note:** I re-solved these numbers. Slides 67 and 69 check out. On slide 68 the curves were evidently drawn with $I(0) = 1$ and $0.5$, not the labelled $1.5$ and $0.75$: with $I(0) = 1$ I get 0.92 and 0.62 (matching the figure, whose curves start at $f(0) = e^{-1/5.82} \approx 0.84$), whereas with $I(0) = 1.5$ the $S(0) = 7.5$ case gives 0.68.
-
-**A point worth making:** at $S(0) = 3 < N_T$ there is no epidemic growth, yet $i \approx 0.27 > 0$ — the initial infecteds still infect some hosts before burning out.
-
-**Implementation hint:** `uniroot(function(i) 1 - i - exp(-(S0 * i + I0) / NT), c(1e-9, 1 - 1e-12))`.
-
-**Optional flair:** the frequency-dependent analogue is the classic Kermack–McKendrick final-size relation, $1 - i = \exp\{-R_0[S(0)\,i + I(0)]\}$ with fractions.
-:::
+A simpler version of the model is the **SIS model**, which assumes that individuals do not gain long-lasting immunity after infection. In this case, individuals move from the Susceptible compartment to the Infected compartment and back again, without ever entering the Recovered compartment. The dynamics of the SIS model can be described by the following set of ODEs:
 
 ```{r}
-#| label: fig-burnout-graphical
-#| fig-cap: "The burnout approximation: the fraction ever infected is where 1 - i meets the exponential curve (placeholder)."
+#| label: fig-sis-diagram
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_burnout() in R/figures.R, then delete the eval/include lines.
-# Spec: g(i) = 1 - i (black) and f(i) = exp(-(S0*i + I0)/NT) (blue) for S0 = 15, I0 = 1.5,
-# NT = 5.82 (slide 67); dashed vertical line at the root (about 0.93).
-plot_burnout()
+#| fig-height: 2.5
+#| fig-cap: "Flow diagram of the SIS model. Recovered individuals return immediately to the susceptible class at rate $\\gamma I$, conferring no lasting immunity."
+plot_sis_diagram()
 ```
+
+$$
+\begin{aligned}
+\frac{dS}{dt} &= -\beta S I + \gamma I\\
+\frac{dI}{dt} &= \beta S I - \gamma I
+\end{aligned}
+$$
+
+For diseases that do not confer long-lasting immunity, individuals may move from the Recovered compartment back to the Susceptible compartment. This leads to the **SIRS model**, which includes a waning immunity term. Other models may include additional compartments, such as Exposed (E) for diseases with a latent period, leading to the SEIR model, leading to the follwing set of ODEs:
 
 ```{r}
-#| label: fig-burnout-effects
-#| fig-cap: "Effects of initial susceptible and infected densities on the fraction ever infected (placeholder)."
+#| label: fig-seir-diagram
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_burnout_effects() in R/figures.R, then delete the eval/include lines.
-# Spec: 2x2 panels like slides 68-69: vary S0 (15 vs 7.5; 6 vs 3) and I0 (1 vs 0.5) with NT = 5.82;
-# mark each intersection. Use I0 = 1 and 0.5 to reproduce the slide numbers (see sync note).
-plot_burnout_effects()
+#| fig-height: 2.8
+#| fig-cap: "SEIR model with waning immunity. Exposed individuals ($E$) progress to infectious at rate $\\sigma E$; recovered individuals ($R$) lose immunity and re-enter the susceptible class at rate $\\delta R$."
+plot_seir_diagram()
 ```
 
+$$
+\begin{aligned}
+\frac{dS}{dt} &= -\beta S I + \delta R\\
+\frac{dE}{dt} &= \beta S I - \sigma E\\
+\frac{dI}{dt} &= \sigma E - \gamma I\\
+\frac{dR}{dt} &= \gamma I - \delta R
+\end{aligned}
+$$
+
+
+You can find more complex models in which some compartments represent a disease vector (e.g., mosquitoes) or a pathogen (e.g., free-living bacteria) in the environment. These models are often referred to as **vector-borne** or **environmental transmission** models, respectively. While the number of compartments and the complexity of the models can vary widely, the basic principles of compartmental modeling remain the same: individuals move between compartments based on rates that depend on the current state of the system. 
+
+@fig-zika-model shows a more complex example from @roosa2019identifiability: a model of **Zika virus transmission** that couples two interacting populations — humans and mosquitoes. The human population is divided into susceptible ($S_h$), exposed ($E_h$), asymptomatically infectious ($A_h$), symptomatically infectious ($I_{h1}$), convalescent ($I_{h2}$), and recovered ($R_h$) classes. Mosquitoes are divided into susceptible ($S_v$), exposed ($E_v$), and infectious ($I_v$) classes. Transmission is bidirectional: infectious mosquitoes ($I_v$) infect susceptible humans ($S_h$), and infectious humans ($A_h$, $I_{h1}$) infect susceptible mosquitoes ($S_v$).
+
+![Compartmental diagram for the Zika virus transmission model of @roosa2019identifiability. The human population (top) is divided into six classes; the mosquito (vector) population (dark blue outline) into three. Arrows are labelled with the rates governing transitions between compartments.](images/zika_roosa2019_fig4.jpg){#fig-zika-model} 

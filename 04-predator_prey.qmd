@@ -381,7 +381,7 @@ A figure comparing model output with the lynx–hare series. A stable limit cycl
 
 **Slides:** listed on Topic 4 slide 2 (Part 3c), but there are no corresponding slides in the deck. Confirm content with your co-instructor.
 
-- Natural link: the spongy moth–baculovirus system from Topic 3 (@sec-baculovirus). Host–pathogen models with one epidemic per year can generate outbreak cycles, much as predator–prey models do.
+- Natural link: the spongy moth–baculovirus system from Topic 3. Host–pathogen models with one epidemic per year can generate outbreak cycles, much as predator–prey models do.
 - Candidate sources [check]: Anderson & May (1980), *Science*, "Infectious diseases and population cycles of forest insects"; Dwyer, Dushoff & Yee (2004), *Nature*, "The combined effects of pathogens and predators on insect outbreaks".
 :::
 
