@@ -9,13 +9,325 @@ source("R/utils.R")
 source("R/figures.R")
 ```
 
+<!-- PLACEHOLDER CONVENTIONS: every placeholder callout has class .placeholder and a title
+     starting with 'PLACEHOLDER'. Figure stubs are R chunks with eval: false / include: false,
+     so they render nothing until you implement the plotting function and delete those two lines.
+     grep -n PLACEHOLDER *.qmd lists everything left to write. -->
+
 ## Overview {#sec-topic2-overview}
+
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Chapter overview (Topic 2)
+
+**Slides:** `Topic2_EandE_with_math_10Feb2026.pptx`, slides 1–5.
+
+- Opening question (slide 1): what happens when population growth outstrips resources? Growth slows, so rates of birth and death change with population density — "density-dependent" growth.
+- Exponential models are still useful (slide 3). Gotelli's line that 150 years of exponential growth would produce $3 \times 10^{25}$ cattle, outweighing the Earth, can obscure real uses: human populations over short periods, endangered species.
+- What a model is (slide 4): equations that attempt to describe nature; necessarily simplifications that let us understand what is going on without every detail; not expected to fit data perfectly, because data are affected by apparently random fluctuations (weather) and complexities we leave out.
+- Outline (slide 2): Part 1, density dependence (a. in nature; b. the logistic model, equilibria and stability; c. models vs. data). Part 2, the discrete logistic model (a. structure; b. cycles and chaos — "nature is complicated"). Part 3, logistic growth and fisheries (a. fisheries models; b. avoiding collapses).
+- What to know (slide 5): Part 1 — what limited growth looks like in nature; what the logistic model tells us about it. Part 2 — what it means to have inherent cycles; why the discrete logistic model shows them. Part 3 — the structure of the models; how fisheries can avoid collapse, and why intervention is needed.
+
+**Order note:** the slides go data (1a) $\to$ model (1b) $\to$ model vs. data (1c). Your chapter puts the model first, which works well because the fitting needs the model; just make sure the pheasant, seal and saddleback examples are introduced before the SSE comparisons.
+
+**Notation crosswalk:**
+
+| Quantity | These notes | Slides |
+|---|---|---|
+| Equilibrium | $N^*$ (logistic-map section) | $\hat N$ ("the hat means calculated at equilibrium") |
+| Logistic-map parameter | $r$ in $N_{t+1} = rN_t(1 - N_t)$ | $\lambda = 1 + r$ in $N_{t+1} = \lambda N_t(1 - N_t/K')$ |
+| Logistic-map state | $N_t \in [0, 1]$, scaled | $N_t$, with the constant $K'$ |
+| Constant harvest | — | $H$, number harvested per unit time |
+| Proportional harvest | — | $h$, fraction harvested per unit time |
+:::
 
 ## Limits to growth: the logistic model {#sec-logistic}
 
+### From density-dependent birth and death to the logistic equation {#sec-logistic-derivation}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Deriving the logistic from density-dependent rates (chalkboard)
+
+**Slides:** Topic 2, slides 15–19 (chalkboard 15–18).
+
+Rewrite the exponential model (the board cites Gotelli p. 26) with per-capita birth and death rates that depend on density:
+
+$$
+\frac{dN}{dt} = \big(b'(N) - d'(N)\big)N, \qquad b'(N) = b - aN, \qquad d'(N) = d + cN
+$$
+
+The birth rate declines with density and the death rate increases with it. The board notes "you will use these expressions in the lab" — check what the lab expects.
+
+$$
+\begin{aligned}
+\frac{dN}{dt} &= \big[(b - aN) - (d + cN)\big]N\\
+&= \big[(b - d) - (a + c)N\big]N\\
+&= (b - d)\left[1 - \frac{(a + c)}{(b - d)}N\right]N
+\end{aligned}
+$$
+
+Define $r = b - d$ and $K = \dfrac{b - d}{a + c}$:
+
+$$
+\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right)
+$$
+
+Definitions as on slide 19: $N$ population density; $r$ reproductive rate or intrinsic rate of increase; $K$ carrying capacity.
+
+Interpretation to add: $K$ is the density at which the per-capita birth and death rates are equal, $b'(K) = d'(K)$.
+:::
+
+```{r}
+#| label: fig-dd-birth-death
+#| fig-cap: "Density-dependent per-capita birth and death rates; they cross at the carrying capacity K (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_dd_birth_death() in R/figures.R, then delete the eval/include lines.
+# Spec: b'(N) = b - aN (declining) and d'(N) = d + cN (rising) vs N; vertical line where they cross
+# at K = (b - d)/(a + c). Not on the slides, but a standard companion to chalkboard 16 (Gotelli-style).
+plot_dd_birth_death()
+```
+
+### Solving the logistic equation {#sec-logistic-solution}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Solving the logistic equation
+
+**Slides:** Topic 2, slides 20 and 32.
+
+The slides give the solution, obtained by "partial fractions integration", and call it "sometimes useful but often boring" — students are not expected to derive it:
+
+$$
+N(t) = \frac{K}{1 + \left(\dfrac{K - N_0}{N_0}\right)e^{-rt}}
+$$
+
+Optional derivation, if you want it (e.g., in a collapsible callout):
+
+$$
+\begin{aligned}
+\frac{dN}{N(1 - N/K)} &= r\,dt, \qquad \frac{1}{N(1 - N/K)} = \frac{K}{N(K - N)} = \frac{1}{N} + \frac{1}{K - N}\\
+\int \left(\frac{1}{N} + \frac{1}{K - N}\right) dN &= \log\frac{N}{K - N} = rt + c\\
+\frac{N(t)}{K - N(t)} &= \frac{N_0}{K - N_0}\,e^{rt}
+\quad\Longrightarrow\quad N(t) = \frac{K}{1 + \frac{K - N_0}{N_0}e^{-rt}}
+\end{aligned}
+$$
+
+The solution is used again in the model-fitting section (slide 32): given $N(0)$, $t_i$, $r$ and $K$, the model projects $N(t_i)$.
+:::
+
+### Thinking qualitatively {#sec-logistic-qualitative}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Thinking qualitatively about the logistic
+
+**Slides:** Topic 2, slides 21–25. The slides' point: "What's more useful is to think qualitatively."
+
+- $N \ll K$: $\frac{dN}{dt} \approx rN$, so $N(t) \approx N(0)e^{rt}$ — exponential growth.
+- $N \approx K$: $\frac{dN}{dt} \approx 0$.
+- $N > K$: $\frac{dN}{dt} < 0$; $N < K$: $\frac{dN}{dt} > 0$.
+- Per-capita rate (slide 24): dividing by $N$ gives $\frac{1}{N}\frac{dN}{dt} = r\left(1 - \frac{N}{K}\right)$, a straight line with negative slope crossing the horizontal axis at $N = K$ (contrast with the flat line of exponential growth).
+- Plotting the right-hand side, $\frac{dN}{dt}$, against $N$ (slide 25): a downward parabola, positive between 0 and $K$, negative above $K$, with arrows showing $N$ moving toward $K$. Its maximum, $rK/4$ at $N = K/2$, is worth pointing out now because it becomes the maximum sustainable yield in Part 3. (The slides use $r = 1$, $K = 100$, so the peak is 25.)
+:::
+
+```{r}
+#| label: fig-logistic-percapita
+#| fig-cap: "Per-capita growth rate under logistic growth declines linearly with density (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_logistic_percapita() in R/figures.R, then delete the eval/include lines.
+# Spec: (1/N) dN/dt = r(1 - N/K) vs N for r = 1, K = 100 (slide 24); vertical red line at K;
+# optional dashed horizontal line at r for the exponential model.
+plot_logistic_percapita()
+```
+
+```{r}
+#| label: fig-logistic-dndt
+#| fig-cap: "Logistic growth rate dN/dt as a function of N, with arrows showing the direction of change (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_logistic_dndt() in R/figures.R, then delete the eval/include lines.
+# Spec: dN/dt = rN(1 - N/K) vs N in [0, 110], r = 1, K = 100 (peak 25 at N = 50, as on slides 25/27);
+# arrows along the N axis pointing right for 0 < N < K and left for N > K; open circle at 0 (unstable),
+# filled circle at K (stable).
+plot_logistic_dndt()
+```
+
+### Equilibria and stability {#sec-logistic-equilibria}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Equilibria and stability
+
+**Slides:** Topic 2, slides 26–29.
+
+- "A new idea: equilibrium" (slide 26). At equilibrium the population is not changing, so we calculate it by setting $\frac{dN}{dt} = 0$:
+
+$$
+rN\left(1 - \frac{N}{K}\right) = 0 \quad\Longrightarrow\quad \hat N = 0 \quad\text{or}\quad \hat N = K
+$$
+
+  The slides use a hat: "$\hat N$ means calculated at equilibrium" (your logistic-map section uses $N^*$ — pick one or mention both).
+- Stability (slide 27): because introducing a few organisms leads to rapid growth, zero is an *unstable* equilibrium; $K$ is a *stable* equilibrium (arrows on the $dN/dt$-vs-$N$ plot point toward $K$ from both sides).
+- The complete picture (slide 29): if $N(0) > K$ the population declines to $K$; if $N(0) < K$ it increases to $K$. The slide uses $K = 100$ with $N(0) = 150$ and $N(0) = 0.1$ (from the plot, $r \approx 0.5$ — confirm).
+
+**Optional flair (beyond slides):** linear stability via the sign of $f'(\hat N)$ for $f(N) = rN(1 - N/K)$: $f'(0) = r > 0$ (unstable), $f'(K) = -r < 0$ (stable).
+:::
+
+```{r}
+#| label: fig-logistic-trajectories
+#| fig-cap: "Logistic trajectories approach the carrying capacity from above and below (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_logistic_trajectories() in R/figures.R, then delete the eval/include lines.
+# Spec: analytic solution with K = 100, N0 = 150 and N0 = 0.1, r about 0.5 (slide 29), t in [0, 35];
+# horizontal line at K.
+plot_logistic_trajectories()
+```
+
 ## Density dependence in the real world {#sec-density-dependence}
 
+### Evidence from introductions and recoveries {#sec-dd-evidence}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Pheasants, fur seals and saddlebacks
+
+**Slides:** Topic 2, slides 6–14.
+
+- Why reintroductions are useful (slide 6, quoting Armstrong et al. 2005, *J. Anim. Ecol.* 74: 160–170): populations can be studied across a range of densities without the change in density being confounded with environmental conditions.
+- **Ring-necked pheasants** (slides 7–8): introduced from Asia to North America as game birds; introduced onto Protection Island, Washington, to see how fast pheasants grow when not hunted (the slide credits Oregon wildlife officials). Data: Einarsen (1945), "Some factors affecting ring-necked pheasant population density", *The Murrelet* 26(1): 2–9.
+- **Fur seals** (slides 9–12): Victorian fashion for seal-fur jackets and hats (Cowie 2021, "Victims of Fashion"); hunted almost to extinction in the 19th century; hunting ended under the 1972 Convention for the Conservation of Antarctic Seals (signatories listed on slide 9). Subantarctic fur seals, *Arctocephalus tropicalis*, recolonized the Crozet Archipelago from 1978 [CITE: Hofmeyr et al. 2016, Red List assessment, as on slide 11]. Slide 12's point: population growth rate declined with density, so growth was not exponential.
+- **North Island saddleback**, *Philesturnus rufusater* (slides 13–14): almost exterminated by Norway rats; reintroduced to Mokoia Island after rats were eradicated; a poison drop aimed at mice apparently killed some birds. Data: Armstrong et al. (2005).
+:::
+
+```{r}
+#| label: fig-seal-percapita
+#| fig-cap: "Per-capita growth of the Crozet fur seal population declines with density (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_seal_percapita() in R/figures.R, then delete the eval/include lines.
+# Spec: log(N[t+1]/N[t]) vs N[t] for the Crozet A. tropicalis counts, with a fitted line
+# (negative slope = density dependence). Directly illustrates slide 12. Data: source behind slide 11.
+plot_seal_percapita()
+```
+
+### Fitting models to data {#sec-fitting}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Fitting models to data with the sum of squared errors
+
+**Slides:** Topic 2, slides 30–35.
+
+- A standard way to assess fit is the sum of squared errors (SSE) between model and data — as in fitting a regression line (slide 31, figure credited to notarocketscientist.xyz):
+
+$$
+\text{SE}_{\text{line}} = \big[y_1 - (ax_1 + b)\big]^2 + \big[y_2 - (ax_2 + b)\big]^2 + \dots + \big[y_n - (ax_n + b)\big]^2,
+$$
+
+  and we choose $a$ and $b$ to minimize it.
+- For curves the principle is the same (slide 33):
+
+$$
+\text{SSE} = \sum_{i=1}^{n} \Big(\underbrace{m(N(0), t_i, r, K)}_{\text{the model}} - \underbrace{d(t_i)}_{\text{the data}}\Big)^2
+$$
+
+  Given $N(0)$, $t_i$, $r$ and $K$, the model projects $N(t_i)$; minimizing SSE gives best-fit $r$ and $K$.
+- Pheasants (slide 34): the fit is so good the model line "almost looks like I just connected the dots" (it isn't).
+- Fur seals (slide 35): a worse fit, with a big discrepancy around the 1990 peak. Possible explanations offered: random effects of weather, or a population inherently likely to fluctuate — which sets up the discrete logistic model.
+- Implementation hint: `optim()` on the SSE using the analytic solution, or `nls()`.
+
+**Interactive idea (fits your OJS style):** sliders for $r$ and $K$ with the data, model curve and live SSE ("beat the optimizer").
+:::
+
+```{r}
+#| label: fig-logistic-fits
+#| fig-cap: "Best-fit logistic curves for the Protection Island pheasants and the Crozet fur seals (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_logistic_fits() in R/figures.R, then delete the eval/include lines.
+# Spec: two panels, data points + least-squares logistic curve (fit r, K; N(0) fixed at first count).
+# Pheasants: Einarsen 1945, ~5 years. Seals: years since establishment (1978-1993).
+plot_logistic_fits()
+```
+
+### Logistic or exponential? Comparing models {#sec-model-comparison}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Comparing the logistic and exponential models
+
+**Slides:** Topic 2, slides 36–38.
+
+- The slides' rule (slide 36): if model A has a smaller SSE than model B, model A is the better model. We test whether the logistic or the exponential model better explains the pheasant and seal data.
+- For small $N(t)$ the two models are nearly the same (slide 37), so maybe the exponential is good enough?
+- No (slide 38): seals, SSE logistic = 16,580 vs. exponential = 34,009; pheasants, SSE logistic = 143 vs. exponential = 59,600.
+
+**Optional nuance (coordinate first):** the exponential model is the $K \to \infty$ limit of the logistic, so the logistic can never fit worse; a fairer comparison penalizes the extra parameter (AIC, or an $F$-test for nested models). If you add this, agree on wording so students don't hear two different rules.
+:::
+
+```{r}
+#| label: fig-model-comparison
+#| fig-cap: "Logistic and exponential fits to the seal and pheasant data, with SSE values (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_model_comparison() in R/figures.R, then delete the eval/include lines.
+# Spec: two panels as on slide 38: data points, black logistic fit, red exponential fit;
+# annotate SSE (slides: seals 16580 vs 34009; pheasants 143 vs 59600 - your values may differ).
+plot_model_comparison()
+```
+
 ## The logistic map
+
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Motivation and derivation from the continuous logistic (chalkboard)
+
+**Slides:** Topic 2, slides 39–44 (chalkboard 40–44).
+
+*Motivation (slide 39).* The seal population fluctuated a lot. Many things could cause this, including apparently random weather; the slides consider just one: the interacting effects of **seasonality** (reproduction once a year) and **density dependence**.
+
+*Derivation.* Go back to the definition of the derivative, but instead of letting $\Delta t \to 0$, set $\Delta t = 1$:
+
+$$
+\frac{dN}{dt} = \lim_{\Delta t \to 0}\frac{N(t + \Delta t) - N(t)}{\Delta t} = rN\left(1 - \frac{N}{K}\right)
+\quad\longrightarrow\quad N(t+1) - N(t) = rN(t)\left(1 - \frac{N(t)}{K}\right)
+$$
+
+With the subscript convention for discrete jumps:
+
+$$
+\begin{aligned}
+N_{t+1} &= N_t + rN_t\left(1 - \frac{N_t}{K}\right) = N_t + rN_t - \frac{rN_t^2}{K}\\
+&= (r+1)N_t - \frac{rN_t^2}{K} = (r+1)N_t\left(1 - \frac{rN_t}{(r+1)K}\right)
+\end{aligned}
+$$
+
+Let $\lambda = r + 1$ and $K' = \frac{(r+1)K}{r}$, so that $\frac{rN_t}{(r+1)K} = \frac{N_t}{K'}$:
+
+$$
+N_{t+1} = \lambda N_t\left(1 - \frac{N_t}{K'}\right)
+$$
+
+*Equilibrium (chalkboard 43–44).* The board asks: at equilibrium, is $N_{t+1} = 0$ or $N_{t+1} = N_t$? (The latter.) Let $\hat N = N_{t+1} = N_t$:
+
+$$
+\hat N = \lambda \hat N\left(1 - \frac{\hat N}{K'}\right)
+\;\Rightarrow\; 1 = \lambda\left(1 - \frac{\hat N}{K'}\right)
+\;\Rightarrow\; \hat N = K'\left(1 - \frac{1}{\lambda}\right) = K'\,\frac{\lambda - 1}{\lambda}
+$$
+
+The board notes that $K'$ does not affect whether cycles occur, which justifies scaling by $K'$: with $x_t = N_t/K'$ we get $x_{t+1} = \lambda x_t(1 - x_t)$, your form below.
+
+**Sync notes:**
+
+- Your $r$ in this section is the slides' $\lambda = 1 + r$, and your $N^* = 1 - 1/r$ is their $\hat N/K' = 1 - 1/\lambda$. Students from the other session will look for $\lambda$; consider renaming, or adding one sentence.
+- Two different $\lambda$–$r$ relations now exist in the course: $\lambda = e^r$ (Topic 1, slide 24) and $\lambda = 1 + r$ (here, from $\Delta t = 1$).
+- Your PDF figure caption points to `#sec-logistic` (the continuous-model section). This section has no anchor yet; consider `{#sec-logistic-map}`.
+:::
 
 The **logistic map** is the simplest discrete-time model that produces both stable dynamics and chaos:
 
@@ -108,4 +420,180 @@ plot_logistic_ts_facet()
 ```
 :::
 
+### What the slides show at each value of the growth parameter {#sec-logistic-map-regimes}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Regimes, sensitivity to initial conditions, and the long-run plot
+
+**Slides:** Topic 2, slides 45–49.
+
+- $\lambda = 2$: stable equilibrium. $\lambda = 3.2$: "unstable equilibrium: cycle with period 2" (slide 45).
+- $\lambda = 3.5$: cycle with period 4. $\lambda = 3.58$: labelled "cycle with period 8" (slide 46).
+- For a 4-cycle (or any small-period cycle), two slightly different starting values ($N_0 = 0.02$ vs. $0.01$ at $\lambda = 3.5$) give the same output (slide 47).
+- Chaos, "which has a near-infinite period": the same two starting values at $\lambda = 3.58$ give wildly different output (slide 48).
+- Slide 49 plots the long-term value of $N_t$ against $\lambda$, showing the equilibrium curve $\hat N = 1 - 1/\lambda$ (scaled). Your bifurcation diagram generalizes it nicely.
+
+**Sync note:** slide 46 labels $\lambda = 3.58$ a period-8 cycle, while slide 48 uses the same value to illustrate chaos. 3.58 is past the onset of chaos (about 3.5699); I get a positive Lyapunov exponent (about +0.1) there. A clean 8-cycle needs $\lambda \approx 3.55$ (I checked 3.55 and 3.56). Your text's "chaos near $r \approx 3.57$" is right; you may want to flag this to your co-instructor.
+
+**Interactive idea:** in your OJS widget, overlay a second trajectory started at $N_0 + 0.01$ to show sensitivity to initial conditions directly (slides 47–48).
+:::
+
+```{r}
+#| label: fig-logistic-map-sensitivity
+#| fig-cap: "Two nearby starting values stay together on a 4-cycle but diverge under chaos (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_logistic_map_sensitivity() in R/figures.R, then delete the eval/include lines.
+# Spec: 2x2 panels of x[t] for t = 0..50: lambda = 3.5 and 3.58 (rows) x N0 = 0.01 and 0.02,
+# or overlay the two N0 per panel. Matches slides 47-48 (scaled units).
+plot_logistic_map_sensitivity()
+```
+
+### Why does the discrete model cycle? {#sec-why-cycles}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Why the discrete model cycles, and what we learn from it
+
+**Slides:** Topic 2, slides 50–52.
+
+- Why cycles in discrete time but not continuous time (slide 50)? In the discrete model, density dependence acts only once per year, so the population can overshoot and undershoot its equilibrium. In continuous time the population responds instantly, so it never overshoots.
+- Comparing model to data (slide 51): the seal time series beside a discrete-logistic trajectory — qualitatively similar fluctuations.
+- Lessons (slide 52): cycles show that populations can fluctuate just because of density dependence plus seasonal reproduction; density dependence can lead to very complex dynamics; the cycles are inherent in the ecology (no outside causes needed — "it's all in the model"); simple models can sometimes explain complex data.
+
+**Optional flair:** May (1976, *Nature*), "Simple mathematical models with very complicated dynamics". The "delay causes overshoot" idea returns in Topic 4 (predator–prey lags; measles and the school year).
+:::
+
+## Harvesting and fisheries {#sec-fisheries}
+
+### Why fisheries need population models {#sec-fisheries-intro}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Fisheries collapse and density dependence
+
+**Slides:** Topic 2, slides 53–56 and 76.
+
+- Large-scale fisheries produced a superabundance of fish; some believed fish populations were inexhaustible. Later collapses made clear that fish do not increase without bound, which drove fisheries biologists to density-dependence models (slide 53).
+- Atlantic cod, *Gadus morhua*: where people (used to) catch lots of cod (slide 54); the collapse of the cod fishery in Atlantic Canada (slides 55–56).
+- Slide 76: the cod fishery has not bounced back, perhaps because harp seals are eating the few remaining cod (figure comparing harp seal predation and fishery mortality before and after the collapse).
+- Data suggestion: RAM Legacy Stock Assessment Database; DFO stock assessments for northern cod.
+
+**Optional flair:** T. H. Huxley's 1883 claim that the great sea fisheries are probably inexhaustible [check exact wording before quoting].
+:::
+
+```{r}
+#| label: fig-cod-collapse
+#| fig-cap: "Landings of Atlantic cod off Newfoundland and Labrador (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_cod_collapse() in R/figures.R, then delete the eval/include lines.
+# Spec: annual northern cod landings (or biomass) through the early-1990s collapse and moratorium.
+# Data: RAM Legacy or DFO (check license).
+plot_cod_collapse()
+```
+
+### Constant harvest {#sec-constant-harvest}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Harvesting a constant number: maximum sustainable yield
+
+**Slides:** Topic 2, slides 57–64 (chalkboard 58–60).
+
+Model (slide 57), with $H$ the number of fish harvested per unit time:
+
+$$
+\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right) - H
+$$
+
+*Equilibria via the quadratic formula (chalkboard 58–59).*
+
+$$
+\begin{aligned}
+rN - \frac{rN^2}{K} - H &= 0 \;\Longrightarrow\; \frac{r}{K}N^2 - rN + H = 0 \;\Longrightarrow\; \frac{N^2}{K} - N + \frac{H}{r} = 0
+\end{aligned}
+$$
+
+With $a = 1/K$, $b = -1$, $c = H/r$ in $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$:
+
+$$
+\hat N = \frac{K}{2} \pm \frac{K}{2}\sqrt{1 - \frac{4H}{rK}} = \frac{K}{2}\left[1 \pm \sqrt{1 - \frac{4H}{rK}}\right] \qquad \text{(two equilibria)}
+$$
+
+*Maximum harvest (chalkboard 59–60).* "Fish cannot be complex numbers", so we need $1 - \frac{4H}{rK} \ge 0$, i.e., $H \le \frac{rK}{4}$. At $H = \frac{rK}{4}$ the two equilibria merge at $\hat N = K/2$: this is the **maximum sustainable yield** (MSY), "the maximum amount we can harvest without reducing the fish population" (slide 62).
+
+*Graphical view (slide 61; $r = 1$, $K = 100$).* Horizontal lines $H$ against the parabola $rN(1 - N/K)$; intersections are equilibria. My check of the numbers:
+
+| $H$ | Equilibria |
+|---|---|
+| 15 | $\hat N \approx 18.4$ and $81.6$ |
+| 20 | $\hat N \approx 27.6$ and $72.4$ |
+| 25 = MSY | $\hat N = 50$ (single) |
+| 27 | none: the population collapses |
+
+*Stability (slides 63–64).* The population grows where $rN(1 - N/K) > H$ and shrinks where $rN(1 - N/K) < H$. The upper equilibrium is stable, the lower one unstable. At MSY the single equilibrium is stable only from above: "if we aim for the MSY, and we over-harvest slightly, the population will go to zero!" — "the stability situation is very bad".
+:::
+
+```{r}
+#| label: fig-harvest-constant
+#| fig-cap: "Constant harvesting: equilibria are where the logistic growth curve meets the harvest line (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_harvest_constant() in R/figures.R, then delete the eval/include lines.
+# Spec: rN(1 - N/K) vs N (r = 1, K = 100) with horizontal lines H = 15, 20, 25, 27 (slide 61);
+# mark equilibria, arrows for direction of change; label MSY = rK/4 = 25.
+plot_harvest_constant()
+```
+
+### Proportional harvest {#sec-proportional-harvest}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Harvesting a constant fraction
+
+**Slides:** Topic 2, slides 65–69 (chalkboard 66).
+
+Model (slide 65), with $h$ the *fraction* of fish harvested per unit time:
+
+$$
+\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right) - hN
+$$
+
+*Equilibrium (chalkboard 66).*
+
+$$
+r\left(1 - \frac{\hat N}{K}\right) - h = 0 \;\Longrightarrow\; 1 - \frac{\hat N}{K} = \frac{h}{r} \;\Longrightarrow\; \hat N = K\left(1 - \frac{h}{r}\right)
+$$
+
+$\hat N > 0$ — the fish do not go extinct — as long as $h < r$ (slide 67: keep the harvest rate below the population growth rate).
+
+*Stability (slides 68–69).* Graphically, the line $hN$ through the origin crosses the parabola once at $\hat N > 0$; the population grows below it and shrinks above it, so the equilibrium is stable from both sides: "the stability situation is way better".
+
+**Optional flair (not on slides):** the equilibrium yield is $Y(h) = h\hat N = hK(1 - h/r)$, maximized at $h = r/2$ with $Y = rK/4$ — the same MSY as before, but now at a stable equilibrium.
+:::
+
+```{r}
+#| label: fig-harvest-proportional
+#| fig-cap: "Proportional harvesting: a single, stable interior equilibrium (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_harvest_proportional() in R/figures.R, then delete the eval/include lines.
+# Spec: rN(1 - N/K) vs N (r = 1, K = 100) with the line hN for one or more h < r; mark the
+# intersection at K(1 - h/r) with inward-pointing arrows (slides 67-69).
+plot_harvest_proportional()
+```
+
+### Policy: quotas in practice {#sec-fisheries-policy}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Policy recommendations and the Peruvian anchoveta
+
+**Slides:** Topic 2, slides 70–75 and 77.
+
+- Policy recommendations based on the models (slide 70): harvesting the same *number* of fish every year is likely to lead to collapse; harvesting the same *fraction* every year is sustainable, provided you can fend off political pressure to increase the fraction.
+- Peruvian anchoveta, *Engraulis ringens* (slides 71–73): "so far, so good"; the government adjusts the quota each year based on estimates of how many fish are present (slide 73 cites a 2024 SeafoodSource article on the first fishing season of 2024).
+- Contrasting assessments: Schreiber (2012) — the Peruvian system is working well (slide 74); Damonte et al. (2025) — the system encourages small-boat fishers to fish illegally, encouraged by the big companies (slide 75). [CITE both — full references needed.]
+- Closing (slide 77): the opening of Sebastian Junger's *The Perfect Storm* (a note in a bottle from the schooner *Falcon*, Georges Bank, 1896) and its epigraph from Walter Scott's *The Antiquary*: "It's no fish ye're buying, it's men's lives." The slide reproduces several paragraphs of the book; for published notes, a short quote or a paraphrase is safer.
+:::
 

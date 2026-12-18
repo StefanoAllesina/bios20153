@@ -9,6 +9,390 @@ source("R/utils.R")
 source("R/figures.R")
 ```
 
+<!-- PLACEHOLDER CONVENTIONS: every placeholder callout has class .placeholder and a title
+     starting with 'PLACEHOLDER'. Figure stubs are R chunks with eval: false / include: false,
+     so they render nothing until you implement the plotting function and delete those two lines.
+     grep -n PLACEHOLDER *.qmd lists everything left to write. -->
+
 ## Overview {#sec-topic4-overview}
 
-<!-- Chapter content goes here -->
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Chapter overview (Topic 4)
+
+**Slides:** `Topic 4_EandE_includingMath.pptx`, slides 1–2.
+
+- Framing (slide 1): predators often have very large impacts on their prey; these impacts may take decades to become apparent; over the long term, predator–prey interactions can lead to population cycles; host–pathogen interactions can similarly cycle. Callback to Topic 1 (slide 13): "to ecologists, host–pathogen interactions and predator–prey interactions are almost equivalent".
+- What to know (slide 2):
+  - Part 1, predator–prey interactions and the Lotka–Volterra model: a. predator–prey interactions can cause cycling; b. the relationship between predator–prey phase planes and time series; c. the lynx–hare data and the Lotka–Volterra model.
+  - Part 2, the Rosenzweig–MacArthur model: a. its realistic complications; c. phase planes and time series for the model (the slide skips "b").
+  - Part 3, experimental tests and alternative models: a. snowshoe hares, lynxes and grizzly bears; b. red grouse and worms; c. insects and pathogens; d. measles and the school year.
+- **Sync note:** Part 3c and 3d have no slides in this deck, which ends at slide 43 (grouse results). Check with your co-instructor whether they were covered in a later lecture.
+
+**Notation crosswalk:**
+
+| Symbol | Lotka–Volterra (slides 5–10) | Rosenzweig–MacArthur (slides 23–27) |
+|---|---|---|
+| Prey | $V$ ("victim") | $N$ (slide 27 also writes $V$ in the predation term) |
+| Predator | $P$ | $P$ |
+| Prey growth | $rV$ (exponential) | $rN(1 - N/K)$ (logistic) |
+| Predation | $\alpha V P$ (Type I) | $\dfrac{aNP}{1 + ahN}$ (Type II; $a$ capture efficiency, $h$ handling time) |
+| Predator births | $\beta V P$ | $e\,\dfrac{aNP}{1 + ahN}$ ($e$ conversion efficiency) |
+| Predator death | $\gamma P$ | $mP$ |
+
+Note: $\beta$ and $\gamma$ mean transmission and recovery in Topic 3 but conversion and predator death here.
+:::
+
+## Lotka, Volterra, and d'Ancona {#sec-lv-history}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — History: from wartime fish catches to a model
+
+**Slides:** Topic 4, slides 3–4.
+
+- The idea that predator–prey interactions can cause cycles was first suggested by the American actuary A. J. Lotka and the mathematician Vito Volterra (as worded on slide 3); further support came from the Canada lynx and snowshoe hare.
+- Volterra and d'Ancona, "math meets biology" (slide 4): d'Ancona, a fisheries biologist, noticed that larger predatory fish such as sharks went way up during World War I. Fisheries shut down during the war, so their targets — mostly smaller fish such as anchovies and herrings — likely increased too. He asked his father-in-law, Volterra, whether increases in small fish could be connected to increases in the large predatory fish.
+- Classic sources: [CITE: Lotka (1925), *Elements of Physical Biology*; Volterra (1926), "Fluctuations in the abundance of a species considered mathematically", *Nature*.]
+:::
+
+## The Lotka–Volterra model {#sec-lv-model}
+
+### Model structure {#sec-lv-structure}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — The Lotka–Volterra model, side by side with SIR (chalkboard)
+
+**Slides:** Topic 4, slide 5 (chalkboard).
+
+The board writes the host–pathogen and predator–prey models side by side:
+
+$$
+\begin{aligned}
+&\text{Host–pathogen} && \text{Predator–prey}\\
+&\frac{dS}{dt} = -\beta S I && \frac{dV}{dt} = rV - \alpha V P\\
+&\frac{dI}{dt} = \beta S I - \gamma I && \frac{dP}{dt} = \beta V P - \gamma P
+\end{aligned}
+$$
+
+- $V$ for victim (prey), $P$ for predator.
+- $rV$: prey growth (exponential in the absence of predators). $\alpha VP$: predation.
+- $\beta VP$: predation events lead to births of new predators. $\gamma P$: predator death.
+- $\beta < \alpha$ because it takes multiple predation events to create a new predator.
+:::
+
+### Isoclines and the phase plane {#sec-lv-isoclines}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Zero-growth isoclines and cycles (chalkboard)
+
+**Slides:** Topic 4, slides 6–8 (chalkboard).
+
+"For this model there is a new thing that we can do: calculate isoclines." Isoclines are the boundaries between where populations increase and where they decrease.
+
+*Prey isocline (chalkboard 6).*
+
+$$
+\frac{dV}{dt} = rV - \alpha VP > 0 \;\Longrightarrow\; V(r - \alpha P) > 0 \;\Longrightarrow\; P < \frac{r}{\alpha} \quad (V > 0)
+$$
+
+Prey increase when predators are rare. On the line $P = r/\alpha$, $dV/dt = 0$ everywhere: the prey isocline.
+
+*Predator isocline (chalkboard 7).*
+
+$$
+\frac{dP}{dt} = \beta VP - \gamma P > 0 \;\Longrightarrow\; P(\beta V - \gamma) > 0 \;\Longrightarrow\; V > \frac{\gamma}{\beta} \quad (P > 0)
+$$
+
+If prey density is high, predators increase. On the line $V = \gamma/\beta$, $dP/dt = 0$: the predator isocline.
+
+*Phase plane (chalkboard 8).* The isoclines cross at the equilibrium point $(\hat V, \hat P) = (\gamma/\beta,\; r/\alpha)$ and divide the plane into four quadrants; arrows in each show the populations circling the equilibrium (counter-clockwise with prey on the horizontal axis). In the time series, predator peaks lag prey peaks.
+:::
+
+```{r}
+#| label: fig-lv-phase
+#| fig-cap: "Lotka-Volterra phase plane with isoclines and direction arrows, and the corresponding time series (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_lv_phase() in R/figures.R, then delete the eval/include lines.
+# Spec: (a) V-P phase plane with horizontal prey isocline P = r/alpha and vertical predator isocline
+# V = gamma/beta, quadrant arrows, one closed orbit; (b) V and P vs time showing the predator lag.
+# Slide 11's example has its equilibrium near (V, P) = (200, 50).
+plot_lv_phase()
+```
+
+### Neutral stability {#sec-lv-neutral}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Neutrally stable cycles
+
+**Slides:** Topic 4, slides 9–11.
+
+- The equilibrium and the cycles are "neutrally stable" (chalkboard 9): each starting point gives its own closed orbit, so the amplitude depends on the initial conditions (slide 11: four sets of initial conditions, four nested orbits and four time series).
+- Implication (chalkboard 10): in nature we might expect amplitudes to differ between locations and to change whenever something perturbs the system. "This is not what we see."
+
+**Optional flair (not on slides):** neutral stability comes from a conserved quantity. Along any trajectory,
+
+$$
+H(V, P) = \beta V - \gamma \log V + \alpha P - r \log P
+$$
+
+is constant ($dH/dt = 0$), so trajectories are closed curves. Any small change to the model, such as density dependence in the prey, destroys this property — a good bridge to Rosenzweig–MacArthur.
+:::
+
+```{r}
+#| label: fig-lv-neutral
+#| fig-cap: "Neutrally stable Lotka-Volterra cycles: different initial conditions give different amplitudes (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_lv_neutral() in R/figures.R, then delete the eval/include lines.
+# Spec: four nested closed orbits around the equilibrium (as on slide 11), plus small time-series insets
+# or a second panel with the four prey trajectories.
+plot_lv_neutral()
+```
+
+## Lynx and hares: the data {#sec-lynx-hare}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Fur trapping records and the lynx–hare cycle
+
+**Slides:** Topic 4, slides 12–19.
+
+- Fur trapping (slide 12): the backbone of Canada's economy from about 1600 to the mid-1800s (the slide adds "big business: \$160,000,000 in 1986"). The Hudson's Bay Company held a monopoly for most of this period and was the de facto government in large parts of Canada. Its officials recorded the number of each type of fur bought from trappers; pelt counts have been compared with animal numbers in many places, confirming they are a useful statistic.
+- Species with pelt records (slides 13–14): muskrat, mink, wolf, Canada lynx, wolverine, (red?) fox, snowshoe hare, fisher.
+- Canada lynx, *Lynx canadensis* (slide 15): 48–56 cm at the shoulder, 5–17 kg; long dense fur, popular for coats. Seton (1920, *The Arctic Prairies*) on the lynx's dependence on hares ("lives on rabbits, thinks rabbits…").
+- Snowshoes (slide 16, *Canadian Encyclopedia*) and the snowshoe hare, *Lepus americanus* (slide 17): coat changes from brown in summer to white in winter; the winter pelt was popular for coats.
+- Lynx and hare on one graph (slide 18): peaks in lynx usually follow peaks in hares, and the amplitude stays roughly the same over time.
+- Model vs. data (slide 19): consistent with Lotka–Volterra — lynx peaks follow hare peaks; not consistent — the roughly constant amplitude. "The neutral stability of the model is generally concerning and weird and horrible."
+- Data: base R's `datasets::lynx` (annual Canadian lynx trappings, 1821–1934); paired hare series in the classic Hudson's Bay compilations [CITE: e.g., MacLulich (1937); Elton & Nicholson (1942) — check].
+:::
+
+```{r}
+#| label: fig-lynx-hare
+#| fig-cap: "Hudson's Bay Company pelt records for snowshoe hare and Canada lynx (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_lynx_hare() in R/figures.R, then delete the eval/include lines.
+# Spec: hare and lynx pelts vs year on one plot (two y-axes or scaled), as on slide 18;
+# lynx from datasets::lynx, hare from a classic compilation (check source and years).
+plot_lynx_hare()
+```
+
+## Adding realism: the Rosenzweig–MacArthur model {#sec-rm}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Two realistic complications
+
+**Slides:** Topic 4, slide 20.
+
+How can we produce a model with stable cycles? By adding two realistic complications:
+
+1. Density-dependent prey growth, $rN(1 - N/K)$.
+2. A "functional response" for the predator, allowing for the time it takes a predator to find its prey and to "handle" it (kill and eat it).
+:::
+
+### Functional responses {#sec-functional-response}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Type I and Type II functional responses
+
+**Slides:** Topic 4, slides 21–22.
+
+- *Type I* (slide 21): if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases we therefore assume transmission rises linearly with the fraction or density of uninfected hosts; the Lotka–Volterra term $\alpha VP$ makes the same assumption. This is a "Type I functional response".
+- *Type II* (slide 22): from the video of a lynx chasing a hare, lynxes clearly cannot search out, catch and eat hares instantaneously. A more realistic predator model accounts for search time $t_s$ and handling time $t_h$, which gives a "Type II functional response".
+:::
+
+### Deriving the Type II functional response {#sec-type2}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Deriving the Type II functional response (chalkboard)
+
+**Slides:** Topic 4, slides 23–24 (chalkboard).
+
+Feeding time $t$ = search time $t_s$ + handling time $t_h$. Let $n$ be the number of prey captured in time $t$ and $h$ the handling time per prey, so $t_h = hn$. The number captured is victim density $\times$ capture efficiency $\times$ search time:
+
+$$
+n = V a t_s \;\Longrightarrow\; t_s = \frac{n}{aV}.
+$$
+
+Then
+
+$$
+t = \frac{n}{aV} + hn = \frac{n + aVhn}{aV} = n\left(\frac{1 + aVh}{aV}\right),
+$$
+
+so the number of prey eaten per unit time is
+
+$$
+\frac{n}{t} = \frac{aV}{1 + ahV}.
+$$
+
+- The board notes this is just the Michaelis–Menten curve of enzyme kinetics.
+- As $V \to \infty$, $n/t \to 1/h$: the maximum feeding rate.
+- The half-saturation constant (the prey density giving half the maximum rate) is $1/(ah)$.
+- (Holling's "disc equation", Holling 1959 — not named on the slides.)
+:::
+
+```{r}
+#| label: fig-functional-responses
+#| fig-cap: "Type I and Type II functional responses (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_functional_responses() in R/figures.R, then delete the eval/include lines.
+# Spec: feeding rate vs prey density V: Type I aV (straight line) and Type II aV/(1 + ahV),
+# with the asymptote 1/h and the half-saturation density 1/(ah) marked.
+plot_functional_responses()
+```
+
+### The model {#sec-rm-model}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — The Rosenzweig–MacArthur model
+
+**Slides:** Topic 4, slide 27.
+
+$$
+\begin{aligned}
+\frac{dN}{dt} &= \underbrace{rN\left(1 - \frac{N}{K}\right)}_{\text{density-dependent growth}} - \underbrace{\frac{aNP}{1 + ahN}}_{\text{predation: Type II}}\\[4pt]
+\frac{dP}{dt} &= \underbrace{e}_{\text{conversion efficiency}}\;\frac{aNP}{1 + ahN} - \underbrace{mP}_{\text{predator death}}
+\end{aligned}
+$$
+
+**Sync notes:** slide 27 writes the prey as $N$ in the growth term and $V$ in the predation terms (they are the same variable; the chalkboard uses $N$ throughout), and labels $-mP$ "Prey death" — it is predator death.
+:::
+
+### Isoclines {#sec-rm-isoclines}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Rosenzweig–MacArthur isoclines (chalkboard)
+
+**Slides:** Topic 4, slides 25–26 (chalkboard).
+
+*Prey isocline (chalkboard 25).* $\frac{dN}{dt} = 0$ gives $N = 0$ or
+
+$$
+r\left(1 - \frac{N}{K}\right) - \frac{aP}{1 + ahN} = 0
+\;\Longrightarrow\; \frac{aKP}{1 + ahN} = r(K - N)
+\;\Longrightarrow\; P = \frac{r(K - N)(1 + ahN)}{aK} = \frac{r}{aK}\Big[K + (aKh - 1)N - ahN^2\Big],
+$$
+
+a hump-shaped parabola in the phase plane ($P = r/a$ at $N = 0$, $P = 0$ at $N = K$).
+
+*Predator isocline (chalkboard 26).* $\frac{dP}{dt} = 0$ gives $P = 0$ or
+
+$$
+\frac{eaN}{1 + ahN} - m = 0 \;\Longrightarrow\; eaN = m(1 + ahN) \;\Longrightarrow\; eaN - mahN = m \;\Longrightarrow\; N = \frac{m}{a(e - hm)},
+$$
+
+a vertical line. $N > 0$ requires $e > hm$: the board's note is that conversion efficiency cannot be too low relative to handling time and death rate, or the predator cannot persist.
+
+**Optional flair (not on slides):** stability depends on where the vertical predator isocline meets the hump. The hump peaks at $N = \frac{1}{2}\left(K - \frac{1}{ah}\right)$. If the predator isocline lies to the right of the peak, the equilibrium is stable (damped oscillations); to the left, it is unstable and surrounded by a stable limit cycle. The predator isocline doesn't depend on $K$, so enriching the prey (raising $K$) shifts the hump's peak right and can destabilize the system — Rosenzweig's (1971) "paradox of enrichment". This explains the $K = 1$ vs. $K = 2$ contrast on slides 29–30.
+:::
+
+```{r}
+#| label: fig-rm-isoclines
+#| fig-cap: "Rosenzweig-MacArthur phase plane: hump-shaped prey isocline and vertical predator isocline (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_rm_isoclines() in R/figures.R, then delete the eval/include lines.
+# Spec: prey isocline P = r(K - N)(1 + ahN)/(aK) and predator isocline N = m/(a(e - hm)) for K = 1 and K = 2.
+# Suggested parameters (my check): r = 1, a = 5, h = 0.2, e = 0.5, m = 0.25 gives N* = 0.111;
+# hump peak at N = 0 for K = 1 (stable) and N = 0.5 for K = 2 (limit cycle).
+plot_rm_isoclines()
+```
+
+### Vocabulary and model output {#sec-rm-output}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Trajectories, attractors, and what the model produces
+
+**Slides:** Topic 4, slides 28–30.
+
+- Vocabulary (slide 28): a *trajectory* is the output of the model for a given set of parameters and initial values; an *attractor* is the set of points a trajectory approaches in the long term, including both stable equilibrium points and stable cycles. Cycles can also be unstable, meaning the amplitude increases without bound; these are hard to show on a graph "because usually the code gives an error message".
+- Model output (slide 29): with carrying capacity $K = 1$, damped oscillations to a stable point equilibrium; with $K = 2$, sustained oscillations — an unstable equilibrium, but a stable cycle.
+- Slide 30: eliminating the transients shows that all trajectories eventually reach the attractor (the same is true for the stable point, but those graphs are "really boring to look at").
+- In the slide figures the prey equilibrium sits at about 0.11 in both cases, consistent with the predator isocline not depending on $K$.
+
+**Interactive idea:** a slider for $K$ with linked phase plane and time series, showing the switch from damped oscillations to a limit cycle.
+:::
+
+```{r}
+#| label: fig-rm-output
+#| fig-cap: "Rosenzweig-MacArthur dynamics: damped oscillations for K = 1 and a stable limit cycle for K = 2 (placeholder)."
+#| echo: false
+#| eval: false
+#| include: false
+# PLACEHOLDER figure stub: implement plot_rm_output() in R/figures.R, then delete the eval/include lines.
+# Spec: 2x2 panels (rows K = 1, K = 2; columns time series and phase plane with isoclines), as on slide 29.
+# deSolve with r = 1, a = 5, h = 0.2, e = 0.5, m = 0.25; start at (0.3, 0.1); t in [0, 250].
+# Optional third row: K = 2 after discarding transients (slide 30).
+plot_rm_output()
+```
+
+### Model versus data {#sec-rm-data}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Rosenzweig–MacArthur vs. the lynx–hare data
+
+**Slides:** Topic 4, slide 31.
+
+A figure comparing model output with the lynx–hare series. A stable limit cycle gives roughly constant amplitude regardless of starting conditions — exactly the feature Lotka–Volterra could not produce.
+:::
+
+## Experimental tests {#sec-experiments}
+
+### Snowshoe hares: food, predators, or both? {#sec-kluane}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — The snowshoe hare experiment
+
+**Slides:** Topic 4, slides 32–37.
+
+- Question (slide 32): is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? Treatments: (1) added Purina bunny chow; (2) lynxes and grizzly bears kept out with electric fences; (3) bunny chow plus fences; plus controls with neither. All plots 1 km², each at least 1 km from any other. Habitat: black spruce (*Picea mariana*) forest (slide 33).
+- Results 1 (slide 34): hare populations crashed by 1992 in the controls and the predator-exclusion treatment (though mostly higher with predator exclusion); by 1993 in the food-addition treatment; and were still relatively high in 1993 in the combined treatment.
+- Results 2 (slide 35): measured as the ratio of hare density in treatment plots to controls, predator exclusion increased densities about 2-fold, food addition about 3-fold, and the combination about 11-fold. [CITE: the figure caption matches Krebs et al. (1995), *Science*, "Impact of food and predation on the snowshoe hare cycle" — check.]
+- Conclusions (slide 36): both predators and food limitation affect the hare cycle. Hares declined even in treatment plots, either because of hawk and owl predation or because hares dispersed out of the plots.
+- There were multiple predator species in the experiment (slide 37: grizzly bear, Canada lynx).
+:::
+
+### Red grouse and parasitic worms {#sec-grouse}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Red grouse and *Trichostrongylus tenuis*
+
+**Slides:** Topic 4, slides 38–43.
+
+- Red grouse (slide writes *Lagopus scotica*; often *Lagopus lagopus scotica*) and the parasitic helminth *Trichostrongylus tenuis* (slide 38).
+- Literary asides (slide 39): grouse shooting in *Pride and Prejudice*; the grouse "game books" in Tom Stoppard's *Arcadia*.
+- Study area in northern Britain (slide 40). Managers of big private estates recorded the number of grouse shot each year; the data show noisy but strong cycles (slide 41).
+- Experiment (slide 42): two populations treated with anthelmintic (worm-killer) at each of two population peaks; two treated at only one peak; two untreated controls; 15–50% of grouse treated.
+- Results (slide 43): treatments prevented population crashes; populations with one treatment avoided only one crash, those with two treatments avoided two. [CITE: likely Hudson, Dobson & Newborn (1998), *Science*, "Prevention of population cycles by parasite removal" — check.]
+- Interpretation: a host–parasite interaction can drive population cycles, just like predator–prey — closing the loop on the Topic 1 slide 13 claim.
+:::
+
+### Insects and pathogens {#sec-insect-pathogen-cycles}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Insects and pathogens (no slides in this deck)
+
+**Slides:** listed on Topic 4 slide 2 (Part 3c), but there are no corresponding slides in the deck. Confirm content with your co-instructor.
+
+- Natural link: the spongy moth–baculovirus system from Topic 3 (@sec-baculovirus). Host–pathogen models with one epidemic per year can generate outbreak cycles, much as predator–prey models do.
+- Candidate sources [check]: Anderson & May (1980), *Science*, "Infectious diseases and population cycles of forest insects"; Dwyer, Dushoff & Yee (2004), *Nature*, "The combined effects of pathogens and predators on insect outbreaks".
+:::
+
+### Measles and the school year {#sec-measles-school}
+
+::: {.callout-warning .placeholder}
+## PLACEHOLDER — Measles and the school year (no slides in this deck)
+
+**Slides:** listed on Topic 4 slide 2 (Part 3d), but there are no corresponding slides in the deck. Confirm content with your co-instructor.
+
+- Likely content: transmission rises during school terms (seasonal forcing), producing regular — often biennial — measles epidemics in pre-vaccination data such as England and Wales or New York City. It ties back to the discrete logistic (seasonality plus density dependence produce cycles) and to the SIR threshold (births replenish susceptibles until $S$ again exceeds $S_T$).
+- Candidate sources [check]: Fine & Clarkson (1982), *International Journal of Epidemiology*; Earn et al. (2000), *Science*, "A simple model for complex dynamical transitions in epidemics".
+:::
+
