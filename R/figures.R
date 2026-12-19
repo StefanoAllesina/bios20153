@@ -576,3 +576,90 @@ plot_vaccination_final_size <- function(R0_vals = c(2, 5, 15)) {
          y = "Fraction ever infected") +
     theme(legend.position = "bottom")
 }
+
+# ---- projection matrices: loggerhead sea turtles ----
+
+# Stage-structured matrix for loggerheads (stages: eggs/hatchlings, small juveniles,
+# large juveniles, subadults, adults). Defaults are the baseline; arguments let us
+# modify the survival of eggs/hatchlings (g1) and of large juveniles (s3 stay, g3 grow).
+loggerhead_matrix <- function(g1 = 0.675, s3 = 0.657, g3 = 0.019) {
+  A <- matrix(0, 5, 5)
+  A[1, 4] <- 4.665
+  A[1, 5] <- 61.896
+  A[2, 1] <- g1
+  A[2, 2] <- 0.703
+  A[3, 2] <- 0.047
+  A[3, 3] <- s3
+  A[4, 3] <- g3
+  A[4, 4] <- 0.682
+  A[5, 4] <- 0.061
+  A[5, 5] <- 0.8091
+  A
+}
+
+# dominant eigenvalue (lambda) and normalized right eigenvector (stable distribution)
+dominant_eigen <- function(A) {
+  e <- eigen(A)
+  i <- which.max(Re(e$values))
+  v <- Re(e$vectors[, i])
+  list(lambda = Re(e$values[i]), w = v / sum(v))
+}
+
+plot_loggerhead_policies <- function() {
+  tibble(
+    scenario = factor(c("Baseline", "Protect nests", "Turtle excluder devices"),
+                      levels = c("Baseline", "Protect nests", "Turtle excluder devices")),
+    lambda = c(dominant_eigen(loggerhead_matrix())$lambda,
+               dominant_eigen(loggerhead_matrix(g1 = 0.975))$lambda,
+               dominant_eigen(loggerhead_matrix(s3 = 0.857, g3 = 0.110))$lambda)
+  ) |>
+    ggplot(aes(scenario, lambda)) +
+    geom_col(fill = "#2980b9", width = 0.6) +
+    geom_hline(yintercept = 1, linetype = "dashed") +
+    geom_text(aes(label = sprintf("%.3f", lambda)), vjust = -0.5) +
+    scale_y_continuous(limits = c(0, 1.25)) +
+    labs(x = NULL, y = expression(lambda))
+}
+
+plot_sad_convergence <- function(n_steps = 40) {
+  A <- loggerhead_matrix()
+  starts <- list("Mostly eggs/hatchlings" = c(1000, 10, 1, 1, 1),
+                 "Mostly adults"          = c(1, 1, 1, 10, 1000))
+  stages <- c("Eggs/hatchlings", "Small juv.", "Large juv.", "Subadults", "Adults")
+  purrr::imap_dfr(starts, \(n0, nm) {
+    n <- n0
+    out <- vector("list", n_steps + 1)
+    out[[1]] <- tibble(t = 0, stage = stages, p = n / sum(n))
+    for (t in 1:n_steps) {
+      n <- as.vector(A %*% n)
+      out[[t + 1]] <- tibble(t = t, stage = stages, p = n / sum(n))
+    }
+    bind_rows(out) |> mutate(start = nm)
+  }) |>
+    mutate(stage = factor(stage, levels = stages)) |>
+    ggplot(aes(t, p, color = stage)) +
+    geom_line(linewidth = 0.9) +
+    facet_wrap(~ start) +
+    labs(x = "Year", y = "Proportion of the population", color = NULL)
+}
+
+# ---- population pyramids ----
+
+plot_pyramids <- function() {
+  read_csv("data/un_wpp2024_pyramids.csv", show_col_types = FALSE) |>
+    mutate(country = factor(country, levels = c("Niger", "India", "Japan"))) |>
+    group_by(country) |>
+    mutate(Male = -male / sum(male + female) * 100,
+           Female = female / sum(male + female) * 100) |>
+    ungroup() |>
+    select(country, age_start, Male, Female) |>
+    pivot_longer(c(Male, Female), names_to = "sex", values_to = "pct") |>
+    mutate(sex = factor(sex, levels = c("Male", "Female"))) |>
+    ggplot(aes(pct, factor(age_start), fill = sex)) +
+    geom_col(width = 0.9) +
+    facet_wrap(~ country) +
+    scale_x_continuous(labels = abs) +
+    scale_y_discrete(labels = \(x) paste0(x, "-", as.integer(x) + 4)) +
+    scale_fill_manual(values = c(Male = "#2980b9", Female = "#e67e22"), name = NULL) +
+    labs(x = "Percentage of the population", y = "Age group (years)")
+}
