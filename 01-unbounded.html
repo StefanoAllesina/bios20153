@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.6.40">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>2&nbsp; Unbounded growth – Fundamentals of Ecology and Evolutionary Biology</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -30,6 +24,7 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -57,16 +52,15 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./02-density_dependence.html" rel="next">
 <link href="./index.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6ba98d47f7678a947918b5ac87cdd7c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-60dacc932ab7c3b26ca801406fb2925b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,7 +90,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -109,7 +103,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -127,7 +121,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
+<body class="nav-sidebar floating nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -246,86 +240,9 @@ window.Quarto = {
 </header>
 
 
-<!-- PLACEHOLDER CONVENTIONS: every placeholder callout has class .placeholder and a title
-     starting with 'PLACEHOLDER'. Figure stubs are R chunks with eval: false / include: false,
-     so they render nothing until you implement the plotting function and delete those two lines.
-     grep -n PLACEHOLDER *.qmd lists everything left to write. -->
 <section id="sec-intro-overview" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-intro-overview"><span class="header-section-number">2.1</span> Overview</h2>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Chapter overview (Topic 1)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> <code>Topic 1_EandE_with_Chalkboard_math.pptx</code>, slides 1–5 and 11–15.</p>
-<p><strong>Framing points the slides make (keep in sync):</strong></p>
-<ul>
-<li>Ecology is “the study of the distribution and abundance of organisms”. The slides set it against the evolution half of the course: evolution follows allele frequencies, ecology follows population sizes; both are about populations rather than individuals, about change over time, and about concepts rather than memorization (slide 1).</li>
-<li>Ecology asks how a species’ population size is affected by (i) its age or size distribution, (ii) its own numbers, and (iii) the numbers of other species (slide 2). These map onto Topic 1, Topic 2, and Topics 3–4 respectively.</li>
-<li>The approach is “fundamentally quantitative”. Exam policy stated on slide 2: students will <strong>not</strong> do algebra or calculus on the final, but <strong>will</strong> interpret equations given to them, with no memorization. Worth stating identically in both sessions.</li>
-<li>Course roadmap (slide 4): Topic 1 unlimited growth (A. human demography and age structure; B. endangered species and size structure); Topic 2 density dependence (A. logistic growth and equilibrium; B. discrete generations and cycles; C. fisheries); Topic 3 pathogens (A. vaccination; B. disease in animal populations); Topic 4 population cycles (A. predator–prey; B. host–pathogen).</li>
-<li>Slide 5 restates each topic as a provocative policy claim (“Endangered species and fisheries can coexist”, “Fisheries must be regulated or they will collapse”, “Everyone must be vaccinated”, “We really, really need intact ecosystems”). Optional, but a good hook.</li>
-<li>Slides 12–13 preview Topic 4 with a lynx chasing a hare: “to ecologists, host–pathogen interactions and predator–prey interactions are almost equivalent”.</li>
-</ul>
-<p><strong>What to know (slides 14–15):</strong></p>
-<ul>
-<li>Part 1: the derivations of the geometric and exponential models; <span class="math inline">\(l_x\)</span>, <span class="math inline">\(m_x\)</span>, <span class="math inline">\(R_0\)</span>, <span class="math inline">\(r\)</span>, Euler’s equation, doubling time; population pyramids; how these concepts are used.</li>
-<li>Part 2: the derivation and structure of projection models, both age-structured and size-structured; how projection models are used; why size-structured models are useful for managing endangered species.</li>
-</ul>
-<p><strong>Notation crosswalk (these notes vs.&nbsp;slides):</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quantity</th>
-<th>These notes</th>
-<th>Slides</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Discrete growth factor</td>
-<td><span class="math inline">\(1 + x\)</span> in <span class="math inline">\(P_{t+1} = (1+x)P_t\)</span></td>
-<td><span class="math inline">\(\lambda\)</span> in <span class="math inline">\(N_t = \lambda^t N_0\)</span></td>
-</tr>
-<tr class="even">
-<td>Doubling time</td>
-<td><span class="math inline">\(\tau\)</span></td>
-<td><span class="math inline">\(t_d\)</span></td>
-</tr>
-<tr class="odd">
-<td>Natural log</td>
-<td><span class="math inline">\(\log\)</span></td>
-<td><span class="math inline">\(\log\)</span> (“log base <span class="math inline">\(e\)</span>”; <span class="math inline">\(\log_{10}\)</span> for base 10) — same</td>
-</tr>
-<tr class="even">
-<td>Euler–Lotka</td>
-<td><span class="math inline">\(1 = \sum_x l_x m_x e^{-rx}\,\Delta x\)</span></td>
-<td><span class="math inline">\(1 = \sum_{x=1}^{k} e^{-rx} l_x m_x\)</span> (unit age classes; <span class="math inline">\(k\)</span> = last age at reproduction)</td>
-</tr>
-<tr class="odd">
-<td>Maternity</td>
-<td><span class="math inline">\(m_x\)</span></td>
-<td><span class="math inline">\(m_x\)</span> (slide notes “<span class="math inline">\(b_x\)</span> in text”, i.e., Gotelli’s <em>Primer</em>)</td>
-</tr>
-<tr class="even">
-<td>Projection matrices</td>
-<td>—</td>
-<td><span class="math inline">\(F_i\)</span> fecundity, <span class="math inline">\(G_i\)</span> survive and grow, <span class="math inline">\(S_i\)</span> survive and stay</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p>LEAVE BLANK FOR NOW</p>
 </section>
 <section id="historical-models-geometric-growth" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="historical-models-geometric-growth"><span class="header-section-number">2.2</span> Historical models: geometric growth</h2>
@@ -386,7 +303,7 @@ R_t \approx \phi R_{t-1}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Rabbits in Australia
+Rabbits in Australia
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -446,7 +363,7 @@ x &amp;\approx 0.062
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Geometric growth
+Geometric growth
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -454,26 +371,7 @@ x &amp;\approx 0.062
 <p><span class="math display">\[
 P_{t+1} = (1+x)P_t
 \]</span></p>
-<p>If <span class="math inline">\(x &gt; 0\)</span>, the population will expand; if <span class="math inline">\(x&lt;0\)</span> it will contract; if it is exactly <span class="math inline">\(x=0\)</span> it will remain constant. When the population is expanding, it will expand very rapidly; when it contracts, it will rapidly approach zero.</p>
-</div>
-</div>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Geometric growth in the slides’ notation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slide 17 (chalkboard).</p>
-<ul>
-<li>The slides write geometric growth with a growth factor <span class="math inline">\(\lambda\)</span>: <span class="math inline">\(N_1 = \lambda N_0\)</span>, <span class="math inline">\(N_2 = \lambda N_1 = \lambda^2 N_0\)</span>, hence <span class="math inline">\(N_t = \lambda^t N_0\)</span>. One sentence linking <span class="math inline">\(\lambda = 1 + x\)</span> keeps both sessions on the same page.</li>
-<li>Convention written on the board: a subscript <span class="math inline">\(t\)</span> means discrete generations (as opposed to <span class="math inline">\(N(t)\)</span> for continuous time). Your “Key Distinction” callout below makes the same point; you could adopt the subscript/argument convention explicitly here.</li>
-<li><span class="math inline">\(\lambda &gt; 1\)</span>: the population increases; <span class="math inline">\(\lambda &lt; 1\)</span>: it decreases; <span class="math inline">\(\lambda = 1\)</span>: no change.</li>
-<li>Scope noted on the slide: discrete generations describe “not humans, but many plants and animals” (seasonal breeders).</li>
-</ul>
+<p>If <span class="math inline">\(x &gt; 0\)</span>, the population will expand; if <span class="math inline">\(x&lt;0\)</span> it will contract; if it is exactly <span class="math inline">\(x=0\)</span> it will remain constant. When the population is expanding, it will expand very rapidly; when it contracts, it will rapidly approach zero. In some textbooks you find <span class="math inline">\(\lambda = 1+x\)</span> as the growth factor, and the equation is written as <span class="math inline">\(P_{t+1} = \lambda P_t\)</span>. The two notations are equivalent.</p>
 </div>
 </div>
 <p>The explosive nature of growth and decline has important consequences for natural populations, the spread of diseases, and even human society. Thomas Malthus, in the abrasive <em>An Essay on the Principle of Population</em> (<span class="citation" data-cites="malthus1798essay">Malthus (<a href="#ref-malthus1798essay" role="doc-biblioref">1798</a>)</span>) wrote that</p>
@@ -532,25 +430,32 @@ N(t) = N(0) e^{rt}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Key Distinction
+Key Distinction
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>In discrete growth, population size <span class="math inline">\(N_t\)</span> is only defined at specific intervals (<span class="math inline">\(t = 0, 1, 2 \ldots\)</span>). In continuous growth, <span class="math inline">\(N(t)\)</span> is defined for <strong>all</strong> <span class="math inline">\(t \ge 0\)</span>.</p>
 </div>
 </div>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Geometric and exponential growth at the same rate
+Geometric and exponential growth at the same rate
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slide 24.</p>
-<p>The slides ask what it would mean for geometric and exponential growth to proceed at the same rate from the same starting size:</p>
+<p>Suppose we have an initial population size N_0 and we want to compare geometric and exponential growth at the same rate. For geometric growth, we have:</p>
+<p><span class="math display">\[
+N_t = = N_0 (1+x)^t = N_0 \lambda^t
+\]</span></p>
+<p>For exponential growth, we have:</p>
+<p><span class="math display">\[
+N(t) = N(0) e^{rt}
+\]</span></p>
+<p>To compare these at the same rate, we set <span class="math inline">\(\lambda = e^r\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 N_0 \lambda^t &amp;= N(0) e^{rt}\\
@@ -559,11 +464,6 @@ N_0 \lambda^t &amp;= N(0) e^{rt}\\
 \log \lambda &amp;= r
 \end{aligned}
 \]</span></p>
-<ul>
-<li>This follows directly from your compounding argument: the limit of <span class="math inline">\((1 + r/k)^k\)</span> plays the role of <span class="math inline">\(\lambda\)</span>.</li>
-<li>It comes back in Part 2: the loggerhead bar chart (slide 84) plots <span class="math inline">\(r = \log\lambda\)</span> computed from a projection matrix.</li>
-<li><strong>Sync note:</strong> in Topic 2 (discrete logistic, chalkboard slides 40–42) the slides set <span class="math inline">\(\Delta t = 1\)</span> and get <span class="math inline">\(\lambda = 1 + r\)</span>, the first-order approximation of <span class="math inline">\(e^r\)</span>. Students meet both relations; one sentence here or in Topic 2 distinguishing them would help.</li>
-</ul>
 </div>
 </div>
 <p>To find how fast the population is growing at any instant, we take the derivative of <span class="math inline">\(N(t)\)</span> with respect to time:</p>
@@ -580,7 +480,7 @@ N_0 \lambda^t &amp;= N(0) e^{rt}\\
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Biological Meaning
+Biological Meaning
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -593,40 +493,32 @@ N_0 \lambda^t &amp;= N(0) e^{rt}\\
 <p>This shows that the per-capita growth rate is constant, independent of population size. This is a key assumption of the exponential growth model. We say that the <strong>growth of the population is independent of its density</strong>.</p>
 </div>
 </div>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — The slides’ route: from a difference equation to the exponential ODE, then integrating
+From the differential equation to its solution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 18–21 (chalkboard). Slide 26 later refers back to the “intermediate step” below, so students in the other session will expect it.</p>
-<p>Your notes go from the solution to the derivative; the slides go the other way (assumption <span class="math inline">\(\to\)</span> ODE <span class="math inline">\(\to\)</span> solution).</p>
-<p><em>Step 1: build the ODE.</em> Over a short interval <span class="math inline">\(\Delta t\)</span>, each individual adds <span class="math inline">\(r\,\Delta t\)</span> individuals on net, where <span class="math inline">\(r\)</span> is the per-capita reproductive rate (units 1/time, e.g., 1/year) and <span class="math inline">\(r = b - d\)</span>, the birth rate minus the death rate:</p>
+<p>Above, we derived the differential equation for exponential growth:</p>
 <p><span class="math display">\[
-\begin{aligned}
-N(t+\Delta t) &amp;= N(t) + r\,\Delta t\,N(t)\\
-N(t+\Delta t) - N(t) &amp;= r\,\Delta t\,N(t)\\
-\frac{N(t+\Delta t) - N(t)}{\Delta t} &amp;= r N(t)\\
-\lim_{\Delta t \to 0} \frac{N(t+\Delta t) - N(t)}{\Delta t} = \frac{dN}{dt} &amp;= rN
-\end{aligned}
+\frac{dN(t)}{dt} = r N(t) \quad N(t)= N(0) e^{rt}
 \]</span></p>
-<p>The board labels <span class="math inline">\(dN/dt\)</span> “rate of change of population size”, and notes that because we know <span class="math inline">\(N\)</span> is a function of time we usually drop the <span class="math inline">\((t)\)</span>.</p>
-<p><em>Step 2: solve by separating variables</em> (the board asks: “what we want to know is not <span class="math inline">\(dN/dt\)</span> but <span class="math inline">\(N(t)\)</span> itself — how do we get from one to the other?”):</p>
+<p>By starting from the solution, and differentiating. We can instead start from the differential equation and solve it to find the solution. This is done by separating variables:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\frac{1}{N}\frac{dN}{dt} &amp;= r\\
-\int_0^{t} \frac{1}{N}\frac{dN}{dt}\,dt &amp;= \int_0^{t} r\,dt \qquad (r \text{ is a constant})\\
+\frac{dN(t)}{dt} &amp;= r N(t)\\
+\frac{1}{N(t)} \frac{dN(t)}{dt} &amp;= r\\
+\int_0^{t} \frac{1}{N(t)} \frac{dN(t)}{dt} \, dt &amp;= \int_0^{t} r \, dt\\
 \log N(t) - \log N(0) &amp;= rt\\
-\log N(t) &amp;= \log N(0) + rt \qquad \text{("intermediate step": what a log-scale plot shows)}\\
-\log\frac{N(t)}{N(0)} &amp;= rt\\
-N(t) &amp;= N(0)\,e^{rt}
+\log N(t) &amp;= \log N(0) + rt\\
+N(t) &amp;= N(0) e^{rt}
 \end{aligned}
 \]</span></p>
-<p><em>The slides’ summary (slides 20–21):</em> (1) simple assumptions give <span class="math inline">\(dN/dt = rN\)</span>; (2) per-capita change is constant, <span class="math inline">\(\frac{1}{N}\frac{dN}{dt} = r\)</span>; (3) log population size is a linear function of time; (4) population size is an exponential function of time.</p>
+<p>Which is what you will find in any textbook. The solution is unique, and the initial condition <span class="math inline">\(N(0)\)</span> is necessary to determine the constant of integration. Note that solving differential equations is in general very hard, and we will not ask you to do it in this class. However, we will ask you to interpret the solution, and to understand the meaning of the parameters.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -635,7 +527,7 @@ N(t) &amp;= N(0)\,e^{rt}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Are births uniformly distributed throughout the year?
+Are births uniformly distributed throughout the year?
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -695,26 +587,13 @@ Figure&nbsp;2.6: Population size <span class="math inline">\(N(t)\)</span> on a 
 </div>
 </div>
 </div>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Figure sync with slides 22–23
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Your two figures cover slides 22–23. For reference, the slides use <span class="math inline">\(r = 2, 1, -0.5, -1\)</span> on the log-scale plot and <span class="math inline">\(r = 0.05, 0.02, -0.1, -0.2\)</span> with <span class="math inline">\(N(0) = 10\)</span> on the linear-scale plot. No need to match, but these are the values students in the other session will have seen.</p>
-</div>
-</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Human population growth
+Human population growth
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -734,28 +613,6 @@ Figure&nbsp;2.7: World human population from 10,000 BCE to 2023 on a log scale (
 </div>
 </div>
 <p>On the log scale, a constant <span class="math inline">\(r\)</span> would appear as a straight line. The curve is not straight: <span class="math inline">\(r\)</span> was low and roughly constant for millennia, then rose sharply after ~1800. What changed? Agricultural revolutions, industrialization, and advances in public health all reduced death rates while birth rates remained high — a transient but enormous surge in <span class="math inline">\(r\)</span> that Malthus could not have anticipated.</p>
-</div>
-</div>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Faster than exponential
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 16 and 26–29.</p>
-<ul>
-<li>Slide 16 opens Part 1 with a 1963 National Academies report: 2% per year sounds modest, but sustained since the time of Christ it would have multiplied the population by about <span class="math inline">\(7 \times 10^{16}\)</span> — some 20 million people for every person alive in 1963, or 100 people per square foot. [CITE: National Academies of Sciences, Engineering, and Medicine (1963), <em>The Growth of World Population</em>, doi:10.17226/9543.] A natural companion to Euler’s 400-year musing above.
-<ul>
-<li>A check students can do: <span class="math inline">\(1.02^{1963} \approx 7.6 \times 10^{16}\)</span> (annual compounding) vs.&nbsp;<span class="math inline">\(e^{0.02 \times 1963} \approx 1.1 \times 10^{17}\)</span> (continuous) — which ties back to <span class="math inline">\(\lambda = e^r\)</span>.</li>
-</ul></li>
-<li>Slides 26–27 use the “intermediate step” <span class="math inline">\(\log N(t) = \log N(0) + rt\)</span> as a diagnostic: on a log scale human population curves <em>upward</em>, so growth has been <strong>faster than exponential</strong> (<span class="math inline">\(r\)</span> itself has increased). Long-run reconstruction from [CITE: Stutz (2014), <em>PLoS ONE</em> 9(8): e105291, “Modeling the pre-industrial roots of modern super-exponential population growth”]. Your <a href="#fig-human-population" class="quarto-xref">Figure&nbsp;<span>2.7</span></a> already shows this; consider using the slides’ wording (“faster than exponential”, “super-exponential”).</li>
-<li>Slides 28–29 ask <em>why</em>. The answer (changing survival, fertility choices, timing of births) is the bridge into the life-table section.</li>
-</ul>
-<p><strong>Optional flair (not on slides):</strong> von Foerster, Mora and Amiot (1960, <em>Science</em>) fitted hyperbolic growth, <span class="math inline">\(N(t) = C/(t_0 - t)^k\)</span>, to world population and predicted a singularity on “Friday, 13 November, A.D. 2026” [check citation details]. A fun, now-past date to discuss alongside a semi-log plot.</p>
 </div>
 </div>
 <p>Another notable feature of the exponential growth model is that if we divide both sides of the equation by <span class="math inline">\(N(0)\)</span>, we find that the right-hand side depends only on the product <span class="math inline">\(rt\)</span>, and not the population density.</p>
@@ -782,7 +639,7 @@ Figure&nbsp;2.7: World human population from 10,000 BCE to 2023 on a log scale (
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Radiocarbon dating and Ötzi the Iceman
+Radiocarbon dating and Ötzi the Iceman
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -814,37 +671,29 @@ Figure&nbsp;2.8: Radiocarbon measurements of Ötzi the Iceman from nine laborato
 <section id="life-tables-population-pyramids-and-demographic-transition" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="life-tables-population-pyramids-and-demographic-transition"><span class="header-section-number">2.4</span> Life tables, population pyramids and demographic transition</h2>
 <p>In the model above, the growth of a population is determined by the per-capita growth rate <span class="math inline">\(r\)</span>, which is the difference between the birth and death rates. However, there are different ways to achieve the same value of <span class="math inline">\(r\)</span>. For example, a population with a high birth rate and a high death rate can have the same <span class="math inline">\(r\)</span> as a population with a low birth rate and a low death rate.</p>
-<p>Demographers use <strong>life tables</strong> to summarize the age-specific birth and death rates of a population.</p>
-<div id="fig-demographic-transition" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<p>Demographers use <strong>life tables</strong> to summarize the age-specific birth and death rates of a population. The idea goes back to Edmond Halley (of the comet), who in 1693 analyzed records of births and deaths from the city of Breslau (now Wrocław) to tabulate the probability of surviving to each age—a tool of immense practical importance for pricing annuities and life insurance. Its descendants are still the backbone of demography and of population ecology.</p>
+<p>The age distribution of a population is conveniently displayed with a <strong>population pyramid</strong>, a device popularized by the demographer Frank Notestein in the 1940s. A pyramid is a horizontal bar chart: each bar represents an age group (typically 5 years), with males on one side and females on the other. The width of a bar is the number of individuals in the age group, and the overall shape tells the story of the population:</p>
+<ul>
+<li>a wide base indicates many young individuals, and thus a high birth rate; a narrow base indicates a low birth rate;</li>
+<li>the height reflects longevity: a tall pyramid indicates that many individuals survive to old age, a short one that few do;</li>
+<li>notches record past events: wars, famines, epidemics, or baby booms are visible as cohorts that are smaller or larger than their neighbors, and that move up the pyramid as time goes by.</li>
+</ul>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pyramids" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-demographic-transition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/demographic_transition.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+<div aria-describedby="fig-pyramids-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-unbounded_files/figure-html/fig-pyramids-1.png" class="img-fluid figure-img" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demographic-transition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.9: The demographic transition: as countries develop, death rates fall first (reducing <span class="math inline">\(r\)</span> of mortality), then birth rates follow. Figure from Our World in Data / Wikimedia Commons.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pyramids-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.9: Population pyramids for Niger, India and Japan in 2023, as percentage of each country’s total population (UN World Population Prospects 2024, CC BY 3.0 IGO).
 </figcaption>
 </figure>
 </div>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Why human growth accelerated: survival, fertility, and timing
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 28–36 (slide 39, a 1989 US women’s life table, is hidden in the deck; slide 40 shows USA 2010).</p>
-<ul>
-<li><strong>Survival (slide 30):</strong> survivorship curves for 17th-century England, 20th-century Great Britain, India and Niger — “human survival rates have changed drastically”. Figure stub below.</li>
-<li><strong>Fertility choices (slide 31):</strong> “people can (often) make decisions about how many children to have”; the slide shows a scatter plot with a fitted line and explains <span class="math inline">\(r^2\)</span> as the “fraction of variation explained by the line”. Source isn’t labelled on the slide — check with your co-instructor. (Worth a one-line warning that this <span class="math inline">\(r^2\)</span> has nothing to do with the growth rate <span class="math inline">\(r\)</span>.)</li>
-<li><strong>Demographic transition (slide 32):</strong> declining death rates followed by declining birth rates — your <a href="#fig-demographic-transition" class="quarto-xref">Figure&nbsp;<span>2.9</span></a> covers it.</li>
-<li><strong>Timing (slides 33, 41):</strong> in many countries, including the USA, the age at which people have children has shifted later. Speaker note on slide 33: fewer children reduces growth, but <em>later</em> births also have an effect. This is the motivation for the Euler–Lotka equation.</li>
-<li><strong>Definitions as worded on the slides (34–36):</strong> <span class="math inline">\(l_x\)</span> = “fraction of newborns that survive to the beginning of age interval <span class="math inline">\(x\)</span>”; <span class="math inline">\(m_x\)</span> = “number of offspring produced by a female of age <span class="math inline">\(x\)</span>”; <span class="math inline">\(l_x m_x\)</span> = “net number of offspring produced by a female of age <span class="math inline">\(x\)</span>”, the first useful quantity built from a life table.</li>
-</ul>
-</div>
-</div>
+<p>These shapes are linked to the <strong>demographic transition</strong>. In pre-industrial societies both birth and death rates are high, and the population grows slowly. As countries develop (better nutrition, sanitation, vaccination, medicine), death rates fall first, particularly among children; birth rates remain high for a few generations, and the difference between the two causes a burst of population growth—the surge in <span class="math inline">\(r\)</span> we have seen in the history of the human population. Eventually birth rates fall as well, and growth slows down or even reverses. Countries today sit at different stages of this transition (<a href="#fig-pyramids" class="quarto-xref">Figure&nbsp;<span>2.9</span></a>): Niger, with very high fertility, has a broad-based pyramid and a rapidly growing population; India, where fertility has fallen close to replacement, has a pyramid that is widest in the middle, and whose growth will continue for decades as the large young cohorts reach reproductive age; Japan, with low fertility and long life expectancy, has a top-heavy pyramid and a shrinking population. The consequences for society (schooling, employment, pensions, health care) differ dramatically across these three cases.</p>
+<p>In the rest of this chapter we build the mathematical machinery to connect age-specific survival and reproduction to the growth rate of a population, and to the shape of its age distribution.</p>
 <section id="the-euler-lotka-equation" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="the-euler-lotka-equation"><span class="header-section-number">2.4.1</span> The Euler-Lotka equation</h3>
 <p>To connect age-structured demography to the exponential growth model, we need two schedules:</p>
@@ -852,211 +701,47 @@ Figure&nbsp;2.9: The demographic transition: as countries develop, death rates f
 <li><span class="math inline">\(l_x\)</span> — the <strong>survival function</strong>: the probability that a newborn female survives to exact age <span class="math inline">\(x\)</span> (by convention <span class="math inline">\(l_0 = 1\)</span>).</li>
 <li><span class="math inline">\(m_x\)</span> — the <strong>maternity function</strong>: the expected number of female births produced per female per unit time at age <span class="math inline">\(x\)</span>.</li>
 </ul>
-<p>The <strong>net reproductive rate</strong> <span class="math inline">\(R_0\)</span> is the mean number of daughters produced by a female over her lifetime:</p>
+<p>The <strong>net reproductive rate</strong> <span class="math inline">\(R_0\)</span> is the mean number of daughters produced by a female over her lifetime. To compute it, follow a newborn female: she survives to age <span class="math inline">\(x\)</span> with probability <span class="math inline">\(l_x\)</span>, and at that age she produces on average <span class="math inline">\(m_x\)</span> daughters per unit time. Summing over all ages at which reproduction can occur:</p>
 <p><span class="math display">\[
 R_0 = \sum_x l_x \, m_x \cdot \Delta x
 \]</span></p>
-<p>where the sum runs over reproductive ages and <span class="math inline">\(\Delta x\)</span> is the width of each age interval. If <span class="math inline">\(R_0 &gt; 1\)</span> the population grows on average; if <span class="math inline">\(R_0 &lt; 1\)</span> it declines; <span class="math inline">\(R_0 = 1\)</span> gives exact replacement.</p>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<p>where <span class="math inline">\(\Delta x\)</span> is the width of each age interval (with unit-width age classes, <span class="math inline">\(\Delta x = 1\)</span> and it can be dropped). If <span class="math inline">\(R_0 &gt; 1\)</span> the population grows from one generation to the next; if <span class="math inline">\(R_0 &lt; 1\)</span> it declines; <span class="math inline">\(R_0 = 1\)</span> gives exact replacement.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — R0 as a sum, and why delaying reproduction slows growth
+Delaying reproduction
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 37–38 and 42–43.</p>
-<ul>
-<li>Slide 37 defines <span class="math inline">\(R_0\)</span> as a ratio: (number of daughters born in generation <span class="math inline">\(t+1\)</span>) / (daughter born in generation <span class="math inline">\(t\)</span>).</li>
-<li>Slide 38 builds it by following one mother: <span class="math inline">\(R_0 = l_1 m_1 + l_2 m_2 + \dots + l_k m_k = \sum_x l_x m_x\)</span>, with <span class="math inline">\(k\)</span> the last age at reproduction. The slide annotates the <span class="math inline">\(\Sigma\)</span> (“Summation”) — a good moment to introduce summation notation explicitly.</li>
-<li>Slide 43, “a very simple example of delayed reproduction” (same fecundity, later age):</li>
-</ul>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Age</th>
-<th><span class="math inline">\(l_x\)</span></th>
-<th>Case 1 <span class="math inline">\(m_x\)</span></th>
-<th>Case 1 <span class="math inline">\(l_x m_x\)</span></th>
-<th>Case 2 <span class="math inline">\(m_x\)</span></th>
-<th>Case 2 <span class="math inline">\(l_x m_x\)</span></th>
-<th>Case 3 <span class="math inline">\(m_x\)</span></th>
-<th>Case 3 <span class="math inline">\(l_x m_x\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0–1</td>
-<td>1.0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>1–2</td>
-<td>0.5</td>
-<td>2</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>2–3</td>
-<td>0.2</td>
-<td>0</td>
-<td>0</td>
-<td>2</td>
-<td>0.4</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>3–4</td>
-<td>0.1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>2</td>
-<td>0.2</td>
-</tr>
-<tr class="odd">
-<td>&gt; 4</td>
-<td>0</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td></td>
-<td></td>
-<td><span class="math inline">\(R_0 = 1.0\)</span></td>
-<td></td>
-<td><span class="math inline">\(R_0 = 0.4\)</span></td>
-<td></td>
-<td><span class="math inline">\(R_0 = 0.2\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>The slide’s message: because survival always declines with age, delayed reproduction always leads to reduced population growth. - Slide 42 transitions: <span class="math inline">\(R_0\)</span> tells us <em>whether</em> the population is increasing, not <em>how rapidly</em>; for that we need the Euler equation (the slide notes it is pronounced “oiler”).</p>
+<p>Consider three populations with the same survival (<span class="math inline">\(l_x = 1, 0.5, 0.2, 0.1\)</span> at ages 0, 1, 2, 3) and the same fecundity, but in which females reproduce at age 1, 2, or 3, respectively, producing 2 daughters at that age. Then <span class="math inline">\(R_0 = 0.5 \times 2 = 1.0\)</span>, <span class="math inline">\(R_0 = 0.2 \times 2 = 0.4\)</span>, and <span class="math inline">\(R_0 = 0.1 \times 2 = 0.2\)</span>. Because survival always declines with age, delaying reproduction lowers <span class="math inline">\(R_0\)</span>.</p>
 </div>
 </div>
-<p>The <strong>Euler-Lotka equation</strong> links the age-specific schedules to the intrinsic rate of increase <span class="math inline">\(r\)</span>:</p>
+<p><span class="math inline">\(R_0\)</span> tells us <em>whether</em> the population grows, but not <em>how fast</em>. To find the growth rate per unit time we derive the <strong>renewal equation</strong>. Let <span class="math inline">\(B(t)\)</span> be the number of female births at time <span class="math inline">\(t\)</span>. Births at time <span class="math inline">\(t\)</span> come from mothers of all ages <span class="math inline">\(x\)</span>, who were born at time <span class="math inline">\(t-x\)</span>, survived to age <span class="math inline">\(x\)</span> with probability <span class="math inline">\(l_x\)</span>, and produce daughters at rate <span class="math inline">\(m_x\)</span>:</p>
+<p><span class="math display">\[
+B(t) = \sum_{x} B(t-x)\, l_x m_x \cdot \Delta x
+\]</span></p>
+<p>Now guess that births grow exponentially, <span class="math inline">\(B(t) = C e^{rt}\)</span>, for some constant <span class="math inline">\(C\)</span> and rate <span class="math inline">\(r\)</span>. Substituting (and noting that <span class="math inline">\(B(t-x) = Ce^{r(t-x)}\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+C e^{rt} &amp;= \sum_{x} C e^{r(t-x)}\, l_x m_x \cdot \Delta x\\
+C e^{rt} &amp;= C e^{rt} \sum_{x} e^{-rx}\, l_x m_x \cdot \Delta x
+\end{aligned}
+\]</span></p>
+<p>and since <span class="math inline">\(Ce^{rt}\)</span> does not depend on <span class="math inline">\(x\)</span>, we can cancel it from both sides, obtaining the <strong>Euler-Lotka equation</strong>:</p>
 <p><span id="eq-euler-lotka"><span class="math display">\[
 1 = \sum_x l_x \, m_x \, e^{-r x} \cdot \Delta x
 \tag{2.1}\]</span></span></p>
-<p>When <span class="math inline">\(r = 0\)</span>, <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> reduces to <span class="math inline">\(R_0 = 1\)</span>. For <span class="math inline">\(r \neq 0\)</span>, the exponential weight <span class="math inline">\(e^{-rx}\)</span> discounts (or inflates) contributions from late ages relative to early ones, so a population growing faster (<span class="math inline">\(r &gt; 0\)</span>) discounts late reproduction more heavily.</p>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Deriving the Euler–Lotka equation (chalkboard)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 44–48.</p>
-<p><em>The renewal equation.</em> Let <span class="math inline">\(B(t)\)</span> be the number of (female) births at time <span class="math inline">\(t\)</span>. Births in year 100 come from mothers of every reproductive age <span class="math inline">\(x\)</span>, born <span class="math inline">\(x\)</span> years earlier, surviving with probability <span class="math inline">\(l_x\)</span> and reproducing at rate <span class="math inline">\(m_x\)</span>:</p>
+<p>The guess works for any <span class="math inline">\(C\)</span>; this tells us that the population eventually grows exponentially, at the rate <span class="math inline">\(r\)</span> that solves <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a>. We call <span class="math inline">\(r\)</span> the <strong>intrinsic rate of increase</strong>.</p>
+<p>When <span class="math inline">\(r = 0\)</span>, <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> reduces to <span class="math inline">\(R_0 = 1\)</span>. For <span class="math inline">\(r \neq 0\)</span>, the factor <span class="math inline">\(e^{-rx}\)</span> discounts contributions from late ages when <span class="math inline">\(r&gt;0\)</span> (and inflates them when <span class="math inline">\(r&lt;0\)</span>). Thus, if most of the large values of <span class="math inline">\(l_x m_x\)</span> occur at young ages, <span class="math inline">\(r\)</span> must be large for the sum to equal one; if they occur at old ages, <span class="math inline">\(r\)</span> must be small. This is the mathematical reason why delayed reproduction slows growth: later reproduction (i) occurs among fewer survivors, and (ii) lengthens the generation time.</p>
+<p>A useful approximation is obtained by defining the <strong>mean generation time</strong> <span class="math inline">\(T = \frac{\sum_x x \, l_x m_x}{\sum_x l_x m_x}\)</span>, which gives</p>
 <p><span class="math display">\[
-B(100) = B(99)\,l_1 m_1 + B(98)\,l_2 m_2 + B(97)\,l_3 m_3 + \dots + B(100-k)\,l_k m_k
+r \approx \frac{\log R_0}{T}
 \]</span></p>
-<p>and in general</p>
-<p><span class="math display">\[
-B(t) = \sum_{x=1}^{k} B(t-x)\, l_x m_x .
-\]</span></p>
-<p><em>Guess an exponential solution.</em> Suppose births grow exponentially, <span class="math inline">\(B(t) = C e^{rt}\)</span>, where <span class="math inline">\(C\)</span> is an unknown constant that eventually cancels (the board: “spoiler alert: this guess works”). The board includes an aside on function substitution: if <span class="math inline">\(f(x) = x^2\)</span> then <span class="math inline">\(f(t-x) = (t-x)^2\)</span>; likewise <span class="math inline">\(B(t-x) = Ce^{r(t-x)}\)</span>. The board flags “all ages growing at the same rate” as a tricky assumption to be revisited — it is the stable age distribution (<a href="#sec-stable-age" class="quarto-xref"><span>Section 2.4.3</span></a>).</p>
-<p><em>Substitute and simplify.</em></p>
-<p><span class="math display">\[
-\begin{aligned}
-Ce^{rt} &amp;= \sum_{x=1}^{k} Ce^{r(t-x)}\, l_x m_x\\
-Ce^{rt} &amp;= \sum_{x=1}^{k} Ce^{rt} e^{-rx}\, l_x m_x\\
-Ce^{rt} &amp;= Ce^{rt} \sum_{x=1}^{k} e^{-rx}\, l_x m_x \qquad (Ce^{rt} \text{ does not depend on } x)\\
-1 &amp;= \sum_{x=1}^{k} e^{-rx}\, l_x m_x
-\end{aligned}
-\]</span></p>
-<p><em>Reading the equation (slide 47).</em> The right-hand side must balance the left-hand side. If most of the large <span class="math inline">\(l_x m_x\)</span> values occur at small <span class="math inline">\(x\)</span>, <span class="math inline">\(r\)</span> must be large so that <span class="math inline">\(e^{-rx}\)</span> brings the sum down to 1; if they occur at large <span class="math inline">\(x\)</span>, <span class="math inline">\(r\)</span> must be small.</p>
-<p><em>Biological interpretation (slide 48).</em> Delayed reproduction lowers the growth rate because later reproduction (i) occurs among a smaller population (fewer survivors), and (ii) leads to a longer generation time.</p>
-<p><strong>Sync note:</strong> the slides use unit-width age classes and sum from <span class="math inline">\(x = 1\)</span>; your <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> carries <span class="math inline">\(\Delta x\)</span>. A sentence saying “<span class="math inline">\(\Delta x = 1\)</span> gives the version from lecture” avoids confusion.</p>
-</div>
-</div>
-<p>A useful approximation is obtained by defining the <strong>mean generation time</strong> <span class="math inline">\(T = \frac{\sum_x x \, l_x m_x}{\sum_x l_x m_x}\)</span> and noting that <span class="math inline">\(r \approx \frac{\log R_0}{T}\)</span>.</p>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Populations A and B, and the “little r guessing game”
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 49–52.</p>
-<p><em>Two populations with the same <span class="math inline">\(R_0\)</span> (slides 49–51).</em></p>
-<ul>
-<li>Population A: <span class="math inline">\(m_x = 0\)</span> except <span class="math inline">\(m_5 = 2\)</span>, with <span class="math inline">\(l_5 = 0.9\)</span>, so <span class="math inline">\(R_0 = 1.8\)</span>. Euler–Lotka gives <span class="math inline">\(e^{-5r} \times 0.9 \times 2 = 1\)</span>, so <span class="math inline">\(r = \tfrac{1}{5}\log(1.8) \approx 0.118\)</span>.</li>
-<li>Population B: the same, except reproduction happens at age 6 (<span class="math inline">\(m_6 = 2\)</span>, <span class="math inline">\(l_6 = 0.9\)</span>). Again <span class="math inline">\(R_0 = 1.8\)</span>, but <span class="math inline">\(r = \tfrac{1}{6}\log(1.8) \approx 0.098\)</span>.</li>
-</ul>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Population</th>
-<th>Age at reproduction</th>
-<th><span class="math inline">\(R_0\)</span></th>
-<th><span class="math inline">\(r\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>A</td>
-<td>5</td>
-<td>1.8</td>
-<td>0.118</td>
-</tr>
-<tr class="even">
-<td>B</td>
-<td>6</td>
-<td>1.8</td>
-<td>0.098</td>
-</tr>
-</tbody>
-</table>
-<p>Slide 51: delaying reproduction leads to a smaller <span class="math inline">\(r\)</span> even with no effect on <span class="math inline">\(R_0\)</span>, because <span class="math inline">\(r\)</span> is per unit time whereas <span class="math inline">\(R_0\)</span> is births per female.</p>
-<ul>
-<li>Link to your text: with a single reproductive age, <span class="math inline">\(T\)</span> equals that age, so your approximation <span class="math inline">\(r \approx \log R_0 / T\)</span> is exact here.</li>
-<li><strong>Sync note (subtle):</strong> “delay lowers <span class="math inline">\(r\)</span>” assumes <span class="math inline">\(R_0 &gt; 1\)</span>. When <span class="math inline">\(R_0 &lt; 1\)</span>, <span class="math inline">\(\log R_0 &lt; 0\)</span>, and a longer generation time makes <span class="math inline">\(r\)</span> <em>less negative</em> (a slower decline). Your US example has <span class="math inline">\(R_0 &lt; 1\)</span>, so this will show up if students shift the US schedule (see the US-delay placeholder below). Worth agreeing on wording with your co-instructor.</li>
-</ul>
-<p><em>The little r guessing game (slide 52).</em> Euler–Lotka usually cannot be solved for <span class="math inline">\(r\)</span> algebraically, so guess and check. With <span class="math inline">\(G(r) = \sum_x e^{-rx} l_x m_x - 1\)</span>:</p>
-<ul>
-<li><span class="math inline">\(G(r) &lt; 0\)</span>: <span class="math inline">\(r\)</span> is too big;</li>
-<li><span class="math inline">\(G(r) &gt; 0\)</span>: <span class="math inline">\(r\)</span> is too small;</li>
-<li><span class="math inline">\(G(r) \approx 0\)</span>: <span class="math inline">\(r\)</span> is just right.</li>
-</ul>
-<p><span class="math inline">\(G\)</span> is strictly decreasing in <span class="math inline">\(r\)</span>, so there is exactly one root, and systematic guessing is bisection — which is what <code>uniroot()</code> automates (worth saying if <code>compute_euler_lotka_us()</code> uses it).</p>
-<p><strong>Interactive idea (fits your OJS style):</strong> a slider for <span class="math inline">\(r\)</span> applied to the US <span class="math inline">\(l_x m_x\)</span> table, displaying <span class="math inline">\(G(r)\)</span> and “too big / too small / just right”, mirroring the slide.</p>
-</div>
-</div>
+<p>For instance, take two populations in which reproduction happens at a single age (<span class="math inline">\(m_x = 2\)</span> at age 5 or at age 6) and <span class="math inline">\(l_x = 0.9\)</span> at that age. Both have <span class="math inline">\(R_0 = 1.8\)</span>, but <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> gives <span class="math inline">\(r = \frac{1}{5}\log 1.8 \approx 0.118\)</span> and <span class="math inline">\(r = \frac{1}{6}\log 1.8 \approx 0.098\)</span>, respectively: with a single age at reproduction, <span class="math inline">\(T\)</span> equals that age and the approximation is exact. Because <span class="math inline">\(r\)</span> is a rate per unit time, while <span class="math inline">\(R_0\)</span> is the number of offspring per female, delaying reproduction slows growth even when <span class="math inline">\(R_0\)</span> is unchanged (note that this holds when <span class="math inline">\(R_0&gt;1\)</span>; if <span class="math inline">\(R_0 &lt; 1\)</span>, a longer generation time makes the decline slower).</p>
+<p>In general <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> cannot be solved for <span class="math inline">\(r\)</span> algebraically, but it is easy to find <span class="math inline">\(r\)</span> numerically. Define <span class="math inline">\(G(r) = \sum_x e^{-rx} l_x m_x \Delta x - 1\)</span>. Because <span class="math inline">\(G(r)\)</span> is strictly decreasing in <span class="math inline">\(r\)</span>, it crosses zero exactly once: if <span class="math inline">\(G(r) &gt; 0\)</span> our guess for <span class="math inline">\(r\)</span> is too small, and if <span class="math inline">\(G(r) &lt; 0\)</span> it is too big. Systematically guessing (bisection) is what the function <code>uniroot()</code> does in R.</p>
 <p>The figures below show <span class="math inline">\(l_x\)</span> and <span class="math inline">\(m_x\)</span> for US females, using the 2020 CDC life table and 2018 age-specific fertility rates.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1086,134 +771,26 @@ Figure&nbsp;2.11: Maternity function <span class="math inline">\(m_x\)</span> fo
 </div>
 </div>
 </div>
-<p>Applying <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> to the US data gives <span class="math inline">\(R_0 = 0.831\)</span>, a mean generation time of <span class="math inline">\(T \approx 29.5\)</span> years, and an intrinsic rate of increase of <span class="math inline">\(r \approx -0.0063\)</span> yr<span class="math inline">\(^{-1}\)</span>. The negative <span class="math inline">\(r\)</span> reflects that US fertility has been below replacement (<span class="math inline">\(R_0 &lt; 1\)</span>) since the early 1970s — a pattern consistent with the demographic transition shown in <a href="#fig-demographic-transition" class="quarto-xref">Figure&nbsp;<span>2.9</span></a>.</p>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Later births in the US: what does the delay do?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 33 and 41 (“Notice that births have been occurring later. We want to know, what is the consequence of this delay for population growth?”).</p>
+<p>Applying <a href="#eq-euler-lotka" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> to the US data gives <span class="math inline">\(R_0 = 0.831\)</span>, a mean generation time of <span class="math inline">\(T \approx 29.5\)</span> years, and an intrinsic rate of increase of <span class="math inline">\(r \approx -0.0063\)</span> yr<span class="math inline">\(^{-1}\)</span>. The negative <span class="math inline">\(r\)</span> reflects that US fertility has been below replacement (<span class="math inline">\(R_0 &lt; 1\)</span>) since the early 1970s: in the absence of immigration, the US population would eventually shrink.</p>
+</section>
+<section id="sec-stable-age" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="sec-stable-age"><span class="header-section-number">2.4.2</span> The stable age distribution</h3>
+<p>The Euler-Lotka equation tells us how fast the population grows once births increase exponentially. What does the age distribution look like in this case? Individuals of age <span class="math inline">\(x\)</span> at time <span class="math inline">\(t\)</span> were born at time <span class="math inline">\(t-x\)</span>, when <span class="math inline">\(Ce^{r(t-x)}\)</span> births occurred, and a fraction <span class="math inline">\(l_x\)</span> of them survived. Therefore the number of individuals of age <span class="math inline">\(x\)</span> is <span class="math inline">\(l_x C e^{r(t-x)}\)</span>, and the fraction of the population in age class <span class="math inline">\(x\)</span> is:</p>
+<p><span id="eq-stable-age"><span class="math display">\[
+c(x) = \frac{l_x C e^{r(t-x)}}{\sum_x l_x C e^{r(t-x)}} = \frac{l_x e^{-rx}}{\sum_x l_x e^{-rx}}
+\tag{2.2}\]</span></span></p>
+<p>where <span class="math inline">\(Ce^{rt}\)</span> has canceled out: the proportions do not change in time, even though the population is growing (or shrinking) at rate <span class="math inline">\(r\)</span>. This is called the <strong>stable age distribution</strong>. When <span class="math inline">\(r&gt;0\)</span>, each cohort is smaller than the previous one, giving a broad-based pyramid; when <span class="math inline">\(r = 0\)</span> the shape follows <span class="math inline">\(l_x\)</span>; when <span class="math inline">\(r&lt;0\)</span> the pyramid is top-heavy.</p>
+<p>The stable age distribution is the one that the population approaches as time increases, assuming that <span class="math inline">\(l_x\)</span> and <span class="math inline">\(m_x\)</span> remain fixed, <em>regardless of the initial age distribution</em>. The initial distribution may be very different (for example, because of a baby boom or a war), but it is forgotten after a number of generations. This matters for two reasons. First, the Euler-Lotka equation and <a href="#eq-stable-age" class="quarto-xref">Equation&nbsp;<span>2.2</span></a> both assume that the population has reached the stable age distribution; it can take a while, but the models remain useful. Second, when survival or fertility change (for example, because a new generation decides to have fewer children), it takes decades before the population reaches the new stable distribution, which makes planning for schools, pensions, and health care difficult.</p>
+</section>
+</section>
+<section id="population-projection-matrices" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="population-projection-matrices"><span class="header-section-number">2.5</span> Population projection matrices</h2>
+<p>The Euler-Lotka equation summarizes a population with a single number, <span class="math inline">\(r\)</span>. To <em>project</em> the population in time, we need to keep track of how many individuals are in each age (or, more generally, stage) class. For simplicity, we consider the population at yearly intervals, and divide it in <span class="math inline">\(k\)</span> classes; <span class="math inline">\(N_{i,t}\)</span> is the number of individuals in class <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>. Each class is described by two quantities:</p>
 <ul>
-<li>The slides pose the question; your US data can answer it. Suggested exercise: shift the 2018 <span class="math inline">\(m_x\)</span> schedule later by 2 and by 5 years (either holding <span class="math inline">\(R_0\)</span> fixed, or letting the <span class="math inline">\(l_x\)</span> change it), recompute <span class="math inline">\(r\)</span> with Euler–Lotka, and compare with <span class="math inline">\(r \approx \log R_0 / T\)</span>.</li>
-<li>Expect the subtlety flagged above: with <span class="math inline">\(R_0 &lt; 1\)</span>, a later schedule moves <span class="math inline">\(r\)</span> toward zero. Decide how to frame this against the slides’ “delayed reproduction always leads to reduced population growth” (which is true for the slide’s example because survival falls with age, reducing <span class="math inline">\(R_0\)</span>).</li>
-<li>Data on the historical rise in mothers’ mean age: CDC NCHS, National Vital Statistics Reports.</li>
+<li><span class="math inline">\(F_i\)</span>: the <strong>fecundity</strong> of class <span class="math inline">\(i\)</span>, i.e., the number of offspring (that will be alive and in class 1 at the next census) produced by an individual in class <span class="math inline">\(i\)</span>;</li>
+<li><span class="math inline">\(G_i\)</span>: the probability that an individual in class <span class="math inline">\(i\)</span> survives and moves to class <span class="math inline">\(i+1\)</span>.</li>
 </ul>
-</div>
-</div>
-</section>
-<section id="sec-age-distribution" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="sec-age-distribution"><span class="header-section-number">2.4.2</span> Age distributions and population pyramids</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Age distributions and population pyramids
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 53–64 (slides 59–60 are hidden in the deck).</p>
-<p><em>Deriving the age distribution (slides 53–55).</em> Again assume births grow as <span class="math inline">\(Ce^{rt}\)</span> and survival to age <span class="math inline">\(x\)</span> is <span class="math inline">\(l_x\)</span>. Individuals of age <span class="math inline">\(x\)</span> at time <span class="math inline">\(t\)</span> were born at time <span class="math inline">\(t - x\)</span>, when <span class="math inline">\(Ce^{r(t-x)}\)</span> births occurred, and a fraction <span class="math inline">\(l_x\)</span> of them survived:</p>
-<p><span class="math display">\[
-\text{number in age class } x = l_x C e^{r(t-x)}, \qquad \text{total population} = \sum_x l_x C e^{r(t-x)}
-\]</span></p>
-<p>so the fraction in age class <span class="math inline">\(x\)</span> is</p>
-<p><span class="math display">\[
-c(x) = \frac{l_x C e^{r(t-x)}}{\sum_x l_x C e^{r(t-x)}}
-     = \frac{C e^{rt}\, l_x e^{-rx}}{C e^{rt}\sum_x l_x e^{-rx}}
-     = \frac{l_x e^{-rx}}{\sum_x l_x e^{-rx}} .
-\]</span></p>
-<p>Interpretation to add (not spelled out on the slides): <span class="math inline">\(r &gt; 0\)</span> makes each younger cohort larger than the one before, giving a broad-based pyramid; <span class="math inline">\(r = 0\)</span> makes the shape follow <span class="math inline">\(l_x\)</span>; <span class="math inline">\(r &lt; 0\)</span> gives a top-heavy shape.</p>
-<p><em>Population pyramids (slides 56–64).</em> “Graphical depictions of age distributions”: males on the left, females on the right, usually in 5-year bins. Examples on the slides include Germany 1933, Germany 1946 (war deaths and wartime birth deficits show up as notches) and the Gaza Strip (CIA World Factbook; a very young population), plus several unlabelled pyramids. Data: US Census Bureau International Database; UN World Population Prospects.</p>
-</div>
-</div>
-</section>
-<section id="sec-stable-age" class="level3" data-number="2.4.3">
-<h3 data-number="2.4.3" class="anchored" data-anchor-id="sec-stable-age"><span class="header-section-number">2.4.3</span> The stable age distribution</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — The stable age distribution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 65–68.</p>
-<ul>
-<li>The initial age distribution is not necessarily the same as the ultimate one. The ultimate age distribution — the one the population approaches as time increases, assuming fixed <span class="math inline">\(l_x\)</span> and <span class="math inline">\(m_x\)</span> — is the <strong>stable age distribution</strong>.</li>
-<li>Slide 66 shows a population approaching the stable age distribution from two different initial distributions (Gotelli, <em>A Primer of Ecology</em>, pp.&nbsp;63–64).</li>
-<li>Why it matters for the model (slide 67): the Euler equation and the age-distribution equation both assume the population has reached the stable age distribution. It can take a while to get there, but the models are still useful.</li>
-<li>Why it matters for policy (slide 68): when a new generation makes new decisions about how many children to have and when, or when survival rates change, it may take years to reach the new stable age distribution, which makes planning difficult (schools, pensions, health care — your examples).</li>
-</ul>
-</div>
-</div>
-</section>
-</section>
-<section id="structured-populations" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="structured-populations"><span class="header-section-number">2.5</span> Structured populations</h2>
-<p>A key assumption of the exponential growth model is that all individuals are identical, and thus have the same birth and death rates. In reality, populations are structured by age, size, or stage of development, and these differences can have profound effects on population dynamics.</p>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Part 2 roadmap
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 69–98.</p>
-<p>Sequence on the slides: loggerhead case study <span class="math inline">\(\to\)</span> projection equations <span class="math inline">\(\to\)</span> matrix form <span class="math inline">\(\to\)</span> size-structured matrices <span class="math inline">\(\to\)</span> loggerhead policy analysis <span class="math inline">\(\to\)</span> loggerhead recovery <span class="math inline">\(\to\)</span> North Atlantic right whales (set-up for a lab exercise).</p>
-</div>
-</div>
-<section id="sec-loggerheads" class="level3" data-number="2.5.1">
-<h3 data-number="2.5.1" class="anchored" data-anchor-id="sec-loggerheads"><span class="header-section-number">2.5.1</span> Case study: loggerhead sea turtles</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Loggerhead sea turtles
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 69–72.</p>
-<ul>
-<li><em>Caretta caretta.</em> As stated on the slides: endangered in Florida, Georgia and North Carolina for several decades; status has improved to “threatened” in these areas. [Check the current ESA listing language for the Northwest Atlantic population before publishing.]</li>
-<li>Two main threats: destruction of nests on beaches; drowning in fishing nets.</li>
-<li>Two possible policies: more policing of beaches, or preventing drowning.</li>
-<li>Damaging nests is illegal, but people don’t always get caught (slide 71: Mote Marine Laboratory news item about vehicle damage on Siesta Key, Florida).</li>
-<li>Turtle Excluder Devices (slide 72): sea turtles are reptiles and breathe air; TEDs let them escape trawl nets and avoid drowning, but fishers worry about losing fish.</li>
-<li>Framing question to keep identical across sessions: which intervention increases population growth more — protecting nests, or protecting turtles at sea?</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="sec-projection" class="level3" data-number="2.5.2">
-<h3 data-number="2.5.2" class="anchored" data-anchor-id="sec-projection"><span class="header-section-number">2.5.2</span> Projection models</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Projection models
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 73–74.</p>
-<ul>
-<li>So far we have used single summary statistics (<span class="math inline">\(R_0\)</span>, <span class="math inline">\(r\)</span>, <span class="math inline">\(\lambda\)</span>). To <em>project</em> population sizes we track classes, using <span class="math inline">\(F_i\)</span>, the fecundity of class <span class="math inline">\(i\)</span>, and <span class="math inline">\(G_i\)</span>, the probability of surviving from class <span class="math inline">\(i\)</span> to class <span class="math inline">\(i+1\)</span>:</li>
-</ul>
+<p>For an age-structured population with <span class="math inline">\(k = 5\)</span> classes, in which every individual that survives moves to the next class, we have:</p>
 <p><span class="math display">\[
 \begin{aligned}
 N_{1,t+1} &amp;= F_1 N_{1,t} + F_2 N_{2,t} + F_3 N_{3,t} + F_4 N_{4,t} + F_5 N_{5,t}\\
@@ -1223,38 +800,9 @@ N_{4,t+1} &amp;= G_3 N_{3,t}\\
 N_{5,t+1} &amp;= G_4 N_{4,t}
 \end{aligned}
 \]</span></p>
-<ul>
-<li>“<span class="math inline">\(G_i\)</span> is not quite the same as <span class="math inline">\(l_x\)</span>” (slide 74), shown with conditional probability:</li>
-</ul>
-<p><span class="math display">\[
-\underbrace{P[\text{survive birth to } x+1]}_{l_{x+1}}
-= \underbrace{P[\text{survive } x \text{ to } x+1 \mid \text{survived to } x]}_{G_x}\;
-  \underbrace{P[\text{survive birth to } x]}_{l_x}
-\quad\Longrightarrow\quad G_x = \frac{l_{x+1}}{l_x}
-\]</span></p>
-<ul>
-<li>Easy tie-in: compute <span class="math inline">\(G_x\)</span> from the US <span class="math inline">\(l_x\)</span> already shown in <a href="#fig-us-lx" class="quarto-xref">Figure&nbsp;<span>2.10</span></a>.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="sec-leslie" class="level3" data-number="2.5.3">
-<h3 data-number="2.5.3" class="anchored" data-anchor-id="sec-leslie"><span class="header-section-number">2.5.3</span> Matrix form</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Matrix form
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 75–76 and 78 (chalkboard).</p>
-<ul>
-<li>The slides first lay out the coefficients as a table (“age class next year” by “age class this year”), then write the model as a matrix equation:</li>
-</ul>
-<p><span class="math display">\[
+<p>Note that <span class="math inline">\(G_x\)</span> is not the same as <span class="math inline">\(l_x\)</span>: the survival function is the probability of surviving from birth, while <span class="math inline">\(G_x\)</span> is the probability of surviving from <span class="math inline">\(x\)</span> to <span class="math inline">\(x+1\)</span>, <em>given</em> that the individual has survived to <span class="math inline">\(x\)</span>. By the definition of conditional probability, <span class="math inline">\(l_{x+1} = G_x \, l_x\)</span>, and thus <span class="math inline">\(G_x = l_{x+1}/l_x\)</span>.</p>
+<p>Each equation is a weighted sum of the <span class="math inline">\(N_{i,t}\)</span>, and we can write the whole system compactly using matrices and vectors. If you have not seen matrices before, you only need one rule: the product of a matrix and a vector is a new vector, whose <span class="math inline">\(i\)</span>-th entry is obtained by multiplying the <span class="math inline">\(i\)</span>-th row of the matrix with the entries of the vector, term by term, and summing. With this, our model becomes:</p>
+<p><span id="eq-projection"><span class="math display">\[
 \begin{pmatrix} N_{1,t+1}\\ N_{2,t+1}\\ N_{3,t+1}\\ N_{4,t+1}\\ N_{5,t+1} \end{pmatrix}
 =
 \begin{pmatrix}
@@ -1266,31 +814,9 @@ G_1 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\
 \end{pmatrix}
 \begin{pmatrix} N_{1,t}\\ N_{2,t}\\ N_{3,t}\\ N_{4,t}\\ N_{5,t} \end{pmatrix},
 \qquad \mathbf{N}_{t+1} = \mathbf{A}\,\mathbf{N}_t
-\]</span></p>
-<ul>
-<li>Chalkboard slide 78 works the multiplication row by row, colour-coding how each row of the matrix sweeps across the vector. (The board actually uses the size-structured matrix of the next section: the first row gives <span class="math inline">\(S_1 N_{1,t} + F_2 N_{2,t} + \dots + F_5 N_{5,t}\)</span>; the second <span class="math inline">\(G_1 N_{1,t} + S_2 N_{2,t}\)</span>). Showing two rows explicitly is all the matrix algebra students need.</li>
-<li>Iterating gives <span class="math inline">\(\mathbf{N}_t = \mathbf{A}^t \mathbf{N}_0\)</span>. After transients, every class grows by the same factor <span class="math inline">\(\lambda\)</span> per step, and <span class="math inline">\(r = \log\lambda\)</span>.</li>
-<li><strong>Sync decision:</strong> the slides never use “Leslie matrix”, “eigenvalue” or “eigenvector”; they say “population growth rate” and “stable size distribution”. Agree with your co-instructor whether to introduce the terms.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="sec-size-structured" class="level3" data-number="2.5.4">
-<h3 data-number="2.5.4" class="anchored" data-anchor-id="sec-size-structured"><span class="header-section-number">2.5.4</span> Size-structured models</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Size-structured models
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 77 and 79.</p>
-<ul>
-<li>For many animal and plant species, size affects survival and fecundity more than age. We then need <span class="math inline">\(F_i\)</span> (fecundity in size class <span class="math inline">\(i\)</span>), <span class="math inline">\(G_i\)</span> (probability of surviving <em>and growing</em> to class <span class="math inline">\(i+1\)</span>), and <span class="math inline">\(S_i\)</span> (probability of surviving <em>and staying</em> in class <span class="math inline">\(i\)</span>):</li>
-</ul>
+\tag{2.3}\]</span></span></p>
+<p>The matrix <span class="math inline">\(\mathbf{A}\)</span> is called the <strong>population projection matrix</strong> (when it has this age-structured form, it is also known as the Leslie matrix). Its first row contains the fecundities, and the sub-diagonal the survival probabilities. Iterating <a href="#eq-projection" class="quarto-xref">Equation&nbsp;<span>2.3</span></a> we find <span class="math inline">\(\mathbf{N}_t = \mathbf{A}^t \mathbf{N}_0\)</span>: once we know the matrix and the initial population, we can project the population as far as we like.</p>
+<p>Age is not always the best way of classifying individuals: in many animals and plants, size or developmental stage affects survival and fecundity more than age. In this case, individuals can also <em>remain</em> in the same class from one year to the next. We introduce <span class="math inline">\(S_i\)</span>, the probability that an individual in class <span class="math inline">\(i\)</span> survives and stays in class <span class="math inline">\(i\)</span>, and obtain, for example:</p>
 <p><span class="math display">\[
 \mathbf{A} =
 \begin{pmatrix}
@@ -1301,176 +827,102 @@ G_1 &amp; S_2 &amp; 0 &amp; 0 &amp; 0\\
 0 &amp; 0 &amp; 0 &amp; G_4 &amp; S_5
 \end{pmatrix}
 \]</span></p>
+<p>and the projection is still <span class="math inline">\(\mathbf{N}_{t+1} = \mathbf{A}\mathbf{N}_t\)</span>.</p>
+<section id="growth-rate-and-eigenvalues" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="growth-rate-and-eigenvalues"><span class="header-section-number">2.5.1</span> Growth rate and eigenvalues</h3>
+<p>What happens in the long run? Whatever the initial condition, after a transient period every class grows (or shrinks) by the same factor <span class="math inline">\(\lambda\)</span> at each time step: <span class="math inline">\(\mathbf{N}_{t+1} = \lambda \mathbf{N}_t\)</span>, and thus the population grows geometrically, <span class="math inline">\(N_t \propto \lambda^t\)</span>. Plugging this into <a href="#eq-projection" class="quarto-xref">Equation&nbsp;<span>2.3</span></a> we find that <span class="math inline">\(\lambda\)</span> and the vector <span class="math inline">\(\mathbf{w}\)</span> describing the long-term population composition must satisfy:</p>
+<p><span id="eq-eigen"><span class="math display">\[
+\mathbf{A}\mathbf{w} = \lambda \mathbf{w}
+\tag{2.4}\]</span></span></p>
+<p>Vectors <span class="math inline">\(\mathbf{w}\)</span> that satisfy <a href="#eq-eigen" class="quarto-xref">Equation&nbsp;<span>2.4</span></a> are called <strong>eigenvectors</strong> of <span class="math inline">\(\mathbf{A}\)</span>, and the corresponding numbers <span class="math inline">\(\lambda\)</span> are called <strong>eigenvalues</strong>. An <span class="math inline">\(k \times k\)</span> matrix has <span class="math inline">\(k\)</span> eigenvalues (some of which may be complex numbers). For the matrices that describe populations, one eigenvalue is real and larger (in absolute value) than all others: this is the <strong>dominant eigenvalue</strong>, and it is the one that determines the long-term behavior, because the contributions of all other eigenvalues fade away relative to it. Thus:</p>
 <ul>
-<li>The diagonal allows an animal to stay in a class for more than one year. (Stage-structured matrices are often called Lefkovitch matrices; not named on the slides.)</li>
+<li>the <strong>asymptotic growth factor</strong> is the dominant eigenvalue <span class="math inline">\(\lambda\)</span> of <span class="math inline">\(\mathbf{A}\)</span>: the population grows if <span class="math inline">\(\lambda &gt; 1\)</span>, declines if <span class="math inline">\(\lambda &lt; 1\)</span>, and is stationary if <span class="math inline">\(\lambda = 1\)</span>;</li>
+<li>the <strong>intrinsic rate of increase</strong> is <span class="math inline">\(r = \log \lambda\)</span> (recall that <span class="math inline">\(\lambda = e^r\)</span> when we compare geometric and exponential growth);</li>
+<li>the <strong>stable age (or size) distribution</strong> is given by the eigenvector <span class="math inline">\(\mathbf{w}\)</span> associated with <span class="math inline">\(\lambda\)</span>, rescaled so that its entries sum to one. Its <span class="math inline">\(i\)</span>-th entry is the long-term proportion of individuals in class <span class="math inline">\(i\)</span>.</li>
 </ul>
+<p>In practice, we ask the computer to find the eigenvalues and eigenvectors (in R, the function <code>eigen()</code>). For example, take a population with three age classes, with <span class="math inline">\(F_1 = 0\)</span>, <span class="math inline">\(F_2 = 1.5\)</span>, <span class="math inline">\(F_3 = 2\)</span>, <span class="math inline">\(G_1 = 0.6\)</span>, <span class="math inline">\(G_2 = 0.5\)</span>:</p>
+<p><span class="math display">\[
+\mathbf{A} = \begin{pmatrix} 0 &amp; 1.5 &amp; 2\\ 0.6 &amp; 0 &amp; 0\\ 0 &amp; 0.5 &amp; 0 \end{pmatrix}
+\]</span></p>
+<p>The dominant eigenvalue is <span class="math inline">\(\lambda \approx 1.186\)</span>, so that <span class="math inline">\(r = \log\lambda \approx 0.17\)</span>, and the stable age distribution is <span class="math inline">\(\mathbf{w} \approx (0.582, 0.294, 0.124)\)</span>: in the long run, about 58% of the population are in the youngest class, whatever the initial composition. To see convergence in action, we use the loggerhead matrix introduced below, starting from two very different populations:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-sad-convergence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sad-convergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-unbounded_files/figure-html/fig-sad-convergence-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sad-convergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.12: Convergence to the stable stage distribution for the loggerhead model, starting from a population composed mostly of eggs/hatchlings (left) or mostly of adults (right). In both cases, the proportions converge to the same values, given by the eigenvector <span class="math inline">\(\mathbf{w}\)</span>.
+</figcaption>
+</figure>
 </div>
 </div>
+</div>
+<p>The projection matrix is the workhorse of conservation biology and of the management of natural populations, because it lets us ask <em>which</em> stage matters most for population growth. We illustrate this with a classic example.</p>
 </section>
-<section id="sec-loggerhead-policy" class="level3" data-number="2.5.5">
-<h3 data-number="2.5.5" class="anchored" data-anchor-id="sec-loggerhead-policy"><span class="header-section-number">2.5.5</span> Which policy helps loggerheads most?</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+</section>
+<section id="sec-loggerheads" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-loggerheads"><span class="header-section-number">2.6</span> Case study: loggerhead sea turtles</h2>
+<p>The loggerhead sea turtle (<em>Caretta caretta</em>) was listed as endangered in Florida, Georgia and North Carolina for several decades; its status has since improved to “threatened” in these areas. Two main threats were identified: the destruction of nests on beaches, and the drowning of turtles in fishing nets. Sea turtles are reptiles, and breathe air: caught in a trawl net, they drown. Two policies were possible: policing beaches more strictly to protect the nests (damaging nests is illegal, but offenders are rarely caught), or requiring <strong>turtle excluder devices</strong> (TEDs) in shrimp trawl nets, which let turtles escape but which fishers fear will reduce their catch. Which intervention would increase population growth more: protecting nests, or protecting turtles at sea?</p>
+<p>To answer, <span class="citation" data-cites="crowder1994">Crowder et al. (<a href="#ref-crowder1994" role="doc-biblioref">1994</a>)</span> built a stage-structured model with five stages: eggs/hatchlings, small juveniles, large juveniles, subadults, and adults. The projection matrix is:</p>
+<p><span class="math display">\[
+\mathbf{A} =
+\begin{pmatrix}
+0 &amp; 0 &amp; 0 &amp; 4.665 &amp; 61.896\\
+0.675 &amp; 0.703 &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; 0.047 &amp; 0.657 &amp; 0 &amp; 0\\
+0 &amp; 0 &amp; 0.019 &amp; 0.682 &amp; 0\\
+0 &amp; 0 &amp; 0 &amp; 0.061 &amp; 0.8091
+\end{pmatrix}
+\]</span></p>
+<p>Reading the matrix by columns: an adult produces about 62 eggs/hatchlings per year, and survives and remains an adult with probability 0.81; a large juvenile stays in its class with probability 0.657 and moves to the next with probability only 0.019, so these turtles spend many years in this stage.</p>
+<p>The dominant eigenvalue of the baseline matrix is <span class="math inline">\(\lambda \approx 0.952\)</span>, i.e., <span class="math inline">\(r = \log \lambda \approx -0.05\)</span>: the population is declining by about 5% per year. The stable stage distribution is <span class="math inline">\(\mathbf{w} \approx (0.239, 0.648, 0.103, 0.007, 0.003)\)</span>, so that most turtles are eggs/hatchlings and small juveniles, and fewer than 1% are adults.</p>
+<p>To compare the policies, we change the entries of the matrix that each policy would affect, recompute the dominant eigenvalue, and see which one gives the larger growth rate:</p>
+<ol type="1">
+<li><em>Protect nests:</em> a 92% reduction in egg/hatchling mortality. The mortality is <span class="math inline">\(1 - 0.675 = 0.325\)</span>, which becomes <span class="math inline">\(0.325 \times (1-0.92) \approx 0.025\)</span>; thus the survival of eggs/hatchlings, <span class="math inline">\(G_1\)</span>, increases from 0.675 to about 0.975.</li>
+<li><em>TEDs:</em> a 90% reduction in the mortality of large juveniles. The current survival is <span class="math inline">\(0.657 + 0.019 = 0.676\)</span>, and the mortality is <span class="math inline">\(0.324\)</span>; the new mortality is <span class="math inline">\(0.324 \times (1-0.90) \approx 0.032\)</span>, and the new survival is about <span class="math inline">\(0.967\)</span>. We split it as <span class="math inline">\(0.857\)</span> (stay, <span class="math inline">\(S_3\)</span>) and <span class="math inline">\(0.110\)</span> (grow, <span class="math inline">\(G_3\)</span>).</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-loggerhead-policies" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-loggerhead-policies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-unbounded_files/figure-html/fig-loggerhead-policies-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loggerhead-policies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.13: Long-run growth factor <span class="math inline">\(\lambda\)</span> of the loggerhead population under each policy option. The dashed line marks <span class="math inline">\(\lambda = 1\)</span>: populations below the line decline.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Protecting nests raises <span class="math inline">\(\lambda\)</span> only to about 0.973: the population keeps declining. Protecting large juveniles with TEDs raises it to about 1.127, turning the decline into growth. The result is counterintuitive: eggs and hatchlings are the most visible and vulnerable stage, and nest protection is the most intuitive intervention, but the growth rate is much more sensitive to the survival of large juveniles. The reason is that adults reproduce for many years and the turtles that reach this stage have already survived the most perilous ones: a single large juvenile represents an investment of many years of survival, and its death eliminates all of its future reproduction. Conversely, because of the very high mortality of eggs and hatchlings, saving a few more of them contributes little to the long-term growth. TEDs became mandatory for US shrimp trawlers in the late 1980s and 1990s [check dates], and nest counts in the southeastern US have increased in recent years [check data], consistent with the model’s prediction (although, as always, inferring causation from a single time series requires caution).</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Loggerhead policy analysis
+How the survival increase is split matters
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 80–84.</p>
-<p><em>The matrix (slide 80; stages: 1 eggs/hatchlings, 2 small juveniles, 3 large juveniles, 4 subadults, 5 adults):</em></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Next year \ this year</th>
-<th>1</th>
-<th>2</th>
-<th>3</th>
-<th>4</th>
-<th>5</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>4.665</td>
-<td>61.896</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>0.675</td>
-<td>0.703</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>0</td>
-<td>0.047</td>
-<td>0.657</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.019</td>
-<td>0.682</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0.061</td>
-<td>0.8091</td>
-</tr>
-</tbody>
-</table>
-<p>Source not shown on the slide; the stage structure and fecundities match the Crowder et al.&nbsp;(1994) loggerhead model also used in Gotelli’s <em>Primer</em> — confirm the exact values before citing.</p>
-<p><em>Stable size distribution (slide 80):</em> 23.85, 64.78, 10.33, 0.73, 0.31. The slide labels these “number of turtles”, but they sum to 100: they are percentages.</p>
-<p><em>Method (slide 81):</em> change a matrix element to represent a policy; multiply the matrix by the vector until the population approaches the stable size distribution; repeat for each option; the best option gives the biggest increase in the growth rate.</p>
-<p><em>Option 1 (slide 82), protect nests:</em> a 92% reduction in egg/hatchling mortality. Mortality <span class="math inline">\(= 1 - 0.675 = 0.325\)</span>; <span class="math inline">\(0.325 \times (1 - 0.92) \approx 0.025\)</span>; new survival <span class="math inline">\(\approx 0.975\)</span>.</p>
-<p><em>Option 2 (slide 83), TEDs:</em> a 90% reduction in large-juvenile mortality. Current survival <span class="math inline">\(= 0.657 + 0.019 = 0.676\)</span>; new mortality <span class="math inline">\(= (1 - 0.676)(1 - 0.90) \approx 0.032\)</span>; new survival <span class="math inline">\(\approx 0.967\)</span>, split on the slide as <span class="math inline">\(0.857\)</span> (stay) <span class="math inline">\(+\ 0.110\)</span> (grow).</p>
-<p><em>Results (my check, dominant eigenvalue of each matrix):</em></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Scenario</th>
-<th><span class="math inline">\(\lambda\)</span></th>
-<th><span class="math inline">\(r = \log\lambda\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Baseline</td>
-<td>0.952</td>
-<td>−0.050</td>
-</tr>
-<tr class="even">
-<td>Option 1: protect nests</td>
-<td>0.973</td>
-<td>−0.027</td>
-</tr>
-<tr class="odd">
-<td>Option 2: TEDs</td>
-<td>1.127</td>
-<td>0.120</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Sync notes for your co-instructor:</strong></p>
-<ul>
-<li>Slides 82–83 label the answers “<span class="math inline">\(R_0\)</span>”, but the values are <span class="math inline">\(\lambda\)</span>, the long-run annual growth factor. (The generational <span class="math inline">\(R_0\)</span> of the baseline matrix is about 0.45.)</li>
-<li>Slide 82 gives 0.95 for Option 1, but 0.95 is the <em>baseline</em> <span class="math inline">\(\lambda\)</span>; with nest survival 0.975 I get <span class="math inline">\(\lambda \approx 0.973\)</span>. The conclusion — nest protection alone does not stop the decline — is unchanged.</li>
-<li>Option 2’s 1.13 depends on how the extra survival is split. The slide adds most of it to the growth transition (<span class="math inline">\(0.019 \to 0.110\)</span>, about sixfold). Scaling stay and grow proportionally (<span class="math inline">\(0.657 \to 0.94\)</span>, <span class="math inline">\(0.019 \to 0.027\)</span>) gives <span class="math inline">\(\lambda \approx 1.06\)</span>. TEDs still win either way.</li>
-<li>Slide 84 says “Remember <span class="math inline">\(r = \lambda\)</span>”; it should be <span class="math inline">\(r = \log\lambda\)</span>. The bar chart’s baseline, <span class="math inline">\(r \approx -0.05\)</span>, equals <span class="math inline">\(\log(0.952)\)</span>.</li>
-</ul>
-<p><em>Varying each element in turn (slide 84):</em> a bar chart of the effect of 10%, 50% and 90% stage-specific mortality reductions on <span class="math inline">\(r\)</span>. Caption on the slide: “Fig. 4. Effect of stage-specific mortality rate reductions of 10, 50, and 90% on loggerhead population growth rate, r” [CITE: source not shown — check]. Large juveniles have the biggest effect. My quick check (90% mortality reduction, survival split proportionally): <span class="math inline">\(\lambda \approx 0.97\)</span> (eggs/hatchlings), 1.04 (small juveniles), 1.06 (large juveniles), 1.03 (subadults), 1.03 (adults).</p>
-<p><strong>Interactive idea:</strong> sliders for the mortality reduction in each stage, displaying <span class="math inline">\(\lambda\)</span> and the projected population over 50 years.</p>
+<p>The value for the TEDs option depends on how the extra survival is divided between “stay” and “grow”. Scaling both proportionally (<span class="math inline">\(0.657 \to 0.94\)</span>, <span class="math inline">\(0.019 \to 0.027\)</span>) gives <span class="math inline">\(\lambda \approx 1.06\)</span> instead of <span class="math inline">\(1.13\)</span>. Protecting large juveniles is the best option under either assumption.</p>
 </div>
 </div>
-</section>
-<section id="sec-loggerhead-recovery" class="level3" data-number="2.5.6">
-<h3 data-number="2.5.6" class="anchored" data-anchor-id="sec-loggerhead-recovery"><span class="header-section-number">2.5.6</span> Loggerheads are recovering</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — Loggerhead recovery
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 85–89.</p>
-<ul>
-<li>Slides show nesting data indicating recovery (“Loggerheads are recovering: Caretta caretta = CC”); speaker notes link to the Caretta Research Project (carettaresearchproject.org/research). The other figures are unlabelled.</li>
-<li>Data suggestions: Florida Fish and Wildlife Conservation Commission index nesting beach surveys; Georgia DNR nest counts.</li>
-<li>Discussion point: the matrix analysis pointed to protecting larger juveniles at sea; TEDs became required in US shrimp trawls [check dates], and nest counts later rose — consistent with the prediction (with the usual caution about inferring cause from a time series).</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="sec-right-whales" class="level3" data-number="2.5.7">
-<h3 data-number="2.5.7" class="anchored" data-anchor-id="sec-right-whales"><span class="header-section-number">2.5.7</span> North Atlantic right whales</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>PLACEHOLDER — North Atlantic right whales
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 1, slides 90–98.</p>
-<ul>
-<li>Right whales are baleen whales: they filter copepods (very small crustaceans, a type of zooplankton) out of seawater with baleen bristles.</li>
-<li>Prey shift (slide 94): before 2015, most Canadian North Atlantic right whales fed in summer on <em>Calanus finmarchicus</em> in the Bay of Fundy; since 2015, most have fed on <em>C. hyperboreus</em> in the Gulf of St.&nbsp;Lawrence. (Slide 94 writes “<em>C. marchicus</em>”, presumably <em>C. finmarchicus</em>.) [CITE: Cole &amp; Brillant (2025), figure on slide 93 — get the full reference.]</li>
-<li>Snow crab (<em>Chionoecetes opilio</em>) fishery in the Gulf of St.&nbsp;Lawrence: the second most lucrative fishery in Canada. The government instituted closures; the industry pushed back hard. Whales and fishing boats consistently overlap there in summer (slide 96); closures and/or whale monitoring would likely help (slide 97).</li>
-<li>Policy options (slide 98): an impossible one — reduce the effects of climate change on copepods, increasing copepods and thus whales; the only realistic one — closures to reduce the mortality of mother whales, possibly combined with drones that follow individual whales. The slide ends “You will do this in lab”: coordinate so the notes set up, rather than pre-empt, the lab’s matrix exercise.</li>
-<li>Possible background reading: Caswell, Fujiwara and Brault (1999, <em>PNAS</em>), a stage-structured right whale model showing that the deaths of a few females matter [check].</li>
-</ul>
-</div>
-</div>
+<p>The lesson is general: to protect a population, we need to know not only <em>how many</em> individuals die, but also <em>which</em> individuals are lost, and what their contribution to future growth would have been.</p>
 
 
-</section>
 </section>
 <section id="bibliography" class="level1 unnumbered">
 <h1 class="unnumbered">References</h1>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-alves2022single" class="csl-entry" role="listitem">
-Alves, Joel M, Miguel Carneiro, Jonathan P Day, et al. 2022. <span>“A Single Introduction of Wild Rabbits Triggered the Biological Invasion of Australia.”</span> <em>Proceedings of the National Academy of Sciences</em> 119 (35): e2122734119.
+Alves, Joel M, Miguel Carneiro, Jonathan P Day, John J Welch, Janine A Duckworth, Tarnya E Cox, Mike Letnic, Tanja Strive, Nuno Ferrand, and Francis M Jiggins. 2022. <span>“A Single Introduction of Wild Rabbits Triggered the Biological Invasion of Australia.”</span> <em>Proceedings of the National Academy of Sciences</em> 119 (35): e2122734119.
+</div>
+<div id="ref-crowder1994" class="csl-entry" role="listitem">
+Crowder, Larry B, Deborah T Crouse, Selina S Heppell, and Thomas H Martin. 1994. <span>“Predicting the Impact of Turtle Excluder Devices on Loggerhead Sea Turtle Populations.”</span> <em>Ecological Applications</em> 4 (3): 437–45.
 </div>
 <div id="ref-darwin1859origin" class="csl-entry" role="listitem">
 Darwin, CR. 1859. <em>On the Origin of Species</em>. Harvard University Press, Cambridge, Massachusetts.
@@ -1479,10 +931,10 @@ Darwin, CR. 1859. <em>On the Origin of Species</em>. Harvard University Press, C
 Engels, Friedrich. 1844. <span>“Outlines of a Critique of Political Economy.”</span> <em>Deutsch-Franz<span>ö</span>sische Jahrb<span>ü</span>cher</em> 1 (1): 7.
 </div>
 <div id="ref-malthus1798essay" class="csl-entry" role="listitem">
-Malthus, Thomas Robert. 1798. <em>Essay on Principle of Population</em>. Readex Microprint.
+Malthus, Thomas Robert. 1798. <span>“Essay on Principle of Population.”</span> Readex Microprint.
 </div>
 <div id="ref-owid_population" class="csl-entry" role="listitem">
-Our World in Data. 2024. <em>Population</em>. <a href="https://ourworldindata.org/grapher/population" class="uri">Https://ourworldindata.org/grapher/population</a>.
+Our World in Data. 2024. <span>“Population.”</span> <a href="https://ourworldindata.org/grapher/population" class="uri">https://ourworldindata.org/grapher/population</a>.
 </div>
 <div id="ref-prinoth1994iceman" class="csl-entry" role="listitem">
 Prinoth-Fornwagner, R., and Th.R. Niklaus. 1994. <span>“The Man in the Ice: Results from Radiocarbon Dating.”</span> <em>Nuclear Instruments and Methods in Physics Research B</em> 92: 282–90.
@@ -1495,243 +947,236 @@ Wallace, Alfred Russel. 2016. <em>My Life a Record of Events and Opinions</em>. 
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
     }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
     }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
         }
       }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
     }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
     }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
       } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
         }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
       }
     }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
           }
         } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
+          // See if we can fetch this
+          fetch(url.split('#')[0])
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
+            const note = htmlDoc.getElementById(id);
             if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
+              const html = processXRef(id, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1739,161 +1184,185 @@ Wallace, Alfred Russel. 2016. <em>My Life a Record of Events and Opinions</em>. 
             instance.show();
           });
         }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
       } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
             }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
         });
       }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
     }
-  });
-  </script>
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./index.html" class="pagination-link" aria-label="Introduction">
