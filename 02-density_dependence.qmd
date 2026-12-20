@@ -9,54 +9,31 @@ source("R/utils.R")
 source("R/figures.R")
 ```
 
-<!-- PLACEHOLDER CONVENTIONS: every placeholder callout has class .placeholder and a title
-     starting with 'PLACEHOLDER'. Figure stubs are R chunks with eval: false / include: false,
-     so they render nothing until you implement the plotting function and delete those two lines.
-     grep -n PLACEHOLDER *.qmd lists everything left to write. -->
-
 ## Overview {#sec-topic2-overview}
 
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Chapter overview (Topic 2)
+LEAVE BLANK FOR NOW
 
-**Slides:** `Topic2_EandE_with_math_10Feb2026.pptx`, slides 1–5.
-
-- Opening question (slide 1): what happens when population growth outstrips resources? Growth slows, so rates of birth and death change with population density — "density-dependent" growth.
-- Exponential models are still useful (slide 3). Gotelli's line that 150 years of exponential growth would produce $3 \times 10^{25}$ cattle, outweighing the Earth, can obscure real uses: human populations over short periods, endangered species.
-- What a model is (slide 4): equations that attempt to describe nature; necessarily simplifications that let us understand what is going on without every detail; not expected to fit data perfectly, because data are affected by apparently random fluctuations (weather) and complexities we leave out.
-- Outline (slide 2): Part 1, density dependence (a. in nature; b. the logistic model, equilibria and stability; c. models vs. data). Part 2, the discrete logistic model (a. structure; b. cycles and chaos — "nature is complicated"). Part 3, logistic growth and fisheries (a. fisheries models; b. avoiding collapses).
-- What to know (slide 5): Part 1 — what limited growth looks like in nature; what the logistic model tells us about it. Part 2 — what it means to have inherent cycles; why the discrete logistic model shows them. Part 3 — the structure of the models; how fisheries can avoid collapse, and why intervention is needed.
-
-**Order note:** the slides go data (1a) $\to$ model (1b) $\to$ model vs. data (1c). Your chapter puts the model first, which works well because the fitting needs the model; just make sure the pheasant, seal and saddleback examples are introduced before the SSE comparisons.
-
-**Notation crosswalk:**
-
-| Quantity | These notes | Slides |
-|---|---|---|
-| Equilibrium | $N^*$ (logistic-map section) | $\hat N$ ("the hat means calculated at equilibrium") |
-| Logistic-map parameter | $r$ in $N_{t+1} = rN_t(1 - N_t)$ | $\lambda = 1 + r$ in $N_{t+1} = \lambda N_t(1 - N_t/K')$ |
-| Logistic-map state | $N_t \in [0, 1]$, scaled | $N_t$, with the constant $K'$ |
-| Constant harvest | — | $H$, number harvested per unit time |
-| Proportional harvest | — | $h$, fraction harvested per unit time |
-:::
 
 ## Limits to growth: the logistic model {#sec-logistic}
 
-### From density-dependent birth and death to the logistic equation {#sec-logistic-derivation}
+The exponential model of the previous chapter assumes that every individual has the same per-capita birth and death rates, no matter how many other individuals are around. This cannot go on forever: as a population grows, individuals compete for food, space, nesting sites or mates, and eventually births must decrease, deaths must increase, or both. When per-capita rates depend on the density of the population, we speak of **density dependence**.
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Deriving the logistic from density-dependent rates (chalkboard)
+### From density-dependent rates to the logistic equation
 
-**Slides:** Topic 2, slides 15–19 (chalkboard 15–18).
+Recall the exponential model, written in terms of per-capita birth rate $b$ and death rate $d$:
 
-Rewrite the exponential model (the board cites Gotelli p. 26) with per-capita birth and death rates that depend on density:
+$$
+\frac{dN}{dt} = (b - d) N
+$$
+
+where $N$ is the population density. Now let the per-capita rates depend on $N$. The simplest assumption is that the birth rate declines linearly with density, and the death rate increases linearly with it:
 
 $$
 \frac{dN}{dt} = \big(b'(N) - d'(N)\big)N, \qquad b'(N) = b - aN, \qquad d'(N) = d + cN
 $$
 
-The birth rate declines with density and the death rate increases with it. The board notes "you will use these expressions in the lab" — check what the lab expects.
+Here $b$ and $d$ are the per-capita birth and death rates when the population is very sparse ($N \to 0$), and $a, c > 0$ measure how strongly each additional individual reduces births and increases deaths (@fig-dd-birth-death). Substituting and collecting terms:
 
 $$
 \begin{aligned}
@@ -66,141 +43,107 @@ $$
 \end{aligned}
 $$
 
-Define $r = b - d$ and $K = \dfrac{b - d}{a + c}$:
+Defining $r = b - d$ (the intrinsic rate of increase) and $K = \dfrac{b - d}{a + c}$ (the **carrying capacity**) we obtain the **logistic equation**:
 
 $$
 \frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right)
-$$
-
-Definitions as on slide 19: $N$ population density; $r$ reproductive rate or intrinsic rate of increase; $K$ carrying capacity.
-
-Interpretation to add: $K$ is the density at which the per-capita birth and death rates are equal, $b'(K) = d'(K)$.
-:::
+$$ {#eq-logistic}
 
 ```{r}
 #| label: fig-dd-birth-death
-#| fig-cap: "Density-dependent per-capita birth and death rates; they cross at the carrying capacity K (placeholder)."
+#| fig-cap: "Density-dependent per-capita birth and death rates. Births decline and deaths increase with density; they cross at the carrying capacity $K$."
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_dd_birth_death() in R/figures.R, then delete the eval/include lines.
-# Spec: b'(N) = b - aN (declining) and d'(N) = d + cN (rising) vs N; vertical line where they cross
-# at K = (b - d)/(a + c). Not on the slides, but a standard companion to chalkboard 16 (Gotelli-style).
 plot_dd_birth_death()
 ```
 
-### Solving the logistic equation {#sec-logistic-solution}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Solving the logistic equation
-
-**Slides:** Topic 2, slides 20 and 32.
-
-The slides give the solution, obtained by "partial fractions integration", and call it "sometimes useful but often boring" — students are not expected to derive it:
+The carrying capacity has a simple interpretation: $K$ is the density at which the per-capita birth and death rates are equal, $b'(K) = d'(K)$. Below $K$ births exceed deaths and the population grows; above $K$ deaths exceed births and the population declines. Dividing @eq-logistic by $N$ we obtain the per-capita growth rate, which declines linearly with density (@fig-logistic-percapita), in contrast with the exponential model, for which it is constant:
 
 $$
-N(t) = \frac{K}{1 + \left(\dfrac{K - N_0}{N_0}\right)e^{-rt}}
+\frac{1}{N}\frac{dN}{dt} = r\left(1 - \frac{N}{K}\right)
 $$
-
-Optional derivation, if you want it (e.g., in a collapsible callout):
-
-$$
-\begin{aligned}
-\frac{dN}{N(1 - N/K)} &= r\,dt, \qquad \frac{1}{N(1 - N/K)} = \frac{K}{N(K - N)} = \frac{1}{N} + \frac{1}{K - N}\\
-\int \left(\frac{1}{N} + \frac{1}{K - N}\right) dN &= \log\frac{N}{K - N} = rt + c\\
-\frac{N(t)}{K - N(t)} &= \frac{N_0}{K - N_0}\,e^{rt}
-\quad\Longrightarrow\quad N(t) = \frac{K}{1 + \frac{K - N_0}{N_0}e^{-rt}}
-\end{aligned}
-$$
-
-The solution is used again in the model-fitting section (slide 32): given $N(0)$, $t_i$, $r$ and $K$, the model projects $N(t_i)$.
-:::
-
-### Thinking qualitatively {#sec-logistic-qualitative}
-
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Thinking qualitatively about the logistic
-
-**Slides:** Topic 2, slides 21–25. The slides' point: "What's more useful is to think qualitatively."
-
-- $N \ll K$: $\frac{dN}{dt} \approx rN$, so $N(t) \approx N(0)e^{rt}$ — exponential growth.
-- $N \approx K$: $\frac{dN}{dt} \approx 0$.
-- $N > K$: $\frac{dN}{dt} < 0$; $N < K$: $\frac{dN}{dt} > 0$.
-- Per-capita rate (slide 24): dividing by $N$ gives $\frac{1}{N}\frac{dN}{dt} = r\left(1 - \frac{N}{K}\right)$, a straight line with negative slope crossing the horizontal axis at $N = K$ (contrast with the flat line of exponential growth).
-- Plotting the right-hand side, $\frac{dN}{dt}$, against $N$ (slide 25): a downward parabola, positive between 0 and $K$, negative above $K$, with arrows showing $N$ moving toward $K$. Its maximum, $rK/4$ at $N = K/2$, is worth pointing out now because it becomes the maximum sustainable yield in Part 3. (The slides use $r = 1$, $K = 100$, so the peak is 25.)
-:::
 
 ```{r}
 #| label: fig-logistic-percapita
-#| fig-cap: "Per-capita growth rate under logistic growth declines linearly with density (placeholder)."
+#| fig-cap: "Per-capita growth rate under logistic growth ($r=1$, $K=100$) declines linearly with density, reaching zero at $N = K$ (red line). Under exponential growth (dashed line) it is constant."
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_logistic_percapita() in R/figures.R, then delete the eval/include lines.
-# Spec: (1/N) dN/dt = r(1 - N/K) vs N for r = 1, K = 100 (slide 24); vertical red line at K;
-# optional dashed horizontal line at r for the exponential model.
 plot_logistic_percapita()
-```
-
-```{r}
-#| label: fig-logistic-dndt
-#| fig-cap: "Logistic growth rate dN/dt as a function of N, with arrows showing the direction of change (placeholder)."
-#| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_logistic_dndt() in R/figures.R, then delete the eval/include lines.
-# Spec: dN/dt = rN(1 - N/K) vs N in [0, 110], r = 1, K = 100 (peak 25 at N = 50, as on slides 25/27);
-# arrows along the N axis pointing right for 0 < N < K and left for N > K; open circle at 0 (unstable),
-# filled circle at K (stable).
-plot_logistic_dndt()
 ```
 
 ### Equilibria and stability {#sec-logistic-equilibria}
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Equilibria and stability
-
-**Slides:** Topic 2, slides 26–29.
-
-- "A new idea: equilibrium" (slide 26). At equilibrium the population is not changing, so we calculate it by setting $\frac{dN}{dt} = 0$:
+An **equilibrium** is a value of the population density at which the population does not change. We denote it $N^\star$, and find it by setting $\frac{dN}{dt} = 0$:
 
 $$
-rN\left(1 - \frac{N}{K}\right) = 0 \quad\Longrightarrow\quad \hat N = 0 \quad\text{or}\quad \hat N = K
+rN^\star\left(1 - \frac{N^\star}{K}\right) = 0 \quad\Longrightarrow\quad N^\star = 0 \quad\text{or}\quad N^\star = K
 $$
 
-  The slides use a hat: "$\hat N$ means calculated at equilibrium" (your logistic-map section uses $N^*$ — pick one or mention both).
-- Stability (slide 27): because introducing a few organisms leads to rapid growth, zero is an *unstable* equilibrium; $K$ is a *stable* equilibrium (arrows on the $dN/dt$-vs-$N$ plot point toward $K$ from both sides).
-- The complete picture (slide 29): if $N(0) > K$ the population declines to $K$; if $N(0) < K$ it increases to $K$. The slide uses $K = 100$ with $N(0) = 150$ and $N(0) = 0.1$ (from the plot, $r \approx 0.5$ — confirm).
+There are two equilibria: extinction, and the carrying capacity. But what happens if the population is close to, but not exactly at, an equilibrium? An equilibrium is **stable** if the population returns to it after a small perturbation, and **unstable** if it moves away.
 
-**Optional flair (beyond slides):** linear stability via the sign of $f'(\hat N)$ for $f(N) = rN(1 - N/K)$: $f'(0) = r > 0$ (unstable), $f'(K) = -r < 0$ (stable).
+The easiest way to find out is to plot the right-hand side of @eq-logistic, $\frac{dN}{dt}$, against $N$ (@fig-logistic-dndt). The curve is a downward parabola: it is positive between $0$ and $K$ (the population increases, and we draw an arrow pointing right), and negative for $N > K$ (the population decreases, arrow pointing left). The arrows point away from $N^\star = 0$ and toward $N^\star = K$: introducing a few individuals into an empty habitat leads to growth, so extinction is an unstable equilibrium, while the carrying capacity is stable. Note also that the growth rate is largest at $N = K/2$, where it equals $rK/4$; we will encounter this number again when we discuss harvesting.
+
+```{r}
+#| label: fig-logistic-dndt
+#| fig-cap: "Logistic growth rate $dN/dt$ as a function of $N$ ($r=1$, $K=100$). Arrows show the direction of change of $N$. The open circle at $N^\\star=0$ is an unstable equilibrium; the filled circle at $N^\\star=K$ is stable."
+#| echo: false
+plot_logistic_dndt()
+```
+
+::: {.callout-tip}
+## Stability analysis
+We can make the argument precise. Write $f(N) = rN(1 - N/K)$, and let $N = N^\star + x$, where $x$ is a small deviation from the equilibrium. Using the first-order Taylor expansion, and noting that $f(N^\star) = 0$:
+
+$$
+\frac{dx}{dt} = \frac{dN}{dt} = f(N^\star + x) \approx f(N^\star) + f'(N^\star)\,x = f'(N^\star)\,x
+$$
+
+This is an exponential growth equation for the deviation, with rate $f'(N^\star)$: the deviation grows if $f'(N^\star) > 0$ (unstable), and shrinks if $f'(N^\star) < 0$ (stable). Here $f'(N) = r - 2rN/K$, so that $f'(0) = r > 0$ (unstable) and $f'(K) = -r < 0$ (stable). Moreover, $-r$ is the rate at which perturbations of the population at carrying capacity decay: the larger $r$, the faster the population recovers.
 :::
+
+Thus, whatever the initial density $N_0 > 0$, the population approaches $K$: from below if $N_0 < K$, from above if $N_0 > K$ (@fig-logistic-trajectories). When $N \ll K$ the factor $(1 - N/K)$ is close to one, $\frac{dN}{dt} \approx rN$, and the population grows exponentially; as $N$ approaches $K$ growth slows down and eventually stops.
 
 ```{r}
 #| label: fig-logistic-trajectories
-#| fig-cap: "Logistic trajectories approach the carrying capacity from above and below (placeholder)."
+#| fig-cap: "Logistic trajectories ($r=0.5$, $K=100$) approach the carrying capacity from below ($N_0=0.1$) and from above ($N_0=150$)."
 #| echo: false
-#| eval: false
-#| include: false
-# PLACEHOLDER figure stub: implement plot_logistic_trajectories() in R/figures.R, then delete the eval/include lines.
-# Spec: analytic solution with K = 100, N0 = 150 and N0 = 0.1, r about 0.5 (slide 29), t in [0, 35];
-# horizontal line at K.
 plot_logistic_trajectories()
 ```
 
+::: {.callout-tip}
+## Solving the logistic equation
+The logistic equation can be solved by separating variables and integrating by partial fractions. Starting from @eq-logistic:
+
+$$
+\frac{dN}{N(1 - N/K)} = r\,dt
+$$
+
+Because $\dfrac{1}{N(1 - N/K)} = \dfrac{K}{N(K - N)} = \dfrac{1}{N} + \dfrac{1}{K - N}$, we have:
+
+$$
+\begin{aligned}
+\int \left(\frac{1}{N} + \frac{1}{K - N}\right) dN &= \int r\,dt\\
+\log N - \log (K - N) &= rt + c\\
+\frac{N(t)}{K - N(t)} &= C e^{rt}
+\end{aligned}
+$$
+
+where $C = e^c$. Setting $t=0$ gives $C = \frac{N_0}{K - N_0}$, and solving for $N(t)$:
+
+$$
+N(t) = \frac{K}{1 + \left(\dfrac{K - N_0}{N_0}\right)e^{-rt}}
+$$ {#eq-logistic-solution}
+
+As $t \to \infty$, $e^{-rt} \to 0$ and $N(t) \to K$, in agreement with our qualitative analysis. We will use @eq-logistic-solution later to fit the model to data; but in general, thinking qualitatively about the equation is far more useful than solving it.
+:::
+
 ## Density dependence in the real world {#sec-density-dependence}
 
-### Evidence from introductions and recoveries {#sec-dd-evidence}
+How can we tell whether real populations are density-dependent? We need to observe the per-capita growth rate across a range of densities, ideally without the change in density being confounded with changes in the environment. **Introductions** and **reintroductions** are ideal for this: a small group of individuals is released in a suitable habitat, and the population is followed as it grows from a handful of individuals to (possibly) the carrying capacity.
 
-::: {.callout-warning .placeholder}
-## PLACEHOLDER — Pheasants, fur seals and saddlebacks
+The diagnostic is simple. If the per-capita growth rate $\frac{1}{N}\frac{dN}{dt}$ is constant, growth is exponential. If it declines with density, as in the logistic model, then plotting it against $N$ should give a line with negative slope. For population counts $N_t$ taken at yearly intervals, we can estimate the per-capita growth rate over the year as $\log(N_{t+1}/N_t)$, and plot it against $N_t$: the intercept estimates $r$, and the intercept divided by the slope (with sign changed) estimates $K$.
 
-**Slides:** Topic 2, slides 6–14.
+Classic examples include the ring-necked pheasants (*Phasianus colchicus*) released on Protection Island, Washington, in 1937: a few birds grew to well over a thousand within five years, but the relative growth rate declined every year [CITE: Einarsen 1945; see @armstrong2005density]. Similarly, North Island saddlebacks (*Philesturnus rufusater*) were reintroduced to Mokoia Island, New Zealand, after the eradication of rats; juvenile survival and reproduction both declined as the population grew [@armstrong2005density]. Subantarctic fur seals (*Arctocephalus tropicalis*), hunted almost to extinction in the nineteenth century, recolonized the Crozet Archipelago in the late 1970s after hunting ceased, and their growth rate declined with density as well [CITE: Hofmeyr et al. 2016].
 
-- Why reintroductions are useful (slide 6, quoting Armstrong et al. 2005, *J. Anim. Ecol.* 74: 160–170): populations can be studied across a range of densities without the change in density being confounded with environmental conditions.
-- **Ring-necked pheasants** (slides 7–8): introduced from Asia to North America as game birds; introduced onto Protection Island, Washington, to see how fast pheasants grow when not hunted (the slide credits Oregon wildlife officials). Data: Einarsen (1945), "Some factors affecting ring-necked pheasant population density", *The Murrelet* 26(1): 2–9.
-- **Fur seals** (slides 9–12): Victorian fashion for seal-fur jackets and hats (Cowie 2021, "Victims of Fashion"); hunted almost to extinction in the 19th century; hunting ended under the 1972 Convention for the Conservation of Antarctic Seals (signatories listed on slide 9). Subantarctic fur seals, *Arctocephalus tropicalis*, recolonized the Crozet Archipelago from 1978 [CITE: Hofmeyr et al. 2016, Red List assessment, as on slide 11]. Slide 12's point: population growth rate declined with density, so growth was not exponential.
-- **North Island saddleback**, *Philesturnus rufusater* (slides 13–14): almost exterminated by Norway rats; reintroduced to Mokoia Island after rats were eradicated; a poison drop aimed at mice apparently killed some birds. Data: Armstrong et al. (2005).
-:::
+IF WE CAN FIND THE DATA ON THIS, IT WOULD BE GREAT TO HAVE AN EXAMPLE OF A POPULATION THAT WAS INTRODUCED OR REINTRODUCED, AND SHOW HOW THE GROWTH RATE DECLINES WITH DENSITY.
 
 ```{r}
 #| label: fig-seal-percapita

@@ -663,3 +663,61 @@ plot_pyramids <- function() {
     scale_fill_manual(values = c(Male = "#2980b9", Female = "#e67e22"), name = NULL) +
     labs(x = "Percentage of the population", y = "Age group (years)")
 }
+
+# ---- logistic growth ----
+
+plot_dd_birth_death <- function(b = 1, d = 0.2, a = 0.008, c = 0.002) {
+  K <- (b - d) / (a + c)
+  tibble(N = seq(0, 1.3 * K, length.out = 200)) |>
+    mutate(Births = b - a * N, Deaths = d + c * N) |>
+    pivot_longer(c(Births, Deaths), names_to = "rate", values_to = "value") |>
+    ggplot(aes(N, value, color = rate)) +
+    geom_line(linewidth = 1) +
+    geom_vline(xintercept = K, linetype = "dashed") +
+    annotate("text", x = K, y = 0, label = "K", hjust = -0.5, vjust = -0.5) +
+    scale_color_manual(values = c(Births = "#27ae60", Deaths = "#e74c3c"), name = NULL) +
+    labs(x = "Population density N", y = "Per-capita rate")
+}
+
+plot_logistic_percapita <- function(r = 1, K = 100) {
+  tibble(N = seq(0, 1.2 * K, length.out = 200)) |>
+    mutate(logistic = r * (1 - N / K)) |>
+    ggplot(aes(N, logistic)) +
+    geom_hline(yintercept = r, linetype = "dashed", color = "#95a5a6") +
+    geom_hline(yintercept = 0) +
+    geom_line(color = "#2980b9", linewidth = 1) +
+    geom_vline(xintercept = K, color = "#e74c3c") +
+    annotate("text", x = 0.02 * K, y = r, label = "exponential", vjust = -0.6, hjust = 0,
+             color = "#7f8c8d") +
+    labs(x = "Population density N", y = expression(frac(1, N) ~ frac(dN, dt)))
+}
+
+plot_logistic_dndt <- function(r = 1, K = 100) {
+  curve <- tibble(N = seq(0, 1.1 * K, length.out = 300)) |>
+    mutate(dN = r * N * (1 - N / K))
+  arrows <- tibble(x = c(0.12, 0.62, 1.04) * K, xend = c(0.28, 0.82, 0.92) * K)
+  ggplot(curve, aes(N, dN)) +
+    geom_hline(yintercept = 0) +
+    geom_line(color = "#2980b9", linewidth = 1) +
+    geom_segment(data = arrows, aes(x = x, xend = xend, y = 0, yend = 0),
+                 inherit.aes = FALSE, linewidth = 1,
+                 arrow = arrow(length = unit(0.15, "inches"))) +
+    geom_point(data = tibble(N = c(0, K), dN = 0, stable = c("unstable", "stable")),
+               aes(fill = stable), shape = 21, size = 4, color = "black") +
+    scale_fill_manual(values = c(unstable = "white", stable = "black"), name = NULL) +
+    labs(x = "Population density N", y = expression(dN / dt))
+}
+
+plot_logistic_trajectories <- function(r = 0.5, K = 100, N0 = c(0.1, 150), t_max = 30) {
+  purrr::map_dfr(N0, \(n0)
+    tibble(t = seq(0, t_max, length.out = 300),
+           N = K / (1 + (K - n0) / n0 * exp(-r * t)),
+           N0 = factor(n0))
+  ) |>
+    ggplot(aes(t, N, color = N0)) +
+    geom_hline(yintercept = K, linetype = "dashed") +
+    geom_line(linewidth = 1) +
+    scale_color_manual(values = c("#27ae60", "#e67e22"),
+                       labels = paste("N0 =", N0), name = NULL) +
+    labs(x = "Time t", y = "Population density N(t)")
+}
