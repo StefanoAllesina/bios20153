@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.40">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>5&nbsp; Predator-prey dynamics – Fundamentals of Ecology and Evolutionary Biology</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -31,15 +37,16 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./03-pathogens.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-60dacc932ab7c3b26ca801406fb2925b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ba98d47f7678a947918b5ac87cdd7c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -69,7 +76,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -82,7 +89,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -100,7 +107,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating nav-fixed fullcontent">
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -225,356 +232,392 @@ window.Quarto = {
      grep -n PLACEHOLDER *.qmd lists everything left to write. -->
 <section id="sec-topic4-overview" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-topic4-overview"><span class="header-section-number">5.1</span> Overview</h2>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — Chapter overview (Topic 4)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> <code>Topic 4_EandE_includingMath.pptx</code>, slides 1–2.</p>
-<ul>
-<li>Framing (slide 1): predators often have very large impacts on their prey; these impacts may take decades to become apparent; over the long term, predator–prey interactions can lead to population cycles; host–pathogen interactions can similarly cycle. Callback to Topic 1 (slide 13): “to ecologists, host–pathogen interactions and predator–prey interactions are almost equivalent”.</li>
-<li>What to know (slide 2):
-<ul>
-<li>Part 1, predator–prey interactions and the Lotka–Volterra model: a. predator–prey interactions can cause cycling; b. the relationship between predator–prey phase planes and time series; c.&nbsp;the lynx–hare data and the Lotka–Volterra model.</li>
-<li>Part 2, the Rosenzweig–MacArthur model: a. its realistic complications; c.&nbsp;phase planes and time series for the model (the slide skips “b”).</li>
-<li>Part 3, experimental tests and alternative models: a. snowshoe hares, lynxes and grizzly bears; b. red grouse and worms; c.&nbsp;insects and pathogens; d.&nbsp;measles and the school year.</li>
-</ul></li>
-<li><strong>Sync note:</strong> Part 3c and 3d have no slides in this deck, which ends at slide 43 (grouse results). Check with your co-instructor whether they were covered in a later lecture.</li>
-</ul>
-<p><strong>Notation crosswalk:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Symbol</th>
-<th>Lotka–Volterra (slides 5–10)</th>
-<th>Rosenzweig–MacArthur (slides 23–27)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Prey</td>
-<td><span class="math inline">\(V\)</span> (“victim”)</td>
-<td><span class="math inline">\(N\)</span> (slide 27 also writes <span class="math inline">\(V\)</span> in the predation term)</td>
-</tr>
-<tr class="even">
-<td>Predator</td>
-<td><span class="math inline">\(P\)</span></td>
-<td><span class="math inline">\(P\)</span></td>
-</tr>
-<tr class="odd">
-<td>Prey growth</td>
-<td><span class="math inline">\(rV\)</span> (exponential)</td>
-<td><span class="math inline">\(rN(1 - N/K)\)</span> (logistic)</td>
-</tr>
-<tr class="even">
-<td>Predation</td>
-<td><span class="math inline">\(\alpha V P\)</span> (Type I)</td>
-<td><span class="math inline">\(\dfrac{aNP}{1 + ahN}\)</span> (Type II; <span class="math inline">\(a\)</span> capture efficiency, <span class="math inline">\(h\)</span> handling time)</td>
-</tr>
-<tr class="odd">
-<td>Predator births</td>
-<td><span class="math inline">\(\beta V P\)</span></td>
-<td><span class="math inline">\(e\,\dfrac{aNP}{1 + ahN}\)</span> (<span class="math inline">\(e\)</span> conversion efficiency)</td>
-</tr>
-<tr class="even">
-<td>Predator death</td>
-<td><span class="math inline">\(\gamma P\)</span></td>
-<td><span class="math inline">\(mP\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>Note: <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\gamma\)</span> mean transmission and recovery in Topic 3 but conversion and predator death here.</p>
-</div>
-</div>
+<p>LEAVE EMPTY FOR NOW</p>
 </section>
 <section id="sec-lv-history" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="sec-lv-history"><span class="header-section-number">5.2</span> Lotka, Volterra, and d’Ancona</h2>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-lv-history"><span class="header-section-number">5.2</span> Lotka, Volterra, and D’Ancona</h2>
+<p>The first mathematical model of predators and prey was proposed twice, independently, by two men whose lives could hardly have been more different. The story is worth telling, because it shows how a model can begin as a mathematical curiosity and end up shaping a whole field.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — History: from wartime fish catches to a model
+<span class="screen-reader-only">Note</span>The story of Lotka and Volterra
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 3–4.</p>
-<ul>
-<li>The idea that predator–prey interactions can cause cycles was first suggested by the American actuary A. J. Lotka and the mathematician Vito Volterra (as worded on slide 3); further support came from the Canada lynx and snowshoe hare.</li>
-<li>Volterra and d’Ancona, “math meets biology” (slide 4): d’Ancona, a fisheries biologist, noticed that larger predatory fish such as sharks went way up during World War I. Fisheries shut down during the war, so their targets — mostly smaller fish such as anchovies and herrings — likely increased too. He asked his father-in-law, Volterra, whether increases in small fish could be connected to increases in the large predatory fish.</li>
-<li>Classic sources: [CITE: Lotka (1925), <em>Elements of Physical Biology</em>; Volterra (1926), “Fluctuations in the abundance of a species considered mathematically”, <em>Nature</em>.]</li>
-</ul>
+<p><strong>Vito Volterra</strong> (1860–1940) was born in Ancona to a poor Jewish family in the Papal States, and lost his father at age two. Rescued from poverty by a wealthy cousin and by his physics professor, he entered the Scuola Normale Superiore in Pisa, became a professor of physics at 23, and made important contributions to the theory of functionals and integral equations. In 1905 he was appointed senator for life of the Kingdom of Italy; he volunteered for the army corps of engineers at 55, when World War I broke out, and was the first to propose helium as a nonflammable substitute for hydrogen in airships. After the war he became president of the Accademia dei Lincei and the first president of the National Research Council. Then came Fascism. Volterra signed the 1925 manifesto of the antifascist intellectuals, and in 1931 he was one of only 12 (of approximately 1,250) university professors who refused to swear allegiance to the regime. He lost his chair, was expelled from the learned academies, and was ousted from all remaining scientific societies after the Racial Laws of 1938. He died in 1940; while the scientific world celebrated his life, his death went unnoticed in Italy [CITE: Goodstein 2007; Boatti 2001]. His own career, a meteoric ascent followed by a sudden fall, is a fitting echo of the trajectories he described.</p>
+<p><strong>Alfred Lotka</strong> (1880–1949) was born in Lviv (then Lemberg, in the Austro-Hungarian Empire) to a family of missionaries, studied physics and chemistry in Germany, England and the United States, and worked as a chemist, a patent examiner, a physicist and an editor, before settling in New York as a statistician for the Metropolitan Life Insurance Company. He championed what we would now call a biophysical view of biology: a rigorous application of thermodynamics and chemical-physical transformations, from individuals to populations and ecosystems. His book <em>Elements of Physical Biology</em> [CITE: Lotka 1925] quotes poets, philosophers and novelists in chapters on nutrient cycles, evolution, and even consciousness. Lotka also made lasting contributions to demography (the stable age distribution you met in Topic 1), to the modeling of infectious diseases, and to scientometrics. In 1920 he published two articles on what we now call the Lotka–Volterra predator–prey model, delighted that a system of autonomous equations could produce “undamped, and hence indefinitely continued, oscillations” [CITE: Lotka 1920a, 1920b].</p>
+<p><strong>Umberto D’Ancona</strong> was a fish biologist who fell in love with Volterra’s daughter Luisa. He had documented the effect of the near-complete closure of the Adriatic to fishing during World War I: sharks, rays and other top predators had grown considerably in density, while the species they eat had not. Volterra, a world-leading expert in dynamical systems, set out to explain this mathematically, and obtained the same equations as Lotka. His note in <em>Nature</em> [CITE: Volterra 1926], rewritten with D’Ancona’s help to be accessible to biologists, stated three laws: the populations cycle with a period that depends on initial conditions (Law I); the average abundance of each population over a cycle is its equilibrium value (Law II); and releasing both populations from mortality, as when fishing is reduced, <em>increases</em> the predator but <em>decreases</em> the prey (Law III), in agreement with D’Ancona’s observations.</p>
+<p>Lotka learned of Volterra’s paper within weeks, wrote to him and to <em>Nature</em> to set the record straight, and Volterra graciously recognized Lotka’s priority for the equations, while noting that their work diverged in all the rest [CITE: Lotka 1927; Volterra 1927]. Volterra’s work in turn inspired Georgy Gause’s classic experiments on competition in <em>Paramecium</em> and the formalization of the competitive exclusion principle [CITE: Gause 1934].</p>
+</div>
 </div>
 </div>
 </section>
 <section id="sec-lv-model" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="sec-lv-model"><span class="header-section-number">5.3</span> The Lotka–Volterra model</h2>
-<section id="sec-lv-structure" class="level3" data-number="5.3.1">
-<h3 data-number="5.3.1" class="anchored" data-anchor-id="sec-lv-structure"><span class="header-section-number">5.3.1</span> Model structure</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="the-equations" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="the-equations"><span class="header-section-number">5.3.1</span> The equations</h3>
+<p>Consider two populations: a prey, with density <span class="math inline">\(x(t)\)</span>, and a predator, with density <span class="math inline">\(y(t)\)</span>. We make the simplest possible assumptions:</p>
+<ol type="1">
+<li>in the absence of predators, the prey grow exponentially at rate <span class="math inline">\(\rho\)</span>;</li>
+<li>in the absence of prey, the predators die exponentially at rate <span class="math inline">\(\delta\)</span>;</li>
+<li>predators and prey meet at a rate proportional to the product of their densities (the “mass-action” assumption, borrowed from chemistry, where the rate of a reaction is proportional to the product of the concentrations of the reagents; Lotka was trained as a chemist). Each encounter removes prey and contributes to the growth of the predators.</li>
+</ol>
+<p>Putting these together, we obtain the <strong>Lotka–Volterra predator–prey model</strong>:</p>
+<p><span id="eq-lv"><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= \rho x - \alpha x y\\[4pt]
+\frac{dy}{dt} &amp;= -\delta y + \beta x y
+\end{aligned}
+\tag{5.1}\]</span></span></p>
+<p>where all parameters are positive: <span class="math inline">\(\rho\)</span> is the intrinsic growth rate of the prey, <span class="math inline">\(\alpha\)</span> is the attack rate (the rate at which encounters remove prey), <span class="math inline">\(\delta\)</span> is the death rate of the predators, and <span class="math inline">\(\beta\)</span> is the rate at which encounters contribute to the growth of the predator population. Note that in general <span class="math inline">\(\alpha \neq \beta\)</span>: a predator needs to eat many prey to produce one offspring.</p>
+<p>Without interactions, the prey would explode and the predators would go extinct. By interacting, the two populations regulate each other, and they oscillate in time (<a href="#fig-lv-timeseries" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>): when prey are abundant, predators thrive and increase; the predators then consume the prey, which become scarce; the predators starve and decline; and the prey can recover. Note that the predator peaks follow the prey peaks.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-lv-timeseries" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lv-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-lv-timeseries-1.png" class="img-fluid figure-img" width="672">
 </div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — The Lotka–Volterra model, side by side with SIR (chalkboard)
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lv-timeseries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Dynamics of the Lotka–Volterra model (<a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>) with <span class="math inline">\(\rho = 1\)</span>, <span class="math inline">\(\alpha = 0.5\)</span>, <span class="math inline">\(\delta = 0.75\)</span>, <span class="math inline">\(\beta = 0.25\)</span>, starting from <span class="math inline">\(x(0) = y(0) = 1\)</span>. Prey (red) and predators (blue) oscillate in perpetuity around their equilibrium values (dotted lines).
+</figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slide 5 (chalkboard).</p>
-<p>The board writes the host–pathogen and predator–prey models side by side:</p>
+</div>
+</section>
+<section id="equilibria" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="equilibria"><span class="header-section-number">5.3.2</span> Equilibria</h3>
+<p>To find the equilibria, we set both derivatives in <a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a> to zero. Factoring each equation:</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;\text{Host–pathogen} &amp;&amp; \text{Predator–prey}\\
-&amp;\frac{dS}{dt} = -\beta S I &amp;&amp; \frac{dV}{dt} = rV - \alpha V P\\
-&amp;\frac{dI}{dt} = \beta S I - \gamma I &amp;&amp; \frac{dP}{dt} = \beta V P - \gamma P
+0 &amp;= x^\star\left(\rho - \alpha y^\star\right)\\
+0 &amp;= y^\star\left(-\delta + \beta x^\star\right)
 \end{aligned}
 \]</span></p>
-<ul>
-<li><span class="math inline">\(V\)</span> for victim (prey), <span class="math inline">\(P\)</span> for predator.</li>
-<li><span class="math inline">\(rV\)</span>: prey growth (exponential in the absence of predators). <span class="math inline">\(\alpha VP\)</span>: predation.</li>
-<li><span class="math inline">\(\beta VP\)</span>: predation events lead to births of new predators. <span class="math inline">\(\gamma P\)</span>: predator death.</li>
-<li><span class="math inline">\(\beta &lt; \alpha\)</span> because it takes multiple predation events to create a new predator.</li>
-</ul>
-</div>
-</div>
+<p>and we find two equilibria. The first is <span class="math inline">\(\mathbf{x}^\star = (0, 0)^T\)</span>: with no predators and no prey nothing happens. At this equilibrium, a few prey would grow exponentially, and a few predators would decline exponentially. The second, in which both populations are present, is</p>
+<p><span id="eq-lv-equilibrium"><span class="math display">\[
+\mathbf{x}^\star = \begin{pmatrix} x^\star \\ y^\star \end{pmatrix} = \begin{pmatrix} \delta/\beta \\ \rho/\alpha \end{pmatrix}.
+\tag{5.2}\]</span></span></p>
+<p>Note that the equilibrium density of the prey depends only on the parameters of the predator (<span class="math inline">\(\delta\)</span> and <span class="math inline">\(\beta\)</span>), while that of the predator depends only on the parameters of the prey (<span class="math inline">\(\rho\)</span> and <span class="math inline">\(\alpha\)</span>).</p>
 </section>
-<section id="sec-lv-isoclines" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="sec-lv-isoclines"><span class="header-section-number">5.3.2</span> Isoclines and the phase plane</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<section id="isoclines-and-the-phase-plane" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="isoclines-and-the-phase-plane"><span class="header-section-number">5.3.3</span> Isoclines and the phase plane</h3>
+<p>To understand the dynamics, we draw the <strong>phase plane</strong>: the plane in which the horizontal axis is the density of the prey, and the vertical axis that of the predator. Every point in the plane is a possible state of the system, and the model tells us how the state changes: at each point we can draw an arrow with components <span class="math inline">\((dx/dt, dy/dt)\)</span>.</p>
+<p>The <strong>isoclines</strong> are the curves along which one of the populations does not change. The prey isocline (<span class="math inline">\(dx/dt = 0\)</span>) is the horizontal line <span class="math inline">\(y = \rho/\alpha\)</span> (together with the vertical axis <span class="math inline">\(x = 0\)</span>): above it, there are so many predators that the prey decline, and below it the prey increase. The predator isocline (<span class="math inline">\(dy/dt = 0\)</span>) is the vertical line <span class="math inline">\(x = \delta/\beta\)</span> (together with the horizontal axis): to its right, there are enough prey for the predators to increase, and to its left they decline. Equilibria are the points at which the isoclines intersect.</p>
+<p>The two isoclines divide the plane into four regions (<a href="#fig-lv-isoclines" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>). In each region the signs of <span class="math inline">\(dx/dt\)</span> and <span class="math inline">\(dy/dt\)</span> are constant, and the arrows point in one of four general directions. Following the arrows around the equilibrium shows that the system circles around the equilibrium in a counter-clockwise direction.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-lv-isoclines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lv-isoclines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-lv-isoclines-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lv-isoclines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Phase plane of the Lotka–Volterra model (same parameters as <a href="#fig-lv-timeseries" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>). The prey isocline (red) is the horizontal line <span class="math inline">\(y = \rho/\alpha\)</span>, and the predator isocline (blue) is the vertical line <span class="math inline">\(x = \delta/\beta\)</span>; they intersect at the equilibrium <span class="math inline">\(\mathbf{x}^\star\)</span> (black dot). Arrows show the direction in which the system moves from each point; they rotate counter-clockwise around the equilibrium.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>When we follow the system in time, starting from different initial conditions, we find that each trajectory is a closed curve: the system returns, again and again, to the point where it started (<a href="#fig-lv-phase" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>). The amplitude of the cycle depends on the initial conditions: the farther from the equilibrium we start, the larger the oscillations.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-lv-phase" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lv-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-lv-phase-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lv-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Trajectories of the Lotka–Volterra model in the phase plane, starting from four different initial conditions (line types). Each trajectory is a closed orbit around the equilibrium (black dot), traveled counter-clockwise.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This is a peculiar property: if we perturb the system at the equilibrium, it will neither return to the equilibrium, nor move away from it forever; it will cycle at a different amplitude. We say that the equilibrium is <strong>neutrally stable</strong>. Linearizing the model around <span class="math inline">\(\mathbf{x}^\star\)</span> gives eigenvalues <span class="math inline">\(\pm i\sqrt{\rho\delta}\)</span>, which are purely imaginary, and a period of about <span class="math inline">\(2\pi/\sqrt{\rho\delta}\)</span> for small oscillations; but the linearization alone cannot tell us what happens for larger deviations. The next callout shows that the orbits are indeed closed, and why.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Zero-growth isoclines and cycles (chalkboard)
+<span class="screen-reader-only">Tip</span>Closed orbits and neutral stability
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 6–8 (chalkboard).</p>
-<p>“For this model there is a new thing that we can do: calculate isoclines.” Isoclines are the boundaries between where populations increase and where they decrease.</p>
-<p><em>Prey isocline (chalkboard 6).</em></p>
+<p>Following Lotka and Volterra, we look for a quantity that does not change in time. Multiply the first equation in <a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a> by <span class="math inline">\(\left(\frac{\delta}{x} - \beta\right)\)</span> and the second by <span class="math inline">\(\left(\frac{\rho}{y} - \alpha\right)\)</span>, and sum them. After simplification, we obtain:</p>
 <p><span class="math display">\[
-\frac{dV}{dt} = rV - \alpha VP &gt; 0 \;\Longrightarrow\; V(r - \alpha P) &gt; 0 \;\Longrightarrow\; P &lt; \frac{r}{\alpha} \quad (V &gt; 0)
+\left(\frac{\delta}{x} - \beta\right)\frac{dx}{dt} + \left(\frac{\rho}{y} - \alpha\right)\frac{dy}{dt} = (\delta - \beta x)(\rho - \alpha y) + (\rho - \alpha y)(\beta x - \delta) = 0.
 \]</span></p>
-<p>Prey increase when predators are rare. On the line <span class="math inline">\(P = r/\alpha\)</span>, <span class="math inline">\(dV/dt = 0\)</span> everywhere: the prey isocline.</p>
-<p><em>Predator isocline (chalkboard 7).</em></p>
+<p>Now define</p>
+<p><span id="eq-lv-conserved"><span class="math display">\[
+V(x, y) = \delta \log x - \beta x + \rho \log y - \alpha y.
+\tag{5.3}\]</span></span></p>
+<p>By the chain rule, the left-hand side above is exactly <span class="math inline">\(\frac{d}{dt}V(x(t), y(t))\)</span>. Therefore <span class="math inline">\(V\)</span> is a <strong>constant of motion</strong>: along any trajectory, <span class="math inline">\(V(x(t), y(t)) = V(x(0), y(0))\)</span> at all times. Each trajectory is confined to a <em>level curve</em> of <span class="math inline">\(V\)</span>, i.e., to the set of points for which <span class="math inline">\(V(x, y) = \kappa\)</span>, where <span class="math inline">\(\kappa\)</span> is determined by the initial conditions.</p>
+<p>What do the level curves of <span class="math inline">\(V\)</span> look like? The gradient and the matrix of second derivatives of <span class="math inline">\(V\)</span> are</p>
 <p><span class="math display">\[
-\frac{dP}{dt} = \beta VP - \gamma P &gt; 0 \;\Longrightarrow\; P(\beta V - \gamma) &gt; 0 \;\Longrightarrow\; V &gt; \frac{\gamma}{\beta} \quad (P &gt; 0)
+\nabla V = \begin{pmatrix}\dfrac{\delta}{x} - \beta\\[6pt] \dfrac{\rho}{y} - \alpha\end{pmatrix}, \qquad
+\nabla^2 V = \begin{pmatrix}-\dfrac{\delta}{x^2} &amp; 0\\[6pt] 0 &amp; -\dfrac{\rho}{y^2}\end{pmatrix}.
 \]</span></p>
-<p>If prey density is high, predators increase. On the line <span class="math inline">\(V = \gamma/\beta\)</span>, <span class="math inline">\(dP/dt = 0\)</span>: the predator isocline.</p>
-<p><em>Phase plane (chalkboard 8).</em> The isoclines cross at the equilibrium point <span class="math inline">\((\hat V, \hat P) = (\gamma/\beta,\; r/\alpha)\)</span> and divide the plane into four quadrants; arrows in each show the populations circling the equilibrium (counter-clockwise with prey on the horizontal axis). In the time series, predator peaks lag prey peaks.</p>
+<p>The gradient vanishes only at <span class="math inline">\(\mathbf{x}^\star\)</span>, and the second derivatives are negative everywhere in the positive quadrant: <span class="math inline">\(V\)</span> is a concave function with a single maximum, at the equilibrium. Moreover, <span class="math inline">\(V \to -\infty\)</span> as either density approaches zero or infinity. Thus, <span class="math inline">\(V\)</span> looks like a hill that drops steeply on all sides, and its level curves are closed curves encircling the equilibrium, like the contour lines on a map of a mountain. Because the only point on these curves where the system stands still is the equilibrium itself, a trajectory that starts on a level curve travels along it and returns to its starting point: the orbit is periodic.</p>
+<p>This also explains why the equilibrium is neutrally stable. A small perturbation moves the system to a nearby level curve, and since <span class="math inline">\(V\)</span> is conserved the system can neither fall back to the equilibrium (which would require <span class="math inline">\(V\)</span> to increase) nor move away to infinity: it stays on its new curve.</p>
+<p>Finally, we can recover Volterra’s Law II. Divide the first equation in <a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a> by <span class="math inline">\(x\)</span> to obtain <span class="math inline">\(\frac{d \log x}{dt} = \rho - \alpha y\)</span>, and average over one period <span class="math inline">\(T\)</span> of the cycle. The left-hand side integrates to <span class="math inline">\(\log x(T) - \log x(0) = 0\)</span>, because the orbit is closed, so that <span class="math inline">\(\rho = \alpha\,\overline{y}\)</span>, where the bar denotes the average over the cycle. Likewise, <span class="math inline">\(\overline{x} = \delta/\beta\)</span>. Thus, <strong>the average density of each population over a cycle is equal to its equilibrium value</strong>: <span class="math inline">\(\overline{\mathbf{x}} = \mathbf{x}^\star\)</span>, even though the populations are almost never near the equilibrium!</p>
 </div>
 </div>
-</section>
-<section id="sec-lv-neutral" class="level3" data-number="5.3.3">
-<h3 data-number="5.3.3" class="anchored" data-anchor-id="sec-lv-neutral"><span class="header-section-number">5.3.3</span> Neutral stability</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Neutrally stable cycles
+<span class="screen-reader-only">Note</span>Lotka–Volterra and the SIR model
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 9–11.</p>
-<ul>
-<li>The equilibrium and the cycles are “neutrally stable” (chalkboard 9): each starting point gives its own closed orbit, so the amplitude depends on the initial conditions (slide 11: four sets of initial conditions, four nested orbits and four time series).</li>
-<li>Implication (chalkboard 10): in nature we might expect amplitudes to differ between locations and to change whenever something perturbs the system. “This is not what we see.”</li>
-</ul>
-<p><strong>Optional flair (not on slides):</strong> neutral stability comes from a conserved quantity. Along any trajectory,</p>
+<p>Compare <a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a> with the SIR model of the previous chapter (<a href="03-pathogens.html#sec-topic3-sir-dynamics" class="quarto-xref"><span>Section 4.3.1</span></a>),</p>
 <p><span class="math display">\[
-H(V, P) = \beta V - \gamma \log V + \alpha P - r \log P
+\frac{dS}{dt} = -\beta S I, \qquad \frac{dI}{dt} = \beta S I - \gamma I.
 \]</span></p>
-<p>is constant (<span class="math inline">\(dH/dt = 0\)</span>), so trajectories are closed curves. Any small change to the model, such as density dependence in the prey, destroys this property — a good bridge to Rosenzweig–MacArthur.</p>
+<p>The structure is the same: the susceptibles <span class="math inline">\(S\)</span> play the role of the prey, and the infected <span class="math inline">\(I\)</span> that of the predators. Infected individuals “eat” susceptibles at a mass-action rate <span class="math inline">\(\beta S I\)</span>, which also drives the growth of the infection, and decline at rate <span class="math inline">\(\gamma\)</span> (the analogue of <span class="math inline">\(\delta\)</span>) in the absence of susceptibles. There are two differences. First, in the SIR model the loss of susceptibles and the gain in infecteds are exactly the same (<span class="math inline">\(\alpha = \beta\)</span>), because every infection moves one individual from one compartment to the other. Second, in the SIR model without demography, the susceptibles cannot reproduce: this is the Lotka–Volterra model with <span class="math inline">\(\rho = 0\)</span>. With <span class="math inline">\(\rho = 0\)</span> there is no equilibrium with both populations present, and the infection can only burn through the susceptibles and die out, instead of cycling. Things change when susceptibles are replenished, for example by births, as in the SIR model with demography: then the system can oscillate.</p>
+<p>Both models are special cases of a family of models, the <strong>generalized Lotka–Volterra (GLV) model</strong>, in which the per-capita growth rate of each population is a linear function of the densities of all the populations:</p>
+<p><span class="math display">\[
+\frac{dx_i}{dt} = x_i\left(r_i + \sum_{j} a_{ij}\, x_j\right), \qquad i = 1, \ldots, n.
+\]</span></p>
+<p>The predator–prey model is the case <span class="math inline">\(n = 2\)</span>, writing <span class="math inline">\((x, y) = (x, y)\)</span>, with <span class="math inline">\(\mathbf{r} = (\rho, -\delta)^T\)</span> and interaction coefficients <span class="math inline">\(a_{12} = -\alpha\)</span>, <span class="math inline">\(a_{21} = \beta\)</span> and <span class="math inline">\(a_{11} = a_{22} = 0\)</span>. Volterra himself analyzed this model for “any number whatever of species” [CITE: Volterra 1928].</p>
 </div>
 </div>
 </section>
 </section>
 <section id="sec-lynx-hare" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-lynx-hare"><span class="header-section-number">5.4</span> Lynx and hares: the data</h2>
+<p>Do real populations cycle like the Lotka–Volterra model? One of the longest and most famous records of population cycles comes from fur trapping. From about 1600 to the mid-1800s the fur trade was the backbone of the Canadian economy. For most of that period the Hudson’s Bay Company held a monopoly, and was the de facto government in large parts of the country. Its officials recorded the number and type of each fur bought from trappers, and these records have been compared with animal numbers in many places, confirming that pelt counts are a useful (if imperfect) statistic for the abundance of animals [CITE: check].</p>
+<p>Pelt records exist for many species, including muskrat, mink, wolf, wolverine, fox, fisher, snowshoe hare, and Canada lynx. The last two are our protagonists. The <strong>Canada lynx</strong> (<em>Lynx canadensis</em>) is a medium-sized cat, 48–56 cm at the shoulder and weighing 5–17 kg, with long dense fur that made it popular for coats. It depends heavily on a single prey: the naturalist Ernest Thompson Seton wrote that the lynx “lives on rabbits, thinks rabbits…” [CITE: Seton 1920, <em>The Arctic Prairies</em>]. The <strong>snowshoe hare</strong> (<em>Lepus americanus</em>), named after its large hind feet, changes its coat from brown in summer to white in winter; the winter pelt was also popular for coats.</p>
+<p>The lynx records are a striking time series (<a href="#fig-lynx-cycle" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>): the number of pelts oscillates with a period of about ten years, and the cycles persist, without damping out, for more than a century.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-lynx-cycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lynx-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-lynx-cycle-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lynx-cycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: Number of Canada lynx pelts recorded per year in Canada, 1821–1934 (R dataset <code>lynx</code>).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <div class="placeholder callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Fur trapping records and the lynx–hare cycle
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Hare series for the lynx–hare comparison
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 12–19.</p>
+<p><strong>Slides:</strong> Topic 4, slides 18–19.</p>
+<p>Slide 18 shows lynx and hare on one graph. The hare series is not in base R (only <code>datasets::lynx</code> is), so the figure above shows the lynx only. To reproduce slide 18, add a hare data file under <code>data/</code> and extend <code>plot_lynx_cycle()</code> to <code>plot_lynx_hare()</code> (two y-axes or scaled series). [CITE: e.g., MacLulich (1937); Elton &amp; Nicholson (1942); Odum’s textbook table of Hudson’s Bay Company records — check source and years.]</p>
+<p>Once the hare series is added, make the following points (slide 18 and 19):</p>
 <ul>
-<li>Fur trapping (slide 12): the backbone of Canada’s economy from about 1600 to the mid-1800s (the slide adds “big business: $160,000,000 in 1986”). The Hudson’s Bay Company held a monopoly for most of this period and was the de facto government in large parts of Canada. Its officials recorded the number of each type of fur bought from trappers; pelt counts have been compared with animal numbers in many places, confirming they are a useful statistic.</li>
-<li>Species with pelt records (slides 13–14): muskrat, mink, wolf, Canada lynx, wolverine, (red?) fox, snowshoe hare, fisher.</li>
-<li>Canada lynx, <em>Lynx canadensis</em> (slide 15): 48–56 cm at the shoulder, 5–17 kg; long dense fur, popular for coats. Seton (1920, <em>The Arctic Prairies</em>) on the lynx’s dependence on hares (“lives on rabbits, thinks rabbits…”).</li>
-<li>Snowshoes (slide 16, <em>Canadian Encyclopedia</em>) and the snowshoe hare, <em>Lepus americanus</em> (slide 17): coat changes from brown in summer to white in winter; the winter pelt was popular for coats.</li>
-<li>Lynx and hare on one graph (slide 18): peaks in lynx usually follow peaks in hares, and the amplitude stays roughly the same over time.</li>
-<li>Model vs.&nbsp;data (slide 19): consistent with Lotka–Volterra — lynx peaks follow hare peaks; not consistent — the roughly constant amplitude. “The neutral stability of the model is generally concerning and weird and horrible.”</li>
-<li>Data: base R’s <code>datasets::lynx</code> (annual Canadian lynx trappings, 1821–1934); paired hare series in the classic Hudson’s Bay compilations [CITE: e.g., MacLulich (1937); Elton &amp; Nicholson (1942) — check].</li>
+<li>Peaks in lynx usually follow peaks in hares, and the amplitude stays roughly the same over time.</li>
+<li>Compared with Lotka–Volterra: <em>consistent</em>, because lynx peaks follow hare peaks; <em>not consistent</em>, because the amplitude is roughly constant, while LV orbits depend on the initial conditions (neutral stability). “The neutral stability of the model is generally concerning and weird and horrible.”</li>
 </ul>
 </div>
 </div>
+<p>If we compare these data with the Lotka–Volterra model, there is good news and bad news. The good news is that the model produces cycles in which the predator peaks lag behind the prey peaks, exactly as in the data. The bad news is that the cycles of the model are only neutrally stable: their amplitude depends entirely on the initial conditions, and any perturbation (a harsh winter, a fire, an epidemic in the hares) moves the system to a different orbit, which it will then follow forever. The persistent, regular oscillations in the lynx data seem to call for a model in which the cycle is an <em>attractor</em>: a cycle that the system approaches regardless of where it starts. To obtain it, we need to make the model more realistic.</p>
 </section>
 <section id="sec-rm" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="sec-rm"><span class="header-section-number">5.5</span> Adding realism: the Rosenzweig–MacArthur model</h2>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — Two realistic complications
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slide 20.</p>
-<p>How can we produce a model with stable cycles? By adding two realistic complications:</p>
+<p>How can we produce a model with stable cycles? By fixing two unrealistic features of the Lotka–Volterra model:</p>
 <ol type="1">
-<li>Density-dependent prey growth, <span class="math inline">\(rN(1 - N/K)\)</span>.</li>
-<li>A “functional response” for the predator, allowing for the time it takes a predator to find its prey and to “handle” it (kill and eat it).</li>
+<li>In the absence of predators, the prey grow exponentially without limit. More realistically, prey growth is density dependent, as in the logistic model of <a href="02-density_dependence.html#sec-logistic" class="quarto-xref"><span>Section 3.2</span></a>: <span class="math inline">\(rx(1 - x/K)\)</span>.</li>
+<li>The number of prey eaten by each predator is proportional to prey density, so that a predator can eat an arbitrarily large number of prey per unit time, if prey are abundant enough. More realistically, predators need time to find, kill and eat their prey, so the feeding rate saturates. This relationship between prey density and the feeding rate of a predator is called a <strong>functional response</strong>.</li>
 </ol>
-</div>
-</div>
 <section id="sec-functional-response" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="sec-functional-response"><span class="header-section-number">5.5.1</span> Functional responses</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — Type I and Type II functional responses
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 21–22.</p>
-<ul>
-<li><em>Type I</em> (slide 21): if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases we therefore assume transmission rises linearly with the fraction or density of uninfected hosts; the Lotka–Volterra term <span class="math inline">\(\alpha VP\)</span> makes the same assumption. This is a “Type I functional response”.</li>
-<li><em>Type II</em> (slide 22): from the video of a lynx chasing a hare, lynxes clearly cannot search out, catch and eat hares instantaneously. A more realistic predator model accounts for search time <span class="math inline">\(t_s\)</span> and handling time <span class="math inline">\(t_h\)</span>, which gives a “Type II functional response”.</li>
-</ul>
-</div>
-</div>
+<p>The <strong>functional response</strong> is the number of prey eaten per predator per unit time, as a function of the density of prey, <span class="math inline">\(x\)</span>.</p>
+<p>The simplest possibility is the one that we have been using in the Lotka–Volterra model, and in the SIR model: the feeding rate is proportional to the density of prey, <span class="math inline">\(aV\)</span>, where <span class="math inline">\(a\)</span> is the attack rate. Consider an extreme example: if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases, it makes sense to assume that the transmission rate rises linearly with the density of uninfected hosts. This is called a <strong>Type I functional response</strong>.</p>
+<p>For predators, however, this is not realistic. Watch a video of a lynx chasing a hare: lynxes clearly cannot search for, catch and eat hares instantaneously. A more realistic model of a predator must account for the time needed to search for prey, <span class="math inline">\(t_s\)</span>, and the time needed to handle each prey once found (kill, eat, and digest it), <span class="math inline">\(t_h\)</span>. This leads to the <strong>Type II functional response</strong>, which we derive next.</p>
 </section>
 <section id="sec-type2" class="level3" data-number="5.5.2">
 <h3 data-number="5.5.2" class="anchored" data-anchor-id="sec-type2"><span class="header-section-number">5.5.2</span> Deriving the Type II functional response</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — Deriving the Type II functional response (chalkboard)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 23–24 (chalkboard).</p>
-<p>Feeding time <span class="math inline">\(t\)</span> = search time <span class="math inline">\(t_s\)</span> + handling time <span class="math inline">\(t_h\)</span>. Let <span class="math inline">\(n\)</span> be the number of prey captured in time <span class="math inline">\(t\)</span> and <span class="math inline">\(h\)</span> the handling time per prey, so <span class="math inline">\(t_h = hn\)</span>. The number captured is victim density <span class="math inline">\(\times\)</span> capture efficiency <span class="math inline">\(\times\)</span> search time:</p>
+<p>Consider a predator that feeds for a time <span class="math inline">\(t\)</span>. This total time is divided in time spent searching and time spent handling prey:</p>
 <p><span class="math display">\[
-n = V a t_s \;\Longrightarrow\; t_s = \frac{n}{aV}.
+t = t_s + t_h.
 \]</span></p>
-<p>Then</p>
+<p>Let <span class="math inline">\(n\)</span> be the number of prey captured in time <span class="math inline">\(t\)</span>, and let <span class="math inline">\(h\)</span> be the handling time per prey, so that <span class="math inline">\(t_h = hn\)</span>. During the search time, the number of prey captured is proportional to prey density <span class="math inline">\(x\)</span>, to the capture efficiency (or attack rate) <span class="math inline">\(a\)</span>, and to the time spent searching, <span class="math inline">\(t_s\)</span>:</p>
 <p><span class="math display">\[
-t = \frac{n}{aV} + hn = \frac{n + aVhn}{aV} = n\left(\frac{1 + aVh}{aV}\right),
+n = x a t_s \quad\Longrightarrow\quad t_s = \frac{n}{aV}.
 \]</span></p>
-<p>so the number of prey eaten per unit time is</p>
+<p>Substituting into the expression for the total time:</p>
 <p><span class="math display">\[
+t = \frac{n}{aV} + hn = \frac{n + aVhn}{aV} = n\left(\frac{1 + ahV}{aV}\right).
+\]</span></p>
+<p>Solving for the number of prey eaten per unit time, <span class="math inline">\(n/t\)</span>, we obtain the <strong>Type II functional response</strong>:</p>
+<p><span id="eq-type2"><span class="math display">\[
 \frac{n}{t} = \frac{aV}{1 + ahV}.
-\]</span></p>
-<ul>
-<li>The board notes this is just the Michaelis–Menten curve of enzyme kinetics.</li>
-<li>As <span class="math inline">\(V \to \infty\)</span>, <span class="math inline">\(n/t \to 1/h\)</span>: the maximum feeding rate.</li>
-<li>The half-saturation constant (the prey density giving half the maximum rate) is <span class="math inline">\(1/(ah)\)</span>.</li>
-<li>(Holling’s “disc equation”, Holling 1959 — not named on the slides.)</li>
-</ul>
+\tag{5.4}\]</span></span></p>
+<p>This function has two important properties (<a href="#fig-functional-responses" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>). For small prey density (<span class="math inline">\(x \to 0\)</span>) the denominator is close to one, and <span class="math inline">\(n/t \approx aV\)</span>: when prey are scarce the predator spends all its time searching, and the Type II response is indistinguishable from the Type I response. For large prey density (<span class="math inline">\(x \to \infty\)</span>), <span class="math inline">\(n/t \to 1/h\)</span>: the predator spends all its time handling prey, and the feeding rate saturates at a maximum equal to the inverse of the handling time. The prey density at which the predator eats at half the maximum rate (the <strong>half-saturation constant</strong>) is <span class="math inline">\(1/(ah)\)</span>.</p>
+<p>You may recognize the shape of this curve: <a href="#eq-type2" class="quarto-xref">Equation&nbsp;<span>5.4</span></a> has the same form as the Michaelis–Menten equation of enzyme kinetics, in which a substrate (the prey) is “handled” by an enzyme (the predator) and converted into a product. The mathematics of a saturating process is the same, whether the actors are lynxes, or molecules. In ecology, this derivation is known as Holling’s “disc equation” [CITE: Holling 1959].</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-functional-responses" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-functional-responses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-functional-responses-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-functional-responses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Type I (orange) and Type II (blue) functional responses with <span class="math inline">\(a = 2\)</span> and <span class="math inline">\(h = 0.5\)</span>. The Type II response saturates at the maximum feeding rate <span class="math inline">\(1/h\)</span> (dashed line), and reaches half of the maximum at prey density <span class="math inline">\(1/(ah)\)</span> (dotted lines).
+</figcaption>
+</figure>
+</div>
 </div>
 </div>
 </section>
 <section id="sec-rm-model" class="level3" data-number="5.5.3">
 <h3 data-number="5.5.3" class="anchored" data-anchor-id="sec-rm-model"><span class="header-section-number">5.5.3</span> The model</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<p>We can now put together the two modifications. Prey grow logistically, and are removed by predators with a Type II functional response, so that a prey density <span class="math inline">\(x\)</span> and predator density <span class="math inline">\(y\)</span> result in <span class="math inline">\(axy/(1 + ahx)\)</span> prey eaten per unit time. The predators convert the prey they eat into new predators with efficiency <span class="math inline">\(e\)</span>, and die at a constant per-capita rate <span class="math inline">\(m\)</span>. This is the <strong>Rosenzweig–MacArthur model</strong> [CITE: Rosenzweig &amp; MacArthur 1963]:</p>
+<p><span id="eq-rm"><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= \underbrace{rx\left(1 - \frac{x}{K}\right)}_{\text{density-dependent growth}} - \underbrace{\frac{axy}{1 + ahx}}_{\text{predation: Type II}}\\[4pt]
+\frac{dy}{dt} &amp;= \underbrace{e}_{\text{conversion efficiency}}\;\frac{axy}{1 + ahx} - \underbrace{my}_{\text{predator death}}
+\end{aligned}
+\tag{5.5}\]</span></span></p>
+<p>All parameters are positive: <span class="math inline">\(r\)</span> and <span class="math inline">\(K\)</span> are the intrinsic growth rate and carrying capacity of the prey; <span class="math inline">\(a\)</span> is the attack rate and <span class="math inline">\(h\)</span> the handling time; <span class="math inline">\(e\)</span> is the conversion efficiency, and <span class="math inline">\(m\)</span> the death rate of the predator.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — The Rosenzweig–MacArthur model
+<span class="screen-reader-only">Note</span>Lotka–Volterra as a special case
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slide 27.</p>
+<p>If the carrying capacity is infinite (<span class="math inline">\(K \to \infty\)</span>) and the handling time is zero (<span class="math inline">\(h \to 0\)</span>), <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>5.5</span></a> becomes</p>
 <p><span class="math display">\[
-\begin{aligned}
-\frac{dN}{dt} &amp;= \underbrace{rN\left(1 - \frac{N}{K}\right)}_{\text{density-dependent growth}} - \underbrace{\frac{aNP}{1 + ahN}}_{\text{predation: Type II}}\\[4pt]
-\frac{dP}{dt} &amp;= \underbrace{e}_{\text{conversion efficiency}}\;\frac{aNP}{1 + ahN} - \underbrace{mP}_{\text{predator death}}
-\end{aligned}
+\frac{dx}{dt} = rx - axy, \qquad \frac{dy}{dt} = eaxy - my,
 \]</span></p>
-<p><strong>Sync notes:</strong> slide 27 writes the prey as <span class="math inline">\(N\)</span> in the growth term and <span class="math inline">\(V\)</span> in the predation terms (they are the same variable; the chalkboard uses <span class="math inline">\(N\)</span> throughout), and labels <span class="math inline">\(-mP\)</span> “Prey death” — it is predator death.</p>
+<p>which is the Lotka–Volterra model (<a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>) with <span class="math inline">\(\rho = r\)</span>, <span class="math inline">\(\alpha = a\)</span>, <span class="math inline">\(\beta = ea\)</span>, and <span class="math inline">\(\delta = m\)</span>. The Rosenzweig–MacArthur model therefore contains the Lotka–Volterra model as a limit: each of the two realistic complications takes us farther away from it.</p>
 </div>
 </div>
 </section>
 <section id="sec-rm-isoclines" class="level3" data-number="5.5.4">
 <h3 data-number="5.5.4" class="anchored" data-anchor-id="sec-rm-isoclines"><span class="header-section-number">5.5.4</span> Isoclines</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
+<p>As for the Lotka–Volterra model, we begin by drawing the isoclines in the phase plane, with prey density <span class="math inline">\(x\)</span> on the horizontal axis and predator density <span class="math inline">\(y\)</span> on the vertical axis.</p>
+<p><strong>The prey isocline.</strong> Setting <span class="math inline">\(dx/dt = 0\)</span> in <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, and factoring out <span class="math inline">\(x\)</span>, we find that either <span class="math inline">\(x = 0\)</span> (the vertical axis), or</p>
+<p><span class="math display">\[
+r\left(1 - \frac{x}{K}\right) - \frac{ay}{1 + ahx} = 0
+\quad\Longrightarrow\quad
+\frac{ay}{1 + ahx} = r\left(1 - \frac{x}{K}\right).
+\]</span></p>
+<p>Solving for <span class="math inline">\(y\)</span>:</p>
+<p><span id="eq-rm-prey-isocline"><span class="math display">\[
+y = \frac{r(K - x)(1 + ahx)}{aK} = \frac{r}{aK}\Big[K + (ahK - 1)x - ahx^2\Big].
+\tag{5.6}\]</span></span></p>
+<p>This is a downward-facing parabola in <span class="math inline">\(x\)</span>: at <span class="math inline">\(x = 0\)</span> it equals <span class="math inline">\(y = r/a\)</span>, it is zero for <span class="math inline">\(x = K\)</span>, and in between it has a hump, located at <span class="math inline">\(x = \frac{1}{2}\left(K - \frac{1}{ah}\right)\)</span> (if this number is negative, the hump is to the left of the vertical axis and the isocline is decreasing for all positive <span class="math inline">\(x\)</span>). Below the isocline there are few predators, predation is weaker than prey growth, and the prey increase; above it the prey decline. Note that, as in the logistic model, prey are limited by their own density when predators are absent (<span class="math inline">\(y = 0\)</span>): the prey isocline crosses the horizontal axis at <span class="math inline">\(x = K\)</span>.</p>
+<p><strong>The predator isocline.</strong> Setting <span class="math inline">\(dy/dt = 0\)</span>, either <span class="math inline">\(y = 0\)</span> (the horizontal axis), or</p>
+<p><span class="math display">\[
+\frac{eax}{1 + ahx} - m = 0
+\quad\Longrightarrow\quad
+eax = m(1 + ahx)
+\quad\Longrightarrow\quad
+x(ea - mah) = m,
+\]</span></p>
+<p>so that</p>
+<p><span id="eq-rm-pred-isocline"><span class="math display">\[
+x^\star = \frac{m}{a(e - hm)}.
+\tag{5.7}\]</span></span></p>
+<p>This is a vertical line, as in the Lotka–Volterra model. It is positive only if <span class="math inline">\(e &gt; hm\)</span>: the conversion efficiency cannot be too low relative to the handling time and death rate, otherwise even a prey density of infinity would not allow the predator to persist (the maximum rate at which a predator can produce offspring is <span class="math inline">\(e/h\)</span>, and this has to exceed the death rate <span class="math inline">\(m\)</span>). Importantly, the predator isocline does not depend on the carrying capacity <span class="math inline">\(K\)</span>.</p>
+<p><strong>Equilibria.</strong> The model has three equilibria: the origin (extinction of both populations); the prey-only equilibrium <span class="math inline">\((x, y) = (K, 0)\)</span>, at which the prey are at carrying capacity and predators are absent; and, whenever <a href="#eq-rm-pred-isocline" class="quarto-xref">Equation&nbsp;<span>5.7</span></a> is positive and less than <span class="math inline">\(K\)</span>, a coexistence equilibrium <span class="math inline">\((x^\star, y^\star)\)</span> at the intersection of the two isoclines, with prey density <span class="math inline">\(x^\star\)</span> given by <a href="#eq-rm-pred-isocline" class="quarto-xref">Equation&nbsp;<span>5.7</span></a> and predator density <span class="math inline">\(y^\star\)</span> obtained by substituting <span class="math inline">\(x^\star\)</span> in <a href="#eq-rm-prey-isocline" class="quarto-xref">Equation&nbsp;<span>5.6</span></a>.</p>
+<p>For the figures below, we use the parameter values <span class="math inline">\(r = 1\)</span>, <span class="math inline">\(a = 5\)</span>, <span class="math inline">\(h = 0.2\)</span>, <span class="math inline">\(e = 0.5\)</span>, <span class="math inline">\(m = 0.25\)</span>, so that <span class="math inline">\(x^\star = 0.25/(5 \times 0.45) \approx 0.11\)</span>. We consider two values of the carrying capacity, <span class="math inline">\(K = 1\)</span> and <span class="math inline">\(K = 2\)</span>. Because the predator isocline does not depend on <span class="math inline">\(K\)</span>, the equilibrium prey density is the same in both cases, but the prey isocline changes: for <span class="math inline">\(K = 1\)</span> it is a decreasing curve, while for <span class="math inline">\(K = 2\)</span> it has a hump that peaks at <span class="math inline">\(x = 0.5\)</span>, to the right of the predator isocline (<a href="#fig-rm-isoclines" class="quarto-xref">Figure&nbsp;<span>5.6</span></a>). The arrows show the direction of the flow: as in the Lotka–Volterra model, they rotate counter-clockwise around the equilibrium.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rm-isoclines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rm-isoclines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-rm-isoclines-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rm-isoclines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: Phase plane of the Rosenzweig–MacArthur model (<span class="math inline">\(r = 1\)</span>, <span class="math inline">\(a = 5\)</span>, <span class="math inline">\(h = 0.2\)</span>, <span class="math inline">\(e = 0.5\)</span>, <span class="math inline">\(m = 0.25\)</span>) for two values of the carrying capacity <span class="math inline">\(K\)</span>. The prey isocline (red) is a hump-shaped curve that depends on <span class="math inline">\(K\)</span>; the predator isocline (blue) is a vertical line that does not. Their intersection is the coexistence equilibrium (black dot). Arrows show the direction in which the system moves.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Rosenzweig–MacArthur isoclines (chalkboard)
+<span class="screen-reader-only">Tip</span>When is the coexistence equilibrium stable?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 25–26 (chalkboard).</p>
-<p><em>Prey isocline (chalkboard 25).</em> <span class="math inline">\(\frac{dN}{dt} = 0\)</span> gives <span class="math inline">\(N = 0\)</span> or</p>
+<p>Both panels of <a href="#fig-rm-isoclines" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> look similar, but the dynamics are different. To find out why, we linearize the model around the coexistence equilibrium, as we did for the logistic equation in Topic 2, but now for two variables. Write <span class="math inline">\(dx/dt = x f(x, y)\)</span> and <span class="math inline">\(dy/dt = y g(x)\)</span>, with</p>
 <p><span class="math display">\[
-r\left(1 - \frac{N}{K}\right) - \frac{aP}{1 + ahN} = 0
-\;\Longrightarrow\; \frac{aKP}{1 + ahN} = r(K - N)
-\;\Longrightarrow\; P = \frac{r(K - N)(1 + ahN)}{aK} = \frac{r}{aK}\Big[K + (aKh - 1)N - ahN^2\Big],
+f(x, y) = r\left(1 - \frac{x}{K}\right) - \frac{ay}{1 + ahx}, \qquad g(x) = \frac{eax}{1 + ahx} - m.
 \]</span></p>
-<p>a hump-shaped parabola in the phase plane (<span class="math inline">\(P = r/a\)</span> at <span class="math inline">\(N = 0\)</span>, <span class="math inline">\(P = 0\)</span> at <span class="math inline">\(N = K\)</span>).</p>
-<p><em>Predator isocline (chalkboard 26).</em> <span class="math inline">\(\frac{dP}{dt} = 0\)</span> gives <span class="math inline">\(P = 0\)</span> or</p>
+<p>At the coexistence equilibrium <span class="math inline">\(f = g = 0\)</span>. For small deviations <span class="math inline">\((u, w)\)</span> from the equilibrium, the dynamics are approximated by the linear system</p>
 <p><span class="math display">\[
-\frac{eaN}{1 + ahN} - m = 0 \;\Longrightarrow\; eaN = m(1 + ahN) \;\Longrightarrow\; eaN - mahN = m \;\Longrightarrow\; N = \frac{m}{a(e - hm)},
+\frac{d}{dt}\begin{pmatrix}u\\w\end{pmatrix} = \begin{pmatrix} J_{11} &amp; J_{12}\\ J_{21} &amp; 0\end{pmatrix}\begin{pmatrix}u\\w\end{pmatrix}, \qquad
+J_{11} = x^\star \frac{\partial f}{\partial x}, \quad J_{12} = -\frac{ax^\star}{1 + ahx^\star}, \quad J_{21} = y^\star g'(x^\star),
 \]</span></p>
-<p>a vertical line. <span class="math inline">\(N &gt; 0\)</span> requires <span class="math inline">\(e &gt; hm\)</span>: the board’s note is that conversion efficiency cannot be too low relative to handling time and death rate, or the predator cannot persist.</p>
-<p><strong>Optional flair (not on slides):</strong> stability depends on where the vertical predator isocline meets the hump. The hump peaks at <span class="math inline">\(N = \frac{1}{2}\left(K - \frac{1}{ah}\right)\)</span>. If the predator isocline lies to the right of the peak, the equilibrium is stable (damped oscillations); to the left, it is unstable and surrounded by a stable limit cycle. The predator isocline doesn’t depend on <span class="math inline">\(K\)</span>, so enriching the prey (raising <span class="math inline">\(K\)</span>) shifts the hump’s peak right and can destabilize the system — Rosenzweig’s (1971) “paradox of enrichment”. This explains the <span class="math inline">\(K = 1\)</span> vs.&nbsp;<span class="math inline">\(K = 2\)</span> contrast on slides 29–30.</p>
+<p>(the matrix is called the <em>Jacobian</em>), where we used the fact that <span class="math inline">\(f = g = 0\)</span> at the equilibrium. The signs of the off-diagonal entries are always the same: <span class="math inline">\(J_{12} &lt; 0\)</span> (predators decrease the prey) and <span class="math inline">\(J_{21} &gt; 0\)</span> (prey increase the predators). As in the Lotka–Volterra model, this is what makes the system rotate around the equilibrium. For a <span class="math inline">\(2\times 2\)</span> matrix with a positive determinant (here, <span class="math inline">\(-J_{12}J_{21} &gt; 0\)</span>), the equilibrium is stable if the <em>trace</em> (the sum of the diagonal entries, here <span class="math inline">\(J_{11}\)</span>) is negative, and unstable if it is positive.</p>
+<p>We compute <span class="math inline">\(J_{11}\)</span> using <span class="math inline">\(\frac{\partial f}{\partial x} = -\frac{r}{K} + \frac{a^2 h y}{(1 + ahx)^2}\)</span>, and, at the equilibrium, <span class="math inline">\(\frac{ay^\star}{1 + ahx^\star} = r\left(1 - \frac{x^\star}{K}\right)\)</span> (from the prey isocline). After a few lines of algebra:</p>
+<p><span class="math display">\[
+J_{11} = \frac{r x^\star\left(ahK - 1 - 2ahx^\star\right)}{K(1 + ahx^\star)} = \frac{ax^\star}{1 + ahx^\star}\times\left.\frac{dy}{dx}\right|_{\text{prey isocline at } x^\star}.
+\]</span></p>
+<p>The trace is proportional to the <strong>slope of the prey isocline</strong> at the equilibrium (differentiate <a href="#eq-rm-prey-isocline" class="quarto-xref">Equation&nbsp;<span>5.6</span></a> to check). Therefore:</p>
+<ul>
+<li>if the predator isocline intersects the prey isocline to the <em>right</em> of the hump, where the prey isocline is decreasing, the equilibrium is stable: perturbations decay, with damped oscillations;</li>
+<li>if it intersects the prey isocline to the <em>left</em> of the hump, where the prey isocline is increasing, the equilibrium is unstable: perturbations grow, spiraling away from the equilibrium.</li>
+</ul>
+<p>With our parameters, the hump is at <span class="math inline">\(x = \frac12\left(K - 1\right)\)</span> and <span class="math inline">\(x^\star \approx 0.11\)</span>. For <span class="math inline">\(K = 1\)</span> the hump is at <span class="math inline">\(x = 0\)</span>, the equilibrium is to its right, and it is stable. For <span class="math inline">\(K = 2\)</span> the hump is at <span class="math inline">\(x = 0.5\)</span>, the equilibrium is to its left, and it is unstable. The switch occurs at <span class="math inline">\(K = 2x^\star + \frac{1}{ah} \approx 1.22\)</span>.</p>
 </div>
 </div>
+<p>The callout above shows that increasing the carrying capacity of the prey can destabilize the equilibrium, because the predator isocline does not move while the hump of the prey isocline shifts to the right. This counter-intuitive result is known as the “paradox of enrichment” [CITE: Rosenzweig 1971]: <em>enriching</em> the environment of the prey (for example, by adding nutrients) can cause large oscillations in the density of both populations, and make extinctions more likely.</p>
 </section>
 <section id="sec-rm-output" class="level3" data-number="5.5.5">
 <h3 data-number="5.5.5" class="anchored" data-anchor-id="sec-rm-output"><span class="header-section-number">5.5.5</span> Vocabulary and model output</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p>To describe what the model does, we need some vocabulary. A <strong>trajectory</strong> is the output of the model for a given set of parameters and initial values. An <strong>attractor</strong> is the set of points that a trajectory approaches in the long term. Attractors include stable equilibrium points and stable cycles, which are called <strong>limit cycles</strong>. A cycle can also be unstable, meaning that nearby trajectories move away from it; unstable cycles are hard to show on a graph, because trajectories do not stay on them.</p>
+<p><a href="#fig-rm-output" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> shows the trajectories obtained by integrating <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>5.5</span></a> numerically for <span class="math inline">\(K = 1\)</span> and <span class="math inline">\(K = 2\)</span>, starting with <span class="math inline">\(x(0) = 0.3\)</span> and <span class="math inline">\(y(0) = 0.1\)</span>. With <span class="math inline">\(K = 1\)</span>, the equilibrium is stable and both populations show damped oscillations, converging to the equilibrium; in the phase plane, the trajectory spirals inward. With <span class="math inline">\(K = 2\)</span>, the equilibrium is unstable, and yet the trajectory does not diverge: oscillations grow until the system settles on a closed orbit, in which the prey density drops to very low values, and then recovers. The prey density at which the predator isocline sits (<span class="math inline">\(x^\star \approx 0.11\)</span>) is the same in both cases, because the predator isocline does not depend on <span class="math inline">\(K\)</span>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rm-output" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rm-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-rm-output-1.png" class="img-fluid figure-img" width="672">
 </div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — Trajectories, attractors, and what the model produces
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rm-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.7: Dynamics of the Rosenzweig–MacArthur model (<span class="math inline">\(r = 1\)</span>, <span class="math inline">\(a = 5\)</span>, <span class="math inline">\(h = 0.2\)</span>, <span class="math inline">\(e = 0.5\)</span>, <span class="math inline">\(m = 0.25\)</span>) starting from <span class="math inline">\(x(0) = 0.3\)</span> and <span class="math inline">\(y(0) = 0.1\)</span>. Top: for <span class="math inline">\(K = 1\)</span> the oscillations are damped and the system converges to a stable equilibrium. Bottom: for <span class="math inline">\(K = 2\)</span> the oscillations are sustained, and the system approaches a stable limit cycle. Left: time series of prey (red) and predator (blue). Right: trajectory in the phase plane, with the prey isocline (red dashed) and the predator isocline (blue dashed).
+</figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 28–30.</p>
-<ul>
-<li>Vocabulary (slide 28): a <em>trajectory</em> is the output of the model for a given set of parameters and initial values; an <em>attractor</em> is the set of points a trajectory approaches in the long term, including both stable equilibrium points and stable cycles. Cycles can also be unstable, meaning the amplitude increases without bound; these are hard to show on a graph “because usually the code gives an error message”.</li>
-<li>Model output (slide 29): with carrying capacity <span class="math inline">\(K = 1\)</span>, damped oscillations to a stable point equilibrium; with <span class="math inline">\(K = 2\)</span>, sustained oscillations — an unstable equilibrium, but a stable cycle.</li>
-<li>Slide 30: eliminating the transients shows that all trajectories eventually reach the attractor (the same is true for the stable point, but those graphs are “really boring to look at”).</li>
-<li>In the slide figures the prey equilibrium sits at about 0.11 in both cases, consistent with the predator isocline not depending on <span class="math inline">\(K\)</span>.</li>
-</ul>
-<p><strong>Interactive idea:</strong> a slider for <span class="math inline">\(K\)</span> with linked phase plane and time series, showing the switch from damped oscillations to a limit cycle.</p>
+</div>
+<p>The key difference with the Lotka–Volterra model is that the cycle at <span class="math inline">\(K = 2\)</span> is an attractor. To demonstrate this, we start the system from three very different initial conditions, discard the first 600 time units (the <em>transient</em>), and plot what remains (<a href="#fig-rm-attractor" class="quarto-xref">Figure&nbsp;<span>5.8</span></a>): all trajectories end up on exactly the same cycle. Its amplitude is a property of the model and its parameters, not of the initial conditions, and perturbations of the system (e.g., a bad winter) are followed by a return to the same cycle. This is what we were looking for to describe the lynx–hare data.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rm-attractor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rm-attractor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-predator_prey_files/figure-html/fig-rm-attractor-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rm-attractor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.8: The limit cycle of the Rosenzweig–MacArthur model for <span class="math inline">\(K = 2\)</span>. Three trajectories starting from different initial conditions (colors and line types) are shown after discarding the transient (<span class="math inline">\(t \leq 600\)</span>): they are indistinguishable, because they all lie on the same attractor.
+</figcaption>
+</figure>
+</div>
 </div>
 </div>
 </section>
@@ -586,64 +629,38 @@ PLACEHOLDER — Trajectories, attractors, and what the model produces
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Rosenzweig–MacArthur vs.&nbsp;the lynx–hare data
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Rosenzweig–MacArthur vs.&nbsp;the lynx–hare data
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Slides:</strong> Topic 4, slide 31.</p>
-<p>A figure comparing model output with the lynx–hare series. A stable limit cycle gives roughly constant amplitude regardless of starting conditions — exactly the feature Lotka–Volterra could not produce.</p>
+<p>A figure comparing model output with the lynx–hare series. A stable limit cycle gives roughly constant amplitude regardless of starting conditions: exactly the feature Lotka–Volterra could not produce. Needs the hare series (see <a href="#sec-lynx-hare" class="quarto-xref"><span>Section 5.4</span></a>); once it is in <code>data/</code>, add <code>plot_rm_vs_data()</code> to <code>R/figures.R</code> (model prey and predator rescaled to the pelt counts, and the period matched to the data).</p>
 </div>
 </div>
 </section>
 </section>
 <section id="sec-experiments" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="sec-experiments"><span class="header-section-number">5.6</span> Experimental tests</h2>
+<p>A model that can reproduce cycles is not necessarily the explanation for the cycles that we observe in nature. To test whether predation (or other forms of trophic interaction) are responsible for population cycles, we need experiments.</p>
 <section id="sec-kluane" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="sec-kluane"><span class="header-section-number">5.6.1</span> Snowshoe hares: food, predators, or both?</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — The snowshoe hare experiment
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 32–37.</p>
-<ul>
-<li>Question (slide 32): is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? Treatments: (1) added Purina bunny chow; (2) lynxes and grizzly bears kept out with electric fences; (3) bunny chow plus fences; plus controls with neither. All plots 1 km², each at least 1 km from any other. Habitat: black spruce (<em>Picea mariana</em>) forest (slide 33).</li>
-<li>Results 1 (slide 34): hare populations crashed by 1992 in the controls and the predator-exclusion treatment (though mostly higher with predator exclusion); by 1993 in the food-addition treatment; and were still relatively high in 1993 in the combined treatment.</li>
-<li>Results 2 (slide 35): measured as the ratio of hare density in treatment plots to controls, predator exclusion increased densities about 2-fold, food addition about 3-fold, and the combination about 11-fold. [CITE: the figure caption matches Krebs et al.&nbsp;(1995), <em>Science</em>, “Impact of food and predation on the snowshoe hare cycle” — check.]</li>
-<li>Conclusions (slide 36): both predators and food limitation affect the hare cycle. Hares declined even in treatment plots, either because of hawk and owl predation or because hares dispersed out of the plots.</li>
-<li>There were multiple predator species in the experiment (slide 37: grizzly bear, Canada lynx).</li>
-</ul>
-</div>
-</div>
+<p>Is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? In a large field experiment in the boreal forest of the Yukon, in black spruce (<em>Picea mariana</em>) forest, researchers manipulated both factors [CITE: Krebs et al.&nbsp;1995, <em>Science</em>, “Impact of food and predation on the snowshoe hare cycle” — check]. The treatments were:</p>
+<ol type="1">
+<li><strong>Food addition:</strong> hares were provided with Purina “bunny chow”, a commercial rabbit feed;</li>
+<li><strong>Predator exclusion:</strong> lynxes and grizzly bears were kept out of the plots with electric fences;</li>
+<li><strong>Food addition and predator exclusion</strong>, together;</li>
+<li><strong>Controls</strong>, with neither.</li>
+</ol>
+<p>All the plots had an area of 1 km<sup>2</sup> and were at least 1 km away from any other plot.</p>
+<p>Over the first years of the experiment, hare populations crashed in the controls and in the predator-exclusion plots by 1992 (although densities were mostly higher with predator exclusion). With food addition alone, the crash occurred by 1993, a year later. In the plots with both food addition and predator exclusion, the hare population was still relatively high in 1993.</p>
+<p>To compare the treatments, we can measure the ratio of hare density in the treatment plots to hare density in the controls. Predator exclusion increased the density of hares about two-fold; food addition about three-fold; and the combination of both about eleven-fold [CITE: Krebs et al.&nbsp;1995].</p>
+<p>The conclusion is that both predators and food limitation affect the hare cycle, and their effects are more than additive. Note that hares declined even in the treatment plots: this could be due to predation by hawks and owls (which the fences did not exclude), or to hares dispersing out of the plots. This is a general feature of field experiments: the system is more complicated than any model we can write. In particular, there are multiple predator species: grizzly bears and lynx were excluded, but others were not.</p>
 </section>
 <section id="sec-grouse" class="level3" data-number="5.6.2">
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="sec-grouse"><span class="header-section-number">5.6.2</span> Red grouse and parasitic worms</h3>
-<div class="placeholder callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-PLACEHOLDER — Red grouse and <em>Trichostrongylus tenuis</em>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Slides:</strong> Topic 4, slides 38–43.</p>
-<ul>
-<li>Red grouse (slide writes <em>Lagopus scotica</em>; often <em>Lagopus lagopus scotica</em>) and the parasitic helminth <em>Trichostrongylus tenuis</em> (slide 38).</li>
-<li>Literary asides (slide 39): grouse shooting in <em>Pride and Prejudice</em>; the grouse “game books” in Tom Stoppard’s <em>Arcadia</em>.</li>
-<li>Study area in northern Britain (slide 40). Managers of big private estates recorded the number of grouse shot each year; the data show noisy but strong cycles (slide 41).</li>
-<li>Experiment (slide 42): two populations treated with anthelmintic (worm-killer) at each of two population peaks; two treated at only one peak; two untreated controls; 15–50% of grouse treated.</li>
-<li>Results (slide 43): treatments prevented population crashes; populations with one treatment avoided only one crash, those with two treatments avoided two. [CITE: likely Hudson, Dobson &amp; Newborn (1998), <em>Science</em>, “Prevention of population cycles by parasite removal” — check.]</li>
-<li>Interpretation: a host–parasite interaction can drive population cycles, just like predator–prey — closing the loop on the Topic 1 slide 13 claim.</li>
-</ul>
-</div>
-</div>
+<p>Predators are not the only enemies that can drive cycles in their hosts. The red grouse (<em>Lagopus lagopus scotica</em>), a game bird of the moors of northern Britain, is host to a parasitic nematode, the helminth <em>Trichostrongylus tenuis</em>. Grouse shooting has a long history in Britain (it appears in <em>Pride and Prejudice</em>, and the grouse “game books” feature in Tom Stoppard’s <em>Arcadia</em>), and managers of the large private estates have recorded the number of grouse shot each year, so that we have long time series. The data show noisy, but strong, cycles.</p>
+<p>To test whether the parasite causes the cycles, researchers treated grouse with an anthelmintic (a worm-killer) in six study populations [CITE: likely Hudson, Dobson &amp; Newborn 1998, <em>Science</em>, “Prevention of population cycles by parasite removal” — check]. Two populations were treated at each of two population peaks; two were treated at only one peak; and two were left untreated, as controls. In every case, between 15% and 50% of the grouse were treated. The result was clear: treatments prevented population crashes. Populations treated once avoided one crash, and those treated twice avoided two, while the controls crashed as usual.</p>
+<p>A host–parasite interaction can therefore drive population cycles, just like a predator–prey interaction. This should not be a surprise: parasites and pathogens are consumers, and the mathematical structure of host–pathogen models has much in common with predator–prey models, as we noted comparing <a href="#eq-lv" class="quarto-xref">Equation&nbsp;<span>5.1</span></a> with the SIR model.</p>
 </section>
 <section id="sec-insect-pathogen-cycles" class="level3" data-number="5.6.3">
 <h3 data-number="5.6.3" class="anchored" data-anchor-id="sec-insect-pathogen-cycles"><span class="header-section-number">5.6.3</span> Insects and pathogens</h3>
@@ -653,7 +670,7 @@ PLACEHOLDER — Red grouse and <em>Trichostrongylus tenuis</em>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Insects and pathogens (no slides in this deck)
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Insects and pathogens (no slides in this deck)
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -673,7 +690,7 @@ PLACEHOLDER — Insects and pathogens (no slides in this deck)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-PLACEHOLDER — Measles and the school year (no slides in this deck)
+<span class="screen-reader-only">Warning</span>PLACEHOLDER — Measles and the school year (no slides in this deck)
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -691,236 +708,243 @@ PLACEHOLDER — Measles and the school year (no slides in this deck)
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -928,185 +952,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./03-pathogens.html" class="pagination-link" aria-label="Pathogens">
