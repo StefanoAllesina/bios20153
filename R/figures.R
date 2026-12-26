@@ -721,3 +721,197 @@ plot_logistic_trajectories <- function(r = 0.5, K = 100, N0 = c(0.1, 150), t_max
                        labels = paste("N0 =", N0), name = NULL) +
     labs(x = "Time t", y = "Population density N(t)")
 }
+
+# ---- predator-prey ----
+
+.rk4_path <- function(f, y0, t_max, dt = 0.01, store = 1L) {
+  n <- as.integer(round(t_max / dt))
+  y <- matrix(0, n + 1L, length(y0))
+  y[1, ] <- y0
+  for (k in seq_len(n)) {
+    yk <- y[k, ]
+    k1 <- f(yk)
+    k2 <- f(yk + dt / 2 * k1)
+    k3 <- f(yk + dt / 2 * k2)
+    k4 <- f(yk + dt * k3)
+    y[k + 1L, ] <- pmax(yk + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4), 0)
+  }
+  idx <- seq(1L, n + 1L, by = store)
+  cbind(t = (idx - 1L) * dt, y[idx, , drop = FALSE])
+}
+
+.lv_pars <- list(rho = 1, alpha = 0.5, delta = 0.75, beta = 0.25)
+
+.lv_path <- function(x0, t_max, dt = 0.005, store = 4L, p = .lv_pars) {
+  f <- function(x) c(p$rho * x[1] - p$alpha * x[1] * x[2],
+                     -p$delta * x[2] + p$beta * x[1] * x[2])
+  out <- .rk4_path(f, x0, t_max, dt, store)
+  colnames(out) <- c("t", "x1", "x2")
+  as_tibble(out)
+}
+
+.lv_arrows <- function(p = .lv_pars, x1_max = 6, x2_max = 4, n = 12, len = 0.035) {
+  expand_grid(x1 = seq(x1_max / n, x1_max, length.out = n),
+              x2 = seq(x2_max / n, x2_max, length.out = n)) |>
+    mutate(dx1 = p$rho * x1 - p$alpha * x1 * x2,
+           dx2 = -p$delta * x2 + p$beta * x1 * x2,
+           nrm = sqrt((dx1 / x1_max)^2 + (dx2 / x2_max)^2),
+           x1end = x1 + len * x1_max * dx1 / x1_max / nrm,
+           x2end = x2 + len * x2_max * dx2 / x2_max / nrm)
+}
+
+plot_lv_timeseries <- function(x0 = c(1, 1), t_max = 40, p = .lv_pars) {
+  xs <- c(p$delta / p$beta, p$rho / p$alpha)
+  .lv_path(x0, t_max, p = p) |>
+    pivot_longer(c(x1, x2), names_to = "pop", values_to = "density") |>
+    mutate(pop = recode(pop, x1 = "Prey", x2 = "Predator")) |>
+    ggplot(aes(t, density, color = pop)) +
+    geom_hline(yintercept = xs[1], linetype = "dotted", color = "#e74c3c") +
+    geom_hline(yintercept = xs[2], linetype = "dotted", color = "#2980b9") +
+    geom_line(linewidth = 0.9) +
+    scale_color_manual(values = c(Prey = "#e74c3c", Predator = "#2980b9"), name = NULL) +
+    labs(x = "Time t", y = "Population density") +
+    theme(legend.position = "bottom")
+}
+
+plot_lv_isoclines <- function(p = .lv_pars, x1_max = 6, x2_max = 4) {
+  xs <- c(p$delta / p$beta, p$rho / p$alpha)
+  ggplot() +
+    geom_segment(data = .lv_arrows(p, x1_max, x2_max),
+                 aes(x1, x2, xend = x1end, yend = x2end), color = "#95a5a6",
+                 arrow = arrow(length = unit(0.07, "inches"))) +
+    geom_hline(yintercept = xs[2], color = "#e74c3c", linewidth = 1) +
+    geom_vline(xintercept = xs[1], color = "#2980b9", linewidth = 1) +
+    annotate("point", x = xs[1], y = xs[2], size = 3) +
+    annotate("text", x = x1_max, y = xs[2], hjust = 1, vjust = -0.6, color = "#e74c3c",
+             label = "prey isocline") +
+    annotate("text", x = xs[1], y = x2_max, hjust = -0.05, vjust = 1, color = "#2980b9",
+             label = "predator isocline") +
+    coord_cartesian(xlim = c(0, x1_max), ylim = c(0, x2_max)) +
+    labs(x = "Prey density x", y = "Predator density y")
+}
+
+plot_lv_phase <- function(x0 = list(c(3.5, 2.3), c(2, 1.5), c(1, 1), c(0.5, 0.6)),
+                          t_max = 40, p = .lv_pars) {
+  xs <- c(p$delta / p$beta, p$rho / p$alpha)
+  paths <- purrr::imap_dfr(x0, \(x, i) mutate(.lv_path(x, t_max, p = p), orbit = factor(i)))
+  ggplot(paths, aes(x1, x2, group = orbit, linetype = orbit)) +
+    geom_hline(yintercept = xs[2], color = "#e74c3c", linewidth = 0.4) +
+    geom_vline(xintercept = xs[1], color = "#2980b9", linewidth = 0.4) +
+    geom_path(linewidth = 0.8) +
+    annotate("point", x = xs[1], y = xs[2], size = 3) +
+    scale_linetype_manual(values = c("solid", "dashed", "dotdash", "twodash"), guide = "none") +
+    labs(x = "Prey density x", y = "Predator density y")
+}
+
+plot_lynx_cycle <- function() {
+  tibble(year = 1821:1934, lynx = as.numeric(datasets::lynx)) |>
+    ggplot(aes(year, lynx)) +
+    geom_line(color = "#2980b9", linewidth = 0.7) +
+    labs(x = "Year", y = "Lynx pelts recorded per year")
+}
+
+plot_functional_responses <- function(a = 2, h = 0.5, V_max = 5) {
+  tibble(V = seq(0, V_max, length.out = 300)) |>
+    mutate(`Type I` = a * V, `Type II` = a * V / (1 + a * h * V)) |>
+    pivot_longer(-V, names_to = "type", values_to = "rate") |>
+    ggplot(aes(V, rate, color = type)) +
+    geom_hline(yintercept = 1 / h, linetype = "dashed", color = "#7f8c8d") +
+    annotate("segment", x = 1 / (a * h), xend = 1 / (a * h), y = 0, yend = 1 / (2 * h),
+             linetype = "dotted", color = "#7f8c8d") +
+    annotate("segment", x = 0, xend = 1 / (a * h), y = 1 / (2 * h), yend = 1 / (2 * h),
+             linetype = "dotted", color = "#7f8c8d") +
+    geom_line(linewidth = 1) +
+    annotate("text", x = V_max, y = 1 / h, label = "1/h", vjust = -0.5, hjust = 1) +
+    annotate("text", x = 1 / (a * h), y = 0, label = "1/(ah)", vjust = -0.6, hjust = -0.1) +
+    scale_color_manual(values = c(`Type I` = "#e67e22", `Type II` = "#2980b9"), name = NULL) +
+    coord_cartesian(ylim = c(0, 2.6)) +
+    labs(x = "Prey density x", y = "Feeding rate") +
+    theme(legend.position = "bottom")
+}
+
+.rm_pars <- list(r = 1, a = 5, h = 0.2, e = 0.5, m = 0.25)
+
+.rm_prey_isocline <- function(N, K, p = .rm_pars) p$r * (K - N) * (1 + p$a * p$h * N) / (p$a * K)
+.rm_pred_isocline <- function(p = .rm_pars) p$m / (p$a * (p$e - p$h * p$m))
+
+.rm_path <- function(K, y0 = c(0.3, 0.1), t_max = 250, dt = 0.02, store = 5L, p = .rm_pars) {
+  f <- function(y) {
+    fr <- p$a * y[1] / (1 + p$a * p$h * y[1])
+    c(p$r * y[1] * (1 - y[1] / K) - fr * y[2], p$e * fr * y[2] - p$m * y[2])
+  }
+  out <- .rk4_path(f, y0, t_max, dt, store)
+  colnames(out) <- c("t", "N", "P")
+  as_tibble(out)
+}
+
+.rm_arrows <- function(K, p = .rm_pars, n = 11, P_max = 0.35, len = 0.04) {
+  expand_grid(N = seq(K / n, K, length.out = n), P = seq(P_max / n, P_max, length.out = n)) |>
+    mutate(fr = p$a * N / (1 + p$a * p$h * N),
+           dN = p$r * N * (1 - N / K) - fr * P,
+           dP = p$e * fr * P - p$m * P,
+           nrm = sqrt((dN / K)^2 + (dP / P_max)^2),
+           Nend = N + len * K * (dN / K) / nrm,
+           Pend = P + len * P_max * (dP / P_max) / nrm)
+}
+
+plot_rm_isoclines <- function(K_vals = c(1, 2), p = .rm_pars, P_max = 0.35) {
+  curve <- purrr::map_dfr(K_vals, \(K)
+    tibble(N = seq(0, K, length.out = 200), K = K) |>
+      mutate(P = .rm_prey_isocline(N, K, p)))
+  arrows <- purrr::map_dfr(K_vals, \(K) mutate(.rm_arrows(K, p, P_max = P_max), K = K))
+  Nstar <- .rm_pred_isocline(p)
+  eq <- tibble(K = K_vals, N = Nstar, P = .rm_prey_isocline(Nstar, K_vals, p))
+  lab <- \(k) paste0("K = ", k)
+  curve <- mutate(curve, panel = factor(lab(K), levels = lab(K_vals)))
+  arrows <- mutate(arrows, panel = factor(lab(K), levels = lab(K_vals)))
+  eq <- mutate(eq, panel = factor(lab(K), levels = lab(K_vals)))
+  ggplot() +
+    geom_segment(data = arrows, aes(N, P, xend = Nend, yend = Pend), color = "#bdc3c7",
+                 arrow = arrow(length = unit(0.06, "inches"))) +
+    geom_line(data = curve, aes(N, P), color = "#e74c3c", linewidth = 1) +
+    geom_vline(xintercept = Nstar, color = "#2980b9", linewidth = 1) +
+    geom_point(data = eq, aes(N, P), size = 3) +
+    facet_wrap(~panel, scales = "free_x") +
+    coord_cartesian(ylim = c(0, P_max)) +
+    labs(x = "Prey density x", y = "Predator density y")
+}
+
+plot_rm_output <- function(K_vals = c(1, 2), y0 = c(0.3, 0.1), t_max = 250, p = .rm_pars) {
+  lab <- \(k) paste0("K = ", k)
+  Nstar <- .rm_pred_isocline(p)
+  paths <- purrr::map_dfr(K_vals, \(K) mutate(.rm_path(K, y0, t_max, p = p), K = K))
+  ts <- paths |>
+    pivot_longer(c(N, P), names_to = "pop", values_to = "density") |>
+    mutate(pop = recode(pop, N = "Prey", P = "Predator"),
+           panel = factor(paste0(lab(K), ": time series"),
+                          levels = c(outer(c(": time series", ": phase plane"), lab(K_vals),
+                                           \(s, k) paste0(k, s)))))
+  curve <- purrr::map_dfr(K_vals, \(K)
+    tibble(N = seq(0, K, length.out = 200), K = K) |>
+      mutate(P = .rm_prey_isocline(N, K, p)))
+  pp_levels <- levels(ts$panel)
+  ph <- mutate(paths, panel = factor(paste0(lab(K), ": phase plane"), levels = pp_levels))
+  curve <- mutate(curve, panel = factor(paste0(lab(K), ": phase plane"), levels = pp_levels))
+  ggplot() +
+    geom_line(data = ts, aes(t, density, color = pop), linewidth = 0.6) +
+    geom_line(data = curve, aes(N, P), color = "#e74c3c", linewidth = 0.5, linetype = "dashed") +
+    geom_vline(data = tibble(panel = factor(paste0(lab(K_vals), ": phase plane"), levels = pp_levels)),
+               aes(xintercept = Nstar), color = "#2980b9", linewidth = 0.5, linetype = "dashed") +
+    geom_path(data = ph, aes(N, P), linewidth = 0.5) +
+    facet_wrap(~panel, scales = "free", ncol = 2) +
+    scale_color_manual(values = c(Prey = "#e74c3c", Predator = "#2980b9"), name = NULL) +
+    labs(x = NULL, y = NULL) +
+    theme(legend.position = "bottom")
+}
+
+plot_rm_attractor <- function(K = 2, y0 = list(c(0.3, 0.1), c(1.5, 0.5), c(0.05, 0.3)),
+                              t_max = 800, t_discard = 600, p = .rm_pars) {
+  purrr::imap_dfr(y0, \(y, i) mutate(.rm_path(K, y, t_max, p = p), start = factor(i))) |>
+    filter(t > t_discard) |>
+    ggplot(aes(N, P, color = start, linetype = start)) +
+    geom_path(linewidth = 0.7) +
+    scale_color_manual(values = c("#2980b9", "#e67e22", "#27ae60"), guide = "none") +
+    scale_linetype_manual(values = c("solid", "dashed", "dotdash"), guide = "none") +
+    labs(x = "Prey density x", y = "Predator density y")
+}
