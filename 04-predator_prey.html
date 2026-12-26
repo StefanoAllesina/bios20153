@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -249,10 +268,10 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Vito Volterra</strong> (1860–1940) was born in Ancona to a poor Jewish family in the Papal States, and lost his father at age two. Rescued from poverty by a wealthy cousin and by his physics professor, he entered the Scuola Normale Superiore in Pisa, became a professor of physics at 23, and made important contributions to the theory of functionals and integral equations. In 1905 he was appointed senator for life of the Kingdom of Italy; he volunteered for the army corps of engineers at 55, when World War I broke out, and was the first to propose helium as a nonflammable substitute for hydrogen in airships. After the war he became president of the Accademia dei Lincei and the first president of the National Research Council. Then came Fascism. Volterra signed the 1925 manifesto of the antifascist intellectuals, and in 1931 he was one of only 12 (of approximately 1,250) university professors who refused to swear allegiance to the regime. He lost his chair, was expelled from the learned academies, and was ousted from all remaining scientific societies after the Racial Laws of 1938. He died in 1940; while the scientific world celebrated his life, his death went unnoticed in Italy [CITE: Goodstein 2007; Boatti 2001]. His own career, a meteoric ascent followed by a sudden fall, is a fitting echo of the trajectories he described.</p>
-<p><strong>Alfred Lotka</strong> (1880–1949) was born in Lviv (then Lemberg, in the Austro-Hungarian Empire) to a family of missionaries, studied physics and chemistry in Germany, England and the United States, and worked as a chemist, a patent examiner, a physicist and an editor, before settling in New York as a statistician for the Metropolitan Life Insurance Company. He championed what we would now call a biophysical view of biology: a rigorous application of thermodynamics and chemical-physical transformations, from individuals to populations and ecosystems. His book <em>Elements of Physical Biology</em> [CITE: Lotka 1925] quotes poets, philosophers and novelists in chapters on nutrient cycles, evolution, and even consciousness. Lotka also made lasting contributions to demography (the stable age distribution you met in Topic 1), to the modeling of infectious diseases, and to scientometrics. In 1920 he published two articles on what we now call the Lotka–Volterra predator–prey model, delighted that a system of autonomous equations could produce “undamped, and hence indefinitely continued, oscillations” [CITE: Lotka 1920a, 1920b].</p>
-<p><strong>Umberto D’Ancona</strong> was a fish biologist who fell in love with Volterra’s daughter Luisa. He had documented the effect of the near-complete closure of the Adriatic to fishing during World War I: sharks, rays and other top predators had grown considerably in density, while the species they eat had not. Volterra, a world-leading expert in dynamical systems, set out to explain this mathematically, and obtained the same equations as Lotka. His note in <em>Nature</em> [CITE: Volterra 1926], rewritten with D’Ancona’s help to be accessible to biologists, stated three laws: the populations cycle with a period that depends on initial conditions (Law I); the average abundance of each population over a cycle is its equilibrium value (Law II); and releasing both populations from mortality, as when fishing is reduced, <em>increases</em> the predator but <em>decreases</em> the prey (Law III), in agreement with D’Ancona’s observations.</p>
-<p>Lotka learned of Volterra’s paper within weeks, wrote to him and to <em>Nature</em> to set the record straight, and Volterra graciously recognized Lotka’s priority for the equations, while noting that their work diverged in all the rest [CITE: Lotka 1927; Volterra 1927]. Volterra’s work in turn inspired Georgy Gause’s classic experiments on competition in <em>Paramecium</em> and the formalization of the competitive exclusion principle [CITE: Gause 1934].</p>
+<p><strong>Vito Volterra</strong> (1860–1940) was born in Ancona to a poor Jewish family in the Papal States, and lost his father at age two. Rescued from poverty by a wealthy cousin and by his physics professor, he entered the Scuola Normale Superiore in Pisa, became a professor of physics at 23, and made important contributions to the theory of functionals and integral equations. In 1905 he was appointed senator for life of the Kingdom of Italy; he volunteered for the army corps of engineers at 55, when World War I broke out, and was the first to propose helium as a nonflammable substitute for hydrogen in airships. After the war he became president of the Accademia dei Lincei and the first president of the National Research Council. Then came Fascism. Volterra signed the 1925 manifesto of the antifascist intellectuals, and in 1931 he was one of only 12 (of approximately 1,250) university professors who refused to swear allegiance to the regime. He lost his chair, was expelled from the learned academies, and was ousted from all remaining scientific societies after the Racial Laws of 1938. He died in 1940; while the scientific world celebrated his life, his death went unnoticed in Italy <span class="citation" data-cites="goodstein2007volterra boatti2001preferirei">(<a href="#ref-goodstein2007volterra" role="doc-biblioref">Goodstein 2007</a>; <a href="#ref-boatti2001preferirei" role="doc-biblioref">Boatti 2001</a>)</span>. His own career, a meteoric ascent followed by a sudden fall, is a fitting echo of the trajectories he described.</p>
+<p><strong>Alfred Lotka</strong> (1880–1949) was born in Lviv (then Lemberg, in the Austro-Hungarian Empire) to a family of missionaries, studied physics and chemistry in Germany, England and the United States, and worked as a chemist, a patent examiner, a physicist and an editor, before settling in New York as a statistician for the Metropolitan Life Insurance Company. He championed what we would now call a biophysical view of biology: a rigorous application of thermodynamics and chemical-physical transformations, from individuals to populations and ecosystems. His book <em>Elements of Physical Biology</em> <span class="citation" data-cites="lotka1925elements">(<a href="#ref-lotka1925elements" role="doc-biblioref">Lotka 1925</a>)</span> quotes poets, philosophers and novelists in chapters on nutrient cycles, evolution, and even consciousness. Lotka also made lasting contributions to demography (the stable age distribution you met in Topic 1), to the modeling of infectious diseases, and to scientometrics. In 1920 he published two articles on what we now call the Lotka–Volterra predator–prey model, delighted that a system of autonomous equations could produce “undamped, and hence indefinitely continued, oscillations” <span class="citation" data-cites="lotka1920analytical lotka1920undamped">(<a href="#ref-lotka1920analytical" role="doc-biblioref">Lotka 1920a</a>, <a href="#ref-lotka1920undamped" role="doc-biblioref">1920b</a>)</span>.</p>
+<p><strong>Umberto D’Ancona</strong> was a fish biologist who fell in love with Volterra’s daughter Luisa. He had documented the effect of the near-complete closure of the Adriatic to fishing during World War I: sharks, rays and other top predators had grown considerably in density, while the species they eat had not. Volterra, a world-leading expert in dynamical systems, set out to explain this mathematically, and obtained the same equations as Lotka. His note in <em>Nature</em> <span class="citation" data-cites="volterra1926fluctuations">(<a href="#ref-volterra1926fluctuations" role="doc-biblioref">Volterra 1926</a>)</span>, rewritten with D’Ancona’s help to be accessible to biologists, stated three laws: the populations cycle with a period that depends on initial conditions (Law I); the average abundance of each population over a cycle is its equilibrium value (Law II); and releasing both populations from mortality, as when fishing is reduced, <em>increases</em> the predator but <em>decreases</em> the prey (Law III), in agreement with D’Ancona’s observations.</p>
+<p>Lotka learned of Volterra’s paper within weeks, wrote to him and to <em>Nature</em> to set the record straight, and Volterra graciously recognized Lotka’s priority for the equations, while noting that their work diverged in all the rest <span class="citation" data-cites="lotka1927fluctuations volterra1927fluctuations">(<a href="#ref-lotka1927fluctuations" role="doc-biblioref">Lotka 1927</a>; <a href="#ref-volterra1927fluctuations" role="doc-biblioref">Volterra 1927</a>)</span>. Volterra’s work in turn inspired Georgy Gause’s classic experiments on competition in <em>Paramecium</em> and the formalization of the competitive exclusion principle <span class="citation" data-cites="gause1934experimental">(<a href="#ref-gause1934experimental" role="doc-biblioref">Gause 1934</a>)</span>.</p>
 </div>
 </div>
 </div>
@@ -389,7 +408,7 @@ V(x, y) = \delta \log x - \beta x + \rho \log y - \alpha y.
 <p><span class="math display">\[
 \frac{dx_i}{dt} = x_i\left(r_i + \sum_{j} a_{ij}\, x_j\right), \qquad i = 1, \ldots, n.
 \]</span></p>
-<p>The predator–prey model is the case <span class="math inline">\(n = 2\)</span>, writing <span class="math inline">\((x, y) = (x, y)\)</span>, with <span class="math inline">\(\mathbf{r} = (\rho, -\delta)^T\)</span> and interaction coefficients <span class="math inline">\(a_{12} = -\alpha\)</span>, <span class="math inline">\(a_{21} = \beta\)</span> and <span class="math inline">\(a_{11} = a_{22} = 0\)</span>. Volterra himself analyzed this model for “any number whatever of species” [CITE: Volterra 1928].</p>
+<p>The predator–prey model is the case <span class="math inline">\(n = 2\)</span>, writing <span class="math inline">\((x_1, x_2) = (x, y)\)</span>, with <span class="math inline">\(\mathbf{r} = (\rho, -\delta)^T\)</span> and interaction coefficients <span class="math inline">\(a_{12} = -\alpha\)</span>, <span class="math inline">\(a_{21} = \beta\)</span> and <span class="math inline">\(a_{11} = a_{22} = 0\)</span>. Volterra himself analyzed this model for “any number whatever of species” <span class="citation" data-cites="volterra1928variations">(<a href="#ref-volterra1928variations" role="doc-biblioref">Volterra 1928</a>)</span>.</p>
 </div>
 </div>
 </section>
@@ -444,7 +463,7 @@ Figure&nbsp;5.4: Number of Canada lynx pelts recorded per year in Canada, 1821�
 <section id="sec-functional-response" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="sec-functional-response"><span class="header-section-number">5.5.1</span> Functional responses</h3>
 <p>The <strong>functional response</strong> is the number of prey eaten per predator per unit time, as a function of the density of prey, <span class="math inline">\(x\)</span>.</p>
-<p>The simplest possibility is the one that we have been using in the Lotka–Volterra model, and in the SIR model: the feeding rate is proportional to the density of prey, <span class="math inline">\(aV\)</span>, where <span class="math inline">\(a\)</span> is the attack rate. Consider an extreme example: if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases, it makes sense to assume that the transmission rate rises linearly with the density of uninfected hosts. This is called a <strong>Type I functional response</strong>.</p>
+<p>The simplest possibility is the one that we have been using in the Lotka–Volterra model, and in the SIR model: the feeding rate is proportional to the density of prey, <span class="math inline">\(ax\)</span>, where <span class="math inline">\(a\)</span> is the attack rate. Consider an extreme example: if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases, it makes sense to assume that the transmission rate rises linearly with the density of uninfected hosts. This is called a <strong>Type I functional response</strong>.</p>
 <p>For predators, however, this is not realistic. Watch a video of a lynx chasing a hare: lynxes clearly cannot search for, catch and eat hares instantaneously. A more realistic model of a predator must account for the time needed to search for prey, <span class="math inline">\(t_s\)</span>, and the time needed to handle each prey once found (kill, eat, and digest it), <span class="math inline">\(t_h\)</span>. This leads to the <strong>Type II functional response</strong>, which we derive next.</p>
 </section>
 <section id="sec-type2" class="level3" data-number="5.5.2">
@@ -455,18 +474,18 @@ t = t_s + t_h.
 \]</span></p>
 <p>Let <span class="math inline">\(n\)</span> be the number of prey captured in time <span class="math inline">\(t\)</span>, and let <span class="math inline">\(h\)</span> be the handling time per prey, so that <span class="math inline">\(t_h = hn\)</span>. During the search time, the number of prey captured is proportional to prey density <span class="math inline">\(x\)</span>, to the capture efficiency (or attack rate) <span class="math inline">\(a\)</span>, and to the time spent searching, <span class="math inline">\(t_s\)</span>:</p>
 <p><span class="math display">\[
-n = x a t_s \quad\Longrightarrow\quad t_s = \frac{n}{aV}.
+n = x a t_s \quad\Longrightarrow\quad t_s = \frac{n}{ax}.
 \]</span></p>
 <p>Substituting into the expression for the total time:</p>
 <p><span class="math display">\[
-t = \frac{n}{aV} + hn = \frac{n + aVhn}{aV} = n\left(\frac{1 + ahV}{aV}\right).
+t = \frac{n}{ax} + hn = \frac{n + axhn}{ax} = n\left(\frac{1 + ahx}{ax}\right).
 \]</span></p>
 <p>Solving for the number of prey eaten per unit time, <span class="math inline">\(n/t\)</span>, we obtain the <strong>Type II functional response</strong>:</p>
 <p><span id="eq-type2"><span class="math display">\[
-\frac{n}{t} = \frac{aV}{1 + ahV}.
+\frac{n}{t} = \frac{ax}{1 + ahx}.
 \tag{5.4}\]</span></span></p>
-<p>This function has two important properties (<a href="#fig-functional-responses" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>). For small prey density (<span class="math inline">\(x \to 0\)</span>) the denominator is close to one, and <span class="math inline">\(n/t \approx aV\)</span>: when prey are scarce the predator spends all its time searching, and the Type II response is indistinguishable from the Type I response. For large prey density (<span class="math inline">\(x \to \infty\)</span>), <span class="math inline">\(n/t \to 1/h\)</span>: the predator spends all its time handling prey, and the feeding rate saturates at a maximum equal to the inverse of the handling time. The prey density at which the predator eats at half the maximum rate (the <strong>half-saturation constant</strong>) is <span class="math inline">\(1/(ah)\)</span>.</p>
-<p>You may recognize the shape of this curve: <a href="#eq-type2" class="quarto-xref">Equation&nbsp;<span>5.4</span></a> has the same form as the Michaelis–Menten equation of enzyme kinetics, in which a substrate (the prey) is “handled” by an enzyme (the predator) and converted into a product. The mathematics of a saturating process is the same, whether the actors are lynxes, or molecules. In ecology, this derivation is known as Holling’s “disc equation” [CITE: Holling 1959].</p>
+<p>This function has two important properties (<a href="#fig-functional-responses" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>). For small prey density (<span class="math inline">\(x \to 0\)</span>) the denominator is close to one, and <span class="math inline">\(n/t \approx ax\)</span>: when prey are scarce the predator spends all its time searching, and the Type II response is indistinguishable from the Type I response. For large prey density (<span class="math inline">\(x \to \infty\)</span>), <span class="math inline">\(n/t \to 1/h\)</span>: the predator spends all its time handling prey, and the feeding rate saturates at a maximum equal to the inverse of the handling time. The prey density at which the predator eats at half the maximum rate (the <strong>half-saturation constant</strong>) is <span class="math inline">\(1/(ah)\)</span>.</p>
+<p>You may recognize the shape of this curve: <a href="#eq-type2" class="quarto-xref">Equation&nbsp;<span>5.4</span></a> has the same form as the Michaelis–Menten equation of enzyme kinetics, in which a substrate (the prey) is “handled” by an enzyme (the predator) and converted into a product. The mathematics of a saturating process is the same, whether the actors are lynxes, or molecules. In ecology, this derivation is known as Holling’s “disc equation” <span class="citation" data-cites="holling1959components holling1959some">(<a href="#ref-holling1959components" role="doc-biblioref">Holling 1959b</a>, <a href="#ref-holling1959some" role="doc-biblioref">1959a</a>)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-functional-responses" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -484,7 +503,7 @@ Figure&nbsp;5.5: Type I (orange) and Type II (blue) functional responses with <s
 </section>
 <section id="sec-rm-model" class="level3" data-number="5.5.3">
 <h3 data-number="5.5.3" class="anchored" data-anchor-id="sec-rm-model"><span class="header-section-number">5.5.3</span> The model</h3>
-<p>We can now put together the two modifications. Prey grow logistically, and are removed by predators with a Type II functional response, so that a prey density <span class="math inline">\(x\)</span> and predator density <span class="math inline">\(y\)</span> result in <span class="math inline">\(axy/(1 + ahx)\)</span> prey eaten per unit time. The predators convert the prey they eat into new predators with efficiency <span class="math inline">\(e\)</span>, and die at a constant per-capita rate <span class="math inline">\(m\)</span>. This is the <strong>Rosenzweig–MacArthur model</strong> [CITE: Rosenzweig &amp; MacArthur 1963]:</p>
+<p>We can now put together the two modifications. Prey grow logistically, and are removed by predators with a Type II functional response, so that a prey density <span class="math inline">\(x\)</span> and predator density <span class="math inline">\(y\)</span> result in <span class="math inline">\(axy/(1 + ahx)\)</span> prey eaten per unit time. The predators convert the prey they eat into new predators with efficiency <span class="math inline">\(e\)</span>, and die at a constant per-capita rate <span class="math inline">\(m\)</span>. This is the <strong>Rosenzweig–MacArthur model</strong> <span class="citation" data-cites="rosenzweig1963graphical">(<a href="#ref-rosenzweig1963graphical" role="doc-biblioref">Rosenzweig and MacArthur 1963</a>)</span>:</p>
 <p><span id="eq-rm"><span class="math display">\[
 \begin{aligned}
 \frac{dx}{dt} &amp;= \underbrace{rx\left(1 - \frac{x}{K}\right)}_{\text{density-dependent growth}} - \underbrace{\frac{axy}{1 + ahx}}_{\text{predation: Type II}}\\[4pt]
@@ -585,7 +604,7 @@ J_{11} = \frac{r x^\star\left(ahK - 1 - 2ahx^\star\right)}{K(1 + ahx^\star)} = \
 <p>With our parameters, the hump is at <span class="math inline">\(x = \frac12\left(K - 1\right)\)</span> and <span class="math inline">\(x^\star \approx 0.11\)</span>. For <span class="math inline">\(K = 1\)</span> the hump is at <span class="math inline">\(x = 0\)</span>, the equilibrium is to its right, and it is stable. For <span class="math inline">\(K = 2\)</span> the hump is at <span class="math inline">\(x = 0.5\)</span>, the equilibrium is to its left, and it is unstable. The switch occurs at <span class="math inline">\(K = 2x^\star + \frac{1}{ah} \approx 1.22\)</span>.</p>
 </div>
 </div>
-<p>The callout above shows that increasing the carrying capacity of the prey can destabilize the equilibrium, because the predator isocline does not move while the hump of the prey isocline shifts to the right. This counter-intuitive result is known as the “paradox of enrichment” [CITE: Rosenzweig 1971]: <em>enriching</em> the environment of the prey (for example, by adding nutrients) can cause large oscillations in the density of both populations, and make extinctions more likely.</p>
+<p>The callout above shows that increasing the carrying capacity of the prey can destabilize the equilibrium, because the predator isocline does not move while the hump of the prey isocline shifts to the right. This counter-intuitive result is known as the “paradox of enrichment” <span class="citation" data-cites="rosenzweig1971paradox">(<a href="#ref-rosenzweig1971paradox" role="doc-biblioref">Rosenzweig 1971</a>)</span>: <em>enriching</em> the environment of the prey (for example, by adding nutrients) can cause large oscillations in the density of both populations, and make extinctions more likely.</p>
 </section>
 <section id="sec-rm-output" class="level3" data-number="5.5.5">
 <h3 data-number="5.5.5" class="anchored" data-anchor-id="sec-rm-output"><span class="header-section-number">5.5.5</span> Vocabulary and model output</h3>
@@ -644,7 +663,7 @@ Figure&nbsp;5.8: The limit cycle of the Rosenzweig–MacArthur model for <span c
 <p>A model that can reproduce cycles is not necessarily the explanation for the cycles that we observe in nature. To test whether predation (or other forms of trophic interaction) are responsible for population cycles, we need experiments.</p>
 <section id="sec-kluane" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="sec-kluane"><span class="header-section-number">5.6.1</span> Snowshoe hares: food, predators, or both?</h3>
-<p>Is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? In a large field experiment in the boreal forest of the Yukon, in black spruce (<em>Picea mariana</em>) forest, researchers manipulated both factors [CITE: Krebs et al.&nbsp;1995, <em>Science</em>, “Impact of food and predation on the snowshoe hare cycle” — check]. The treatments were:</p>
+<p>Is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? In a large field experiment in the boreal forest of the Yukon, in black spruce (<em>Picea mariana</em>) forest, researchers manipulated both factors <span class="citation" data-cites="krebs1995impact">(<a href="#ref-krebs1995impact" role="doc-biblioref">Krebs et al. 1995</a>)</span>. The treatments were:</p>
 <ol type="1">
 <li><strong>Food addition:</strong> hares were provided with Purina “bunny chow”, a commercial rabbit feed;</li>
 <li><strong>Predator exclusion:</strong> lynxes and grizzly bears were kept out of the plots with electric fences;</li>
@@ -653,7 +672,7 @@ Figure&nbsp;5.8: The limit cycle of the Rosenzweig–MacArthur model for <span c
 </ol>
 <p>All the plots had an area of 1 km<sup>2</sup> and were at least 1 km away from any other plot.</p>
 <p>Over the first years of the experiment, hare populations crashed in the controls and in the predator-exclusion plots by 1992 (although densities were mostly higher with predator exclusion). With food addition alone, the crash occurred by 1993, a year later. In the plots with both food addition and predator exclusion, the hare population was still relatively high in 1993.</p>
-<p>To compare the treatments, we can measure the ratio of hare density in the treatment plots to hare density in the controls. Predator exclusion increased the density of hares about two-fold; food addition about three-fold; and the combination of both about eleven-fold [CITE: Krebs et al.&nbsp;1995].</p>
+<p>To compare the treatments, we can measure the ratio of hare density in the treatment plots to hare density in the controls. Predator exclusion increased the density of hares about two-fold; food addition about three-fold; and the combination of both about eleven-fold <span class="citation" data-cites="krebs1995impact">(<a href="#ref-krebs1995impact" role="doc-biblioref">Krebs et al. 1995</a>)</span>.</p>
 <p>The conclusion is that both predators and food limitation affect the hare cycle, and their effects are more than additive. Note that hares declined even in the treatment plots: this could be due to predation by hawks and owls (which the fences did not exclude), or to hares dispersing out of the plots. This is a general feature of field experiments: the system is more complicated than any model we can write. In particular, there are multiple predator species: grizzly bears and lynx were excluded, but others were not.</p>
 </section>
 <section id="sec-grouse" class="level3" data-number="5.6.2">
@@ -704,6 +723,56 @@ Figure&nbsp;5.8: The limit cycle of the Rosenzweig–MacArthur model for <span c
 
 
 </section>
+</section>
+<section id="bibliography" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-boatti2001preferirei" class="csl-entry" role="listitem">
+Boatti, Giorgio. 2001. <em>Preferirei Di No: Le Storie Dei Dodici Professori Che Si Opposero a Mussolini</em>. Vol. 527. Einaudi.
+</div>
+<div id="ref-gause1934experimental" class="csl-entry" role="listitem">
+Gause, Georgii F. 1934. <span>“Experimental Analysis of <span class="nocase">Vito Volterra’s</span> Mathematical Theory of the Struggle for Existence.”</span> <em>Science</em> 79 (2036): 16–17.
+</div>
+<div id="ref-goodstein2007volterra" class="csl-entry" role="listitem">
+Goodstein, Judith R. 2007. <em>The Volterra Chronicles: The Life and Times of an Extraordinary Mathematician, 1860–1940</em>. Vol. 31. American Mathematical Society.
+</div>
+<div id="ref-holling1959some" class="csl-entry" role="listitem">
+Holling, Crawford S. 1959a. <span>“Some Characteristics of Simple Types of Predation and Parasitism.”</span> <em>The Canadian Entomologist</em> 91 (7): 385–98.
+</div>
+<div id="ref-holling1959components" class="csl-entry" role="listitem">
+Holling, Crawford S. 1959b. <span>“The Components of Predation as Revealed by a Study of Small-Mammal Predation of the <span>European</span> Pine Sawfly.”</span> <em>The Canadian Entomologist</em> 91 (5): 293–320.
+</div>
+<div id="ref-krebs1995impact" class="csl-entry" role="listitem">
+Krebs, Charles J, Stan Boutin, Rudy Boonstra, et al. 1995. <span>“Impact of Food and Predation on the Snowshoe Hare Cycle.”</span> <em>Science</em> 269 (5227): 1112–15.
+</div>
+<div id="ref-lotka1920analytical" class="csl-entry" role="listitem">
+Lotka, Alfred J. 1920a. <span>“Analytical Note on Certain Rhythmic Relations in Organic Systems.”</span> <em>Proceedings of the National Academy of Sciences</em> 6 (7): 410–15.
+</div>
+<div id="ref-lotka1920undamped" class="csl-entry" role="listitem">
+Lotka, Alfred J. 1920b. <span>“Undamped Oscillations Derived from the Law of Mass Action.”</span> <em>Journal of the American Chemical Society</em> 42 (8): 1595–99.
+</div>
+<div id="ref-lotka1925elements" class="csl-entry" role="listitem">
+Lotka, Alfred J. 1925. <em>Elements of Physical Biology</em>. Williams &amp; Wilkins.
+</div>
+<div id="ref-lotka1927fluctuations" class="csl-entry" role="listitem">
+Lotka, Alfred J. 1927. <span>“Fluctuations in the Abundance of a Species Considered Mathematically.”</span> <em>Nature</em> 119 (2983): 12.
+</div>
+<div id="ref-rosenzweig1971paradox" class="csl-entry" role="listitem">
+Rosenzweig, Michael L. 1971. <span>“Paradox of Enrichment: Destabilization of Exploitation Ecosystems in Ecological Time.”</span> <em>Science</em> 171 (3969): 385–87.
+</div>
+<div id="ref-rosenzweig1963graphical" class="csl-entry" role="listitem">
+Rosenzweig, Michael L, and Robert H MacArthur. 1963. <span>“Graphical Representation and Stability Conditions of Predator-Prey Interactions.”</span> <em>The American Naturalist</em> 97 (895): 209–23.
+</div>
+<div id="ref-volterra1926fluctuations" class="csl-entry" role="listitem">
+Volterra, Vito. 1926. <span>“Fluctuations in the Abundance of a Species Considered Mathematically.”</span> <em>Nature</em> 118 (2972): 558–60.
+</div>
+<div id="ref-volterra1927fluctuations" class="csl-entry" role="listitem">
+Volterra, Vito. 1927. <span>“Fluctuations in the Abundance of a Species Considered Mathematically.”</span> <em>Nature</em> 119 (2983): 12–13.
+</div>
+<div id="ref-volterra1928variations" class="csl-entry" role="listitem">
+Volterra, Vito. 1928. <span>“Variations and Fluctuations of the Number of Individuals in Animal Species Living Together.”</span> <em>ICES Journal of Marine Science</em> 3 (1): 3–51.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
