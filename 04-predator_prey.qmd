@@ -25,13 +25,13 @@ The first mathematical model of predators and prey was proposed twice, independe
 ::: {.callout-note collapse="true"}
 ## The story of Lotka and Volterra
 
-**Vito Volterra** (1860--1940) was born in Ancona to a poor Jewish family in the Papal States, and lost his father at age two. Rescued from poverty by a wealthy cousin and by his physics professor, he entered the Scuola Normale Superiore in Pisa, became a professor of physics at 23, and made important contributions to the theory of functionals and integral equations. In 1905 he was appointed senator for life of the Kingdom of Italy; he volunteered for the army corps of engineers at 55, when World War I broke out, and was the first to propose helium as a nonflammable substitute for hydrogen in airships. After the war he became president of the Accademia dei Lincei and the first president of the National Research Council. Then came Fascism. Volterra signed the 1925 manifesto of the antifascist intellectuals, and in 1931 he was one of only 12 (of approximately 1,250) university professors who refused to swear allegiance to the regime. He lost his chair, was expelled from the learned academies, and was ousted from all remaining scientific societies after the Racial Laws of 1938. He died in 1940; while the scientific world celebrated his life, his death went unnoticed in Italy [CITE: Goodstein 2007; Boatti 2001]. His own career, a meteoric ascent followed by a sudden fall, is a fitting echo of the trajectories he described.
+**Vito Volterra** (1860--1940) was born in Ancona to a poor Jewish family in the Papal States, and lost his father at age two. Rescued from poverty by a wealthy cousin and by his physics professor, he entered the Scuola Normale Superiore in Pisa, became a professor of physics at 23, and made important contributions to the theory of functionals and integral equations. In 1905 he was appointed senator for life of the Kingdom of Italy; he volunteered for the army corps of engineers at 55, when World War I broke out, and was the first to propose helium as a nonflammable substitute for hydrogen in airships. After the war he became president of the Accademia dei Lincei and the first president of the National Research Council. Then came Fascism. Volterra signed the 1925 manifesto of the antifascist intellectuals, and in 1931 he was one of only 12 (of approximately 1,250) university professors who refused to swear allegiance to the regime. He lost his chair, was expelled from the learned academies, and was ousted from all remaining scientific societies after the Racial Laws of 1938. He died in 1940; while the scientific world celebrated his life, his death went unnoticed in Italy [@goodstein2007volterra; @boatti2001preferirei]. His own career, a meteoric ascent followed by a sudden fall, is a fitting echo of the trajectories he described.
 
-**Alfred Lotka** (1880--1949) was born in Lviv (then Lemberg, in the Austro-Hungarian Empire) to a family of missionaries, studied physics and chemistry in Germany, England and the United States, and worked as a chemist, a patent examiner, a physicist and an editor, before settling in New York as a statistician for the Metropolitan Life Insurance Company. He championed what we would now call a biophysical view of biology: a rigorous application of thermodynamics and chemical-physical transformations, from individuals to populations and ecosystems. His book *Elements of Physical Biology* [CITE: Lotka 1925] quotes poets, philosophers and novelists in chapters on nutrient cycles, evolution, and even consciousness. Lotka also made lasting contributions to demography (the stable age distribution you met in Topic 1), to the modeling of infectious diseases, and to scientometrics. In 1920 he published two articles on what we now call the Lotka--Volterra predator--prey model, delighted that a system of autonomous equations could produce "undamped, and hence indefinitely continued, oscillations" [CITE: Lotka 1920a, 1920b].
+**Alfred Lotka** (1880--1949) was born in Lviv (then Lemberg, in the Austro-Hungarian Empire) to a family of missionaries, studied physics and chemistry in Germany, England and the United States, and worked as a chemist, a patent examiner, a physicist and an editor, before settling in New York as a statistician for the Metropolitan Life Insurance Company. He championed what we would now call a biophysical view of biology: a rigorous application of thermodynamics and chemical-physical transformations, from individuals to populations and ecosystems. His book *Elements of Physical Biology* [@lotka1925elements] quotes poets, philosophers and novelists in chapters on nutrient cycles, evolution, and even consciousness. Lotka also made lasting contributions to demography (the stable age distribution you met in Topic 1), to the modeling of infectious diseases, and to scientometrics. In 1920 he published two articles on what we now call the Lotka--Volterra predator--prey model, delighted that a system of autonomous equations could produce "undamped, and hence indefinitely continued, oscillations" [@lotka1920analytical; @lotka1920undamped].
 
-**Umberto D'Ancona** was a fish biologist who fell in love with Volterra's daughter Luisa. He had documented the effect of the near-complete closure of the Adriatic to fishing during World War I: sharks, rays and other top predators had grown considerably in density, while the species they eat had not. Volterra, a world-leading expert in dynamical systems, set out to explain this mathematically, and obtained the same equations as Lotka. His note in *Nature* [CITE: Volterra 1926], rewritten with D'Ancona's help to be accessible to biologists, stated three laws: the populations cycle with a period that depends on initial conditions (Law I); the average abundance of each population over a cycle is its equilibrium value (Law II); and releasing both populations from mortality, as when fishing is reduced, *increases* the predator but *decreases* the prey (Law III), in agreement with D'Ancona's observations.
+**Umberto D'Ancona** was a fish biologist who fell in love with Volterra's daughter Luisa. He had documented the effect of the near-complete closure of the Adriatic to fishing during World War I: sharks, rays and other top predators had grown considerably in density, while the species they eat had not. Volterra, a world-leading expert in dynamical systems, set out to explain this mathematically, and obtained the same equations as Lotka. His note in *Nature* [@volterra1926fluctuations], rewritten with D'Ancona's help to be accessible to biologists, stated three laws: the populations cycle with a period that depends on initial conditions (Law I); the average abundance of each population over a cycle is its equilibrium value (Law II); and releasing both populations from mortality, as when fishing is reduced, *increases* the predator but *decreases* the prey (Law III), in agreement with D'Ancona's observations.
 
-Lotka learned of Volterra's paper within weeks, wrote to him and to *Nature* to set the record straight, and Volterra graciously recognized Lotka's priority for the equations, while noting that their work diverged in all the rest [CITE: Lotka 1927; Volterra 1927]. Volterra's work in turn inspired Georgy Gause's classic experiments on competition in *Paramecium* and the formalization of the competitive exclusion principle [CITE: Gause 1934].
+Lotka learned of Volterra's paper within weeks, wrote to him and to *Nature* to set the record straight, and Volterra graciously recognized Lotka's priority for the equations, while noting that their work diverged in all the rest [@lotka1927fluctuations; @volterra1927fluctuations]. Volterra's work in turn inspired Georgy Gause's classic experiments on competition in *Paramecium* and the formalization of the competitive exclusion principle [@gause1934experimental].
 :::
 
 ## The Lotka--Volterra model {#sec-lv-model}
@@ -154,7 +154,7 @@ $$
 \frac{dx_i}{dt} = x_i\left(r_i + \sum_{j} a_{ij}\, x_j\right), \qquad i = 1, \ldots, n.
 $$
 
-The predator--prey model is the case $n = 2$, writing $(x, y) = (x, y)$, with $\mathbf{r} = (\rho, -\delta)^T$ and interaction coefficients $a_{12} = -\alpha$, $a_{21} = \beta$ and $a_{11} = a_{22} = 0$. Volterra himself analyzed this model for "any number whatever of species" [CITE: Volterra 1928].
+The predator--prey model is the case $n = 2$, writing $(x_1, x_2) = (x, y)$, with $\mathbf{r} = (\rho, -\delta)^T$ and interaction coefficients $a_{12} = -\alpha$, $a_{21} = \beta$ and $a_{11} = a_{22} = 0$. Volterra himself analyzed this model for "any number whatever of species" [@volterra1928variations].
 :::
 
 ## Lynx and hares: the data {#sec-lynx-hare}
@@ -197,7 +197,7 @@ How can we produce a model with stable cycles? By fixing two unrealistic feature
 
 The **functional response** is the number of prey eaten per predator per unit time, as a function of the density of prey, $x$.
 
-The simplest possibility is the one that we have been using in the Lotka--Volterra model, and in the SIR model: the feeding rate is proportional to the density of prey, $aV$, where $a$ is the attack rate. Consider an extreme example: if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases, it makes sense to assume that the transmission rate rises linearly with the density of uninfected hosts. This is called a **Type I functional response**.
+The simplest possibility is the one that we have been using in the Lotka--Volterra model, and in the SIR model: the feeding rate is proportional to the density of prey, $ax$, where $a$ is the attack rate. Consider an extreme example: if a child infected with measles walks into a room with 10 to 100 unvaccinated classmates, in principle all of them could be infected within a few minutes. For diseases, it makes sense to assume that the transmission rate rises linearly with the density of uninfected hosts. This is called a **Type I functional response**.
 
 For predators, however, this is not realistic. Watch a video of a lynx chasing a hare: lynxes clearly cannot search for, catch and eat hares instantaneously. A more realistic model of a predator must account for the time needed to search for prey, $t_s$, and the time needed to handle each prey once found (kill, eat, and digest it), $t_h$. This leads to the **Type II functional response**, which we derive next.
 
@@ -212,24 +212,24 @@ $$
 Let $n$ be the number of prey captured in time $t$, and let $h$ be the handling time per prey, so that $t_h = hn$. During the search time, the number of prey captured is proportional to prey density $x$, to the capture efficiency (or attack rate) $a$, and to the time spent searching, $t_s$:
 
 $$
-n = x a t_s \quad\Longrightarrow\quad t_s = \frac{n}{aV}.
+n = x a t_s \quad\Longrightarrow\quad t_s = \frac{n}{ax}.
 $$
 
 Substituting into the expression for the total time:
 
 $$
-t = \frac{n}{aV} + hn = \frac{n + aVhn}{aV} = n\left(\frac{1 + ahV}{aV}\right).
+t = \frac{n}{ax} + hn = \frac{n + axhn}{ax} = n\left(\frac{1 + ahx}{ax}\right).
 $$
 
 Solving for the number of prey eaten per unit time, $n/t$, we obtain the **Type II functional response**:
 
 $$
-\frac{n}{t} = \frac{aV}{1 + ahV}.
+\frac{n}{t} = \frac{ax}{1 + ahx}.
 $$ {#eq-type2}
 
-This function has two important properties (@fig-functional-responses). For small prey density ($x \to 0$) the denominator is close to one, and $n/t \approx aV$: when prey are scarce the predator spends all its time searching, and the Type II response is indistinguishable from the Type I response. For large prey density ($x \to \infty$), $n/t \to 1/h$: the predator spends all its time handling prey, and the feeding rate saturates at a maximum equal to the inverse of the handling time. The prey density at which the predator eats at half the maximum rate (the **half-saturation constant**) is $1/(ah)$.
+This function has two important properties (@fig-functional-responses). For small prey density ($x \to 0$) the denominator is close to one, and $n/t \approx ax$: when prey are scarce the predator spends all its time searching, and the Type II response is indistinguishable from the Type I response. For large prey density ($x \to \infty$), $n/t \to 1/h$: the predator spends all its time handling prey, and the feeding rate saturates at a maximum equal to the inverse of the handling time. The prey density at which the predator eats at half the maximum rate (the **half-saturation constant**) is $1/(ah)$.
 
-You may recognize the shape of this curve: @eq-type2 has the same form as the Michaelis--Menten equation of enzyme kinetics, in which a substrate (the prey) is "handled" by an enzyme (the predator) and converted into a product. The mathematics of a saturating process is the same, whether the actors are lynxes, or molecules. In ecology, this derivation is known as Holling's "disc equation" [CITE: Holling 1959].
+You may recognize the shape of this curve: @eq-type2 has the same form as the Michaelis--Menten equation of enzyme kinetics, in which a substrate (the prey) is "handled" by an enzyme (the predator) and converted into a product. The mathematics of a saturating process is the same, whether the actors are lynxes, or molecules. In ecology, this derivation is known as Holling's "disc equation" [@holling1959components; @holling1959some].
 
 ```{r}
 #| label: fig-functional-responses
@@ -239,7 +239,7 @@ plot_functional_responses()
 
 ### The model {#sec-rm-model}
 
-We can now put together the two modifications. Prey grow logistically, and are removed by predators with a Type II functional response, so that a prey density $x$ and predator density $y$ result in $axy/(1 + ahx)$ prey eaten per unit time. The predators convert the prey they eat into new predators with efficiency $e$, and die at a constant per-capita rate $m$. This is the **Rosenzweig--MacArthur model** [CITE: Rosenzweig & MacArthur 1963]:
+We can now put together the two modifications. Prey grow logistically, and are removed by predators with a Type II functional response, so that a prey density $x$ and predator density $y$ result in $axy/(1 + ahx)$ prey eaten per unit time. The predators convert the prey they eat into new predators with efficiency $e$, and die at a constant per-capita rate $m$. This is the **Rosenzweig--MacArthur model** [@rosenzweig1963graphical]:
 
 $$
 \begin{aligned}
@@ -341,7 +341,7 @@ The trace is proportional to the **slope of the prey isocline** at the equilibri
 With our parameters, the hump is at $x = \frac12\left(K - 1\right)$ and $x^\star \approx 0.11$. For $K = 1$ the hump is at $x = 0$, the equilibrium is to its right, and it is stable. For $K = 2$ the hump is at $x = 0.5$, the equilibrium is to its left, and it is unstable. The switch occurs at $K = 2x^\star + \frac{1}{ah} \approx 1.22$.
 :::
 
-The callout above shows that increasing the carrying capacity of the prey can destabilize the equilibrium, because the predator isocline does not move while the hump of the prey isocline shifts to the right. This counter-intuitive result is known as the "paradox of enrichment" [CITE: Rosenzweig 1971]: *enriching* the environment of the prey (for example, by adding nutrients) can cause large oscillations in the density of both populations, and make extinctions more likely.
+The callout above shows that increasing the carrying capacity of the prey can destabilize the equilibrium, because the predator isocline does not move while the hump of the prey isocline shifts to the right. This counter-intuitive result is known as the "paradox of enrichment" [@rosenzweig1971paradox]: *enriching* the environment of the prey (for example, by adding nutrients) can cause large oscillations in the density of both populations, and make extinctions more likely.
 
 ### Vocabulary and model output {#sec-rm-output}
 
@@ -379,7 +379,7 @@ A model that can reproduce cycles is not necessarily the explanation for the cyc
 
 ### Snowshoe hares: food, predators, or both? {#sec-kluane}
 
-Is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? In a large field experiment in the boreal forest of the Yukon, in black spruce (*Picea mariana*) forest, researchers manipulated both factors [CITE: Krebs et al. 1995, *Science*, "Impact of food and predation on the snowshoe hare cycle" --- check]. The treatments were:
+Is the snowshoe hare cycle driven by predators, by food limitation (density dependence), or by both? In a large field experiment in the boreal forest of the Yukon, in black spruce (*Picea mariana*) forest, researchers manipulated both factors [@krebs1995impact]. The treatments were:
 
 1. **Food addition:** hares were provided with Purina "bunny chow", a commercial rabbit feed;
 2. **Predator exclusion:** lynxes and grizzly bears were kept out of the plots with electric fences;
@@ -390,7 +390,7 @@ All the plots had an area of 1 km^2^ and were at least 1 km away from any other 
 
 Over the first years of the experiment, hare populations crashed in the controls and in the predator-exclusion plots by 1992 (although densities were mostly higher with predator exclusion). With food addition alone, the crash occurred by 1993, a year later. In the plots with both food addition and predator exclusion, the hare population was still relatively high in 1993.
 
-To compare the treatments, we can measure the ratio of hare density in the treatment plots to hare density in the controls. Predator exclusion increased the density of hares about two-fold; food addition about three-fold; and the combination of both about eleven-fold [CITE: Krebs et al. 1995].
+To compare the treatments, we can measure the ratio of hare density in the treatment plots to hare density in the controls. Predator exclusion increased the density of hares about two-fold; food addition about three-fold; and the combination of both about eleven-fold [@krebs1995impact].
 
 The conclusion is that both predators and food limitation affect the hare cycle, and their effects are more than additive. Note that hares declined even in the treatment plots: this could be due to predation by hawks and owls (which the fences did not exclude), or to hares dispersing out of the plots. This is a general feature of field experiments: the system is more complicated than any model we can write. In particular, there are multiple predator species: grizzly bears and lynx were excluded, but others were not.
 
